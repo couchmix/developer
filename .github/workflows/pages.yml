@@ -31,16 +31,16 @@ jobs:
           ref: main
           persist-credentials: false
           sparse-checkout: |
-            developer
-            website/assets
-            dev/kit/starter
+            sites/developer.couchmix.gg
+            sites/couchmix.gg/public/assets
+            devkit/kit/starter
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: developer/package-lock.json
+          cache-dependency-path: sites/developer.couchmix.gg/package-lock.json
       - name: Build and check the docs
-        working-directory: developer
+        working-directory: sites/developer.couchmix.gg
         run: |
           npm ci
           npm run build
@@ -52,7 +52,7 @@ jobs:
         id: sync
         run: |
           source_sha=$(git rev-parse HEAD)
-          rsync -a --delete --exclude=/.git --exclude=/.github developer/dist/ published/
+          rsync -a --delete --exclude=/.git --exclude=/.github sites/developer.couchmix.gg/dist/ published/
           cd published
           git add -A
           if ! git diff --cached --quiet; then
@@ -68,7 +68,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         if: steps.sync.outputs.publish == 'true'
         with:
-          path: developer/dist
+          path: sites/developer.couchmix.gg/dist
 
   deploy:
     needs: build
