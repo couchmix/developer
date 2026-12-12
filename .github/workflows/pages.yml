@@ -1,0 +1,87 @@
+name: Publish developer docs
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 * * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages.yml']
+
+concurrency:
+  group: developer-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      publish: ${{ steps.sync.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: couchmix/couchmix-launcher
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            developer
+            website/assets
+            dev/kit/starter
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: developer/package-lock.json
+      - name: Build and check the docs
+        working-directory: developer
+        run: |
+          npm ci
+          npm run build
+          python3 check_site.py
+      - uses: actions/checkout@v4
+        with:
+          path: published
+      - name: Keep a copy of the published files
+        id: sync
+        run: |
+          source_sha=$(git rev-parse HEAD)
+          rsync -a --delete --exclude=/.git --exclude=/.github developer/dist/ published/
+          cd published
+          git add -A
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish docs from couchmix/couchmix-launcher@$source_sha"
+            git push origin HEAD:main
+          elif [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            echo "Published files are current."
+            exit 0
+          fi
+          echo 'publish=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.sync.outputs.publish == 'true'
+        with:
+          path: developer/dist
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
