@@ -165,7 +165,9 @@ a private HTTP connection on the console. Use relative URLs for assets.</p>
 <p>Web games share one copy of Electron. Allow about 105 MiB for the download
 and 295 MiB for the installed runtime, in addition to your game and the
 console’s 256 MiB free-space reserve.</p>
-<p>The kit checks the console’s required version and architecture before
+<p>With game development access, the console downloads its own runtime on
+first launch if needed. With full access, the kit checks the console’s
+required version and architecture before
 sending the runtime over SSH. For <a href="/docs/build/web/#first-launch-and-offline-play">offline play</a>,
 it can reuse a download after checking the file size and SHA-256.</p>
 <ul>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Couchmix CLI | Couchmix Docs</title><link rel="canonical" href="https://developer.couchmix.gg/docs/reference/cli/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="icon" type="image/png" sizes="48x48" href="/favicon.png"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.1"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Couchmix CLI"/><meta property="og:type" content="article"/><meta property="og:url" content="https://developer.couchmix.gg/docs/reference/cli/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Look up commands and options for pairing a console, creating a game, playtesting, inspecting a run, and publishing a release."/><meta property="og:site_name" content="Couchmix Docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Look up commands and options for pairing a console, creating a game, playtesting, inspecting a run, and publishing a release."/><meta property="og:image" content="https://developer.couchmix.gg/og-card.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Couchmix. A modern, open console for players and builders."/><meta name="twitter:image" content="https://developer.couchmix.gg/og-card.png"/><script>
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar data-astro-cid-g5ptsecz><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Couchmix CLI | Couchmix Docs</title><link rel="canonical" href="https://developer.couchmix.gg/docs/reference/cli/"/><link rel="sitemap" href="/sitemap-index.xml"/><link rel="icon" type="image/png" sizes="48x48" href="/favicon.png"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.5.1"/><meta name="generator" content="Starlight v0.43.3"/><meta property="og:title" content="Couchmix CLI"/><meta property="og:type" content="article"/><meta property="og:url" content="https://developer.couchmix.gg/docs/reference/cli/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Look up commands and options for pairing, creating and testing games, publishing releases and submitting games to Discover."/><meta property="og:site_name" content="Couchmix Docs"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Look up commands and options for pairing, creating and testing games, publishing releases and submitting games to Discover."/><meta property="og:image" content="https://developer.couchmix.gg/og-card.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Couchmix. A modern, open console for players and builders."/><meta name="twitter:image" content="https://developer.couchmix.gg/og-card.png"/><script>
 	(() => {
 		const storedTheme =
 			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
@@ -65,7 +65,7 @@ choose a paired console by name or ID for one command.</p>
 <div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.3kztf.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="sh" class="wrap" style="--ecMaxLine:40ch"><code><div class="ec-line" data-prompt="$"><div class="code"><span style="--0:#72E6BE">couchmix</span><span style="--0:#E1E4E8"> </span><span style="--0:#FF956E">-C</span><span style="--0:#E1E4E8"> </span><span style="--0:#EDF0FA">games/pong</span><span style="--0:#E1E4E8"> </span><span style="--0:#EDF0FA">dev</span><span style="--0:#E1E4E8"> </span><span style="--0:#FF956E">--console</span><span style="--0:#E1E4E8"> </span><span style="--0:#EDF0FA">den</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="couchmix -C games/pong dev --console den"><div></div></button></div></figure></div>
 <p>In a <a href="/docs/build/multiple-games/">repository with several games</a>,
 <code dir="auto">--game</code> takes a slug from <a href="/docs/reference/manifest/">couchmix.json</a>.
-It works with <code dir="auto">check</code>, <code dir="auto">dev</code>, <code dir="auto">run</code>, <code dir="auto">push</code>, <code dir="auto">pack</code> and <code dir="auto">release</code>.
+It works with <code dir="auto">check</code>, <code dir="auto">rate</code>, <code dir="auto">dev</code>, <code dir="auto">run</code>, <code dir="auto">push</code>, <code dir="auto">pack</code>, <code dir="auto">release</code> and <code dir="auto">submit</code>.
 If your kit doesn’t recognize this option, <a href="/docs/start/install/#check-your-kit-version">check its version</a>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="create-and-check-a-game">Create and check a game</h2><a class="sl-anchor-link" href="#create-and-check-a-game"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Create and check a game”</span></a></div>
 <div class="sl-heading-wrapper level-h3"><h3 id="couchmix-new">couchmix new</h3><a class="sl-anchor-link" href="#couchmix-new"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “couchmix new”</span></a></div>
@@ -80,8 +80,13 @@ Use <code dir="auto">--name</code> to set the title, <code dir="auto">--build</c
 using <code dir="auto">--force</code>. It replaces the selected game entry and regenerates its
 settings and workflow. Both <code dir="auto">new</code> and <code dir="auto">init</code> accept <code dir="auto">--agents</code> to write
 playtesting instructions in <code dir="auto">AGENTS.md</code>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="couchmix-rate">couchmix rate</h3><a class="sl-anchor-link" href="#couchmix-rate"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “couchmix rate”</span></a></div>
+<p><code dir="auto">couchmix rate</code> asks about a game’s <a href="/docs/reference/manifest/#content-and-interactive-features">content and interactive features</a>.
+Press Enter to keep the suggested answer or type <code dir="auto">q</code> to cancel.
+Confirm the summary to save your answers in <code dir="auto">couchmix.json</code>.</p>
 <div class="sl-heading-wrapper level-h3"><h3 id="couchmix-check">couchmix check</h3><a class="sl-anchor-link" href="#couchmix-check"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “couchmix check”</span></a></div>
-<p><code dir="auto">couchmix check</code> runs the local build and checks the launch target.
+<p><code dir="auto">couchmix check</code> validates any content declaration, runs the local build
+and checks the launch target.
 It doesn’t need a console. Add <code dir="auto">--json</code> for scripts.</p>
 <div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="sh" class="wrap" style="--ecMaxLine:34ch"><code><div class="ec-line" data-prompt="$"><div class="code"><span style="--0:#72E6BE">couchmix</span><span style="--0:#E1E4E8"> </span><span style="--0:#EDF0FA">check</span><span style="--0:#E1E4E8"> </span><span style="--0:#FF956E">--arch</span><span style="--0:#E1E4E8"> </span><span style="--0:#EDF0FA">arm64</span><span style="--0:#E1E4E8"> </span><span style="--0:#FF956E">--json</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="couchmix check --arch arm64 --json"><div></div></button></div></figure></div>
 <p>Use <code dir="auto">arm64</code> for ARM boards and handhelds, <code dir="auto">amd64</code> for Intel or AMD PCs,
@@ -101,8 +106,12 @@ inspects the build output.</p>
 <td>List consoles on your network. Add <code dir="auto">--wait 30</code> to allow time for a console to boot.</td>
 </tr>
 <tr>
+<td><code dir="auto">couchmix pair --development</code></td>
+<td>Request <a href="/docs/start/pair/#game-development-only">game development access</a> on every profile. Use <code dir="auto">--console</code> with an address or ID to choose a device.</td>
+</tr>
+<tr>
 <td><code dir="auto">couchmix pair</code></td>
-<td>Ask to <a href="/docs/start/pair/">pair this computer</a>. Use <code dir="auto">--console</code> with an address or ID to choose a device.</td>
+<td>Request full console access, including a shell.</td>
 </tr>
 <tr>
 <td><code dir="auto">couchmix use den</code></td>
@@ -152,12 +161,15 @@ over SSH and share the same local saves.</p>
 </tr>
 </tbody>
 </table>
-<p>For a web game, all three commands can install the
+<p>With game development access, the console installs the web runtime
+itself if needed. With full access, all three commands can install the
 <a href="/docs/reference/runtime/#first-launch">shared web runtime</a> on the console
 over SSH the first time you use it.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="inspect-a-run">Inspect a run</h2><a class="sl-anchor-link" href="#inspect-a-run"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Inspect a run”</span></a></div>
 <p>Open another terminal and run these commands while the game is playing.
-See <a href="/docs/develop/debug/">Debug a game</a> for examples.</p>
+See <a href="/docs/develop/debug/">Debug a game</a> for examples. Game development
+access includes shared Local Dev logs and stats. Sending input, taking
+screenshots and resetting a save require full console access.</p>
 <table>
 <thead>
 <tr>
@@ -198,7 +210,60 @@ before you publish.</p>
 <p>Remove <code dir="auto">--dry-run</code> to publish. The kit pushes a tag if it finds a release
 workflow. Otherwise, it builds and uploads from this computer using the
 GitHub CLI. Use <code dir="auto">--upload</code> to choose a local upload even with a workflow.
-It accepts the same build options as <code dir="auto">pack</code>.</p>
+It accepts the same build options as <code dir="auto">pack</code>. Use <code dir="auto">--add-topic</code> only if
+you want to add <code dir="auto">couchmix-game</code> for older consoles that search by topic.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="couchmix-submit">couchmix submit</h3><a class="sl-anchor-link" href="#couchmix-submit"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “couchmix submit”</span></a></div>
+<p>After publishing, run <code dir="auto">couchmix submit</code> in your game checkout to
+<a href="/docs/publish/discovery/#submit-a-game">request a catalog listing</a>.
+The kit uses the signed-in GitHub CLI (<code dir="auto">gh</code>) to read the public default
+branch. Review the diff before confirming. The kit creates or reuses a
+fork when needed and opens a pull request in <code dir="auto">couchmix/catalog</code>. You don’t
+need a paired console.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="sh" class="wrap" style="--ecMaxLine:65ch"><code><div class="ec-line" data-prompt="$"><div class="code"><span style="--0:#72E6BE">couchmix</span><span style="--0:#E1E4E8"> </span><span style="--0:#EDF0FA">submit</span><span style="--0:#E1E4E8"> </span><span style="--0:#FF956E">--game</span><span style="--0:#E1E4E8"> </span><span style="--0:#EDF0FA">pong</span><span style="--0:#E1E4E8"> </span><span style="--0:#FF956E">--game</span><span style="--0:#E1E4E8"> </span><span style="--0:#EDF0FA">snake</span><span style="--0:#E1E4E8"> </span><span style="--0:#FF956E">--support</span><span style="--0:#E1E4E8"> </span><span style="--0:#EDF0FA">pong</span><span style="--0:#E1E4E8"> </span><span style="--0:#FF956E">--dry-run</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="couchmix submit --game pong --game snake --support pong --dry-run"><div></div></button></div></figure></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code dir="auto">--repo OWNER/REPO</code></td>
+<td>Choose the GitHub repository explicitly instead of using the checkout’s remote.</td>
+</tr>
+<tr>
+<td><code dir="auto">--game SLUG</code></td>
+<td>Select a game. Repeat to include multiple games in one pull request.</td>
+</tr>
+<tr>
+<td><code dir="auto">--support SLUG</code></td>
+<td>Request the <strong>Support developer</strong> action for this game. Uses the <a href="/docs/publish/discovery/#offer-developer-support">repository’s funding links</a>.</td>
+</tr>
+<tr>
+<td><code dir="auto">--no-support SLUG</code></td>
+<td>Keep this game listed and turn off developer support.</td>
+</tr>
+<tr>
+<td><code dir="auto">--dry-run</code></td>
+<td>Preview the changes without creating a fork, branch or pull request.</td>
+</tr>
+<tr>
+<td><code dir="auto">--json</code></td>
+<td>Return machine-readable output for scripts.</td>
+</tr>
+<tr>
+<td><code dir="auto">--yes</code></td>
+<td>Submit without asking for confirmation.</td>
+</tr>
+</tbody>
+</table>
+<p>Repeat either support option for additional slugs. When using <code dir="auto">--game</code>,
+include each slug whose support setting you want to change. New games
+default to support off. To submit from a script, pass the game slugs
+and <code dir="auto">--yes</code>.</p>
+<p>If <code dir="auto">submit</code> is missing from <code dir="auto">couchmix --help</code>, <a href="/docs/start/install/#check-your-kit-version">check your kit version</a>
+or <a href="/docs/publish/discovery/#submit-by-hand">submit by hand</a>.</p>
 <div class="sl-heading-wrapper level-h2"><h2 id="manage-the-kit">Manage the kit</h2><a class="sl-anchor-link" href="#manage-the-kit"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Manage the kit”</span></a></div>
 <table>
 <thead>
