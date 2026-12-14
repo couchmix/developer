@@ -1,0 +1,64 @@
+# Make games for Couchmix
+
+> Install the Couchmix kit and pair your computer with the console on your home network. Create a starter with couchmix new and play it on TV with couchmix dev.
+
+[Source](https://developer.couchmix.gg/docs/) · Updated 2026-12-14
+
+Write your game on your computer and play it on your TV. Save a change and the development kit rebuilds the game and restarts it on the console.
+
+Connect your computer and [console](https://couchmix.gg/devices/guides/) to the same network. If you already have a game, you can [use your own project](https://developer.couchmix.gg/docs/build/existing/).
+
+## Install the development kit
+
+### macOS and Linux
+
+Run this in a terminal on Linux or a Mac with Apple silicon. Open a new terminal when it finishes.
+
+```sh
+curl -fsSL https://couchmix.gg/install.sh | sh
+```
+
+### Windows
+
+In PowerShell, download the installer and run it.
+
+```powershell
+Invoke-WebRequest -UseBasicParsing https://couchmix.gg/install.ps1 -OutFile install.ps1
+.\install.ps1
+```
+
+Run `couchmix --version` to [check the installation](https://developer.couchmix.gg/docs/start/install/#check-the-installation).
+
+## Pair your console
+
+Open **Settings → About → Developer mode** on the console and make sure it's on.
+For [limited game development access](https://developer.couchmix.gg/docs/start/pair/#game-development-only) without a shell, use `couchmix pair --development`. This also works with parental controls.
+Reserve full access for trusted administrators. The shell can read profile credentials. To grant full access, run both commands.
+
+```sh
+couchmix find
+couchmix pair
+```
+
+Type the six digits from the TV into your terminal. When the terminal says the codes match, choose **Allow** on the TV. If the console doesn't appear, [try its network address](https://developer.couchmix.gg/docs/start/pair/#if-the-console-doesnt-appear).
+
+## Run the starter
+
+Start in a folder outside any existing Git project. The starter includes an ARM64 build. For a PC console, start Docker or Podman first, or use a Linux compiler with SDL3.
+
+```sh
+couchmix new my-game
+cd my-game
+couchmix dev
+```
+
+Each controller gets a character. Press **A** to hop or **B** to change color.
+
+Leave `couchmix dev` running and [make the players move faster](https://developer.couchmix.gg/docs/start/first-game/#make-the-players-faster) with a one-line change.
+
+## Where to go next
+
+- [Bring an existing game](https://developer.couchmix.gg/docs/build/existing/) if you already use an engine like Godot or Defold.
+- [Playtest on your console](https://developer.couchmix.gg/docs/develop/playtest/) to take screenshots, check logs, or keep a build on the TV.
+- [Publish on GitHub](https://developer.couchmix.gg/docs/publish/release/) so other people can install your game.
+- [Try the itch.io preview](https://developer.couchmix.gg/docs/publish/itch/) to publish a free or paid game with an optional demo from a private checkout. Direct Search works on preview consoles. [Discover listings](https://developer.couchmix.gg/docs/publish/discovery/#submit-an-itch-game) require the catalog to pin a launcher revision with itch.io support and publish its directory.

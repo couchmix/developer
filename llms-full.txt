@@ -1,0 +1,3581 @@
+# Couchmix Developers — Make games for the couch
+
+> Build 2D and 3D games for Couchmix. Install the dev kit, playtest on your TV and publish your game.
+
+[Source](https://developer.couchmix.gg/) · Updated 2026-12-14
+
+Build 2D and 3D games for Couchmix. Code on your computer, hit save, and playtest on your TV.
+
+- [Read the docs](https://developer.couchmix.gg/docs/)
+- [Bring an existing game](https://developer.couchmix.gg/docs/build/existing/)
+
+## Install the dev kit
+
+### macOS and Linux
+
+```sh
+curl -fsSL https://couchmix.gg/install.sh | sh
+```
+
+### Windows
+
+```powershell
+Invoke-WebRequest -UseBasicParsing https://couchmix.gg/install.ps1 -OutFile install.ps1
+.\install.ps1
+```
+
+- [Installation guide](https://developer.couchmix.gg/docs/start/install/)
+
+## Start with AI
+
+> Help me set up the Couchmix dev kit using https://developer.couchmix.gg/llms.txt as a guide. In a fresh workspace, run couchmix new star-hop --agents. Give each player a double jump with a trail of stars. Run couchmix check in star-hop, then show me how to playtest on my TV with couchmix dev.
+
+## Developer guides
+
+- [Your first game](https://developer.couchmix.gg/docs/start/first-game/)
+- [Build with Godot](https://developer.couchmix.gg/docs/build/godot/)
+- [Playtest on TV](https://developer.couchmix.gg/docs/develop/playtest/)
+- [Publish a game](https://developer.couchmix.gg/docs/publish/release/)
+
+---
+
+# Make games for Couchmix
+
+> Install the Couchmix kit and pair your computer with the console on your home network. Create a starter with couchmix new and play it on TV with couchmix dev.
+
+[Source](https://developer.couchmix.gg/docs/) · Updated 2026-12-14
+
+Write your game on your computer and play it on your TV. Save a change and the development kit rebuilds the game and restarts it on the console.
+
+Connect your computer and [console](https://couchmix.gg/devices/guides/) to the same network. If you already have a game, you can [use your own project](https://developer.couchmix.gg/docs/build/existing/).
+
+## Install the development kit
+
+### macOS and Linux
+
+Run this in a terminal on Linux or a Mac with Apple silicon. Open a new terminal when it finishes.
+
+```sh
+curl -fsSL https://couchmix.gg/install.sh | sh
+```
+
+### Windows
+
+In PowerShell, download the installer and run it.
+
+```powershell
+Invoke-WebRequest -UseBasicParsing https://couchmix.gg/install.ps1 -OutFile install.ps1
+.\install.ps1
+```
+
+Run `couchmix --version` to [check the installation](https://developer.couchmix.gg/docs/start/install/#check-the-installation).
+
+## Pair your console
+
+Open **Settings → About → Developer mode** on the console and make sure it's on.
+For [limited game development access](https://developer.couchmix.gg/docs/start/pair/#game-development-only) without a shell, use `couchmix pair --development`. This also works with parental controls.
+Reserve full access for trusted administrators. The shell can read profile credentials. To grant full access, run both commands.
+
+```sh
+couchmix find
+couchmix pair
+```
+
+Type the six digits from the TV into your terminal. When the terminal says the codes match, choose **Allow** on the TV. If the console doesn't appear, [try its network address](https://developer.couchmix.gg/docs/start/pair/#if-the-console-doesnt-appear).
+
+## Run the starter
+
+Start in a folder outside any existing Git project. The starter includes an ARM64 build. For a PC console, start Docker or Podman first, or use a Linux compiler with SDL3.
+
+```sh
+couchmix new my-game
+cd my-game
+couchmix dev
+```
+
+Each controller gets a character. Press **A** to hop or **B** to change color.
+
+Leave `couchmix dev` running and [make the players move faster](https://developer.couchmix.gg/docs/start/first-game/#make-the-players-faster) with a one-line change.
+
+## Where to go next
+
+- [Bring an existing game](https://developer.couchmix.gg/docs/build/existing/) if you already use an engine like Godot or Defold.
+- [Playtest on your console](https://developer.couchmix.gg/docs/develop/playtest/) to take screenshots, check logs, or keep a build on the TV.
+- [Publish on GitHub](https://developer.couchmix.gg/docs/publish/release/) so other people can install your game.
+- [Try the itch.io preview](https://developer.couchmix.gg/docs/publish/itch/) to publish a free or paid game with an optional demo from a private checkout. Direct Search works on preview consoles. [Discover listings](https://developer.couchmix.gg/docs/publish/discovery/#submit-an-itch-game) require the catalog to pin a launcher revision with itch.io support and publish its directory.
+
+---
+
+# Install the development kit
+
+> Install the Couchmix CLI on your development computer with the shell or PowerShell installer. Run couchmix --version before choosing a game format.
+
+[Source](https://developer.couchmix.gg/docs/start/install/) · Updated 2026-12-14
+
+Install the kit on the computer where you write your game. The installer downloads
+the `couchmix` command from the [latest GitHub release](https://github.com/couchmix/couchmix/releases/latest)
+and sets up tab completion for your shell.
+
+### macOS and Linux
+
+Run this in a terminal on Linux or a Mac with Apple silicon. Open a new terminal when it finishes.
+
+```sh
+curl -fsSL https://couchmix.gg/install.sh | sh
+```
+
+### Windows
+
+In PowerShell, download the installer and run it.
+
+```powershell
+Invoke-WebRequest -UseBasicParsing https://couchmix.gg/install.ps1 -OutFile install.ps1
+.\install.ps1
+```
+
+## Check the installation
+
+```sh
+couchmix --version
+couchmix --help
+```
+
+The first command prints the version. The second lists the commands in
+your copy of the kit. You can now [pair a console](https://developer.couchmix.gg/docs/start/pair/).
+
+If your terminal can't find `couchmix`, open a new terminal and try again.
+On macOS and Linux, check that `~/.local/bin` is on your `PATH`. On Windows,
+look for `couchmix.cmd` in `%LOCALAPPDATA%\couchmix`.
+
+## What else do I need?
+
+- **To connect to the console**, install the OpenSSH client if your computer
+  doesn't have it. You can check with `ssh -V`.
+- **To edit the starter game**, install Docker or Podman and make sure it's
+  running. On Linux, you can also use a [C compiler and SDL3](https://developer.couchmix.gg/docs/build/sdl3/).
+  The first build with Docker or Podman downloads the Couchmix SDK image.
+- **For an existing game**, export a [Linux build](https://developer.couchmix.gg/docs/build/existing/)
+  or a [web game](https://developer.couchmix.gg/docs/build/web/). Web games need the kit and console
+  software from the main branch.
+
+If you're setting up the console itself, follow the
+[guide for your device](https://couchmix.gg/devices/guides/).
+
+## Check your kit version
+
+These guides follow the source code on the main branch. The quickstart also
+works with v0.2.0. That release uses a different game format. If you're on
+v0.2.0, keep the `couchmix.json` that `new` or `init` creates and use the
+[v0.2.0 game guide](https://github.com/couchmix/couchmix/blob/v0.2.0/docs/DEVELOPING.md).
+It supports one native game per repository.
+
+To check for the newer format, run `couchmix check --help` and look for
+`--game`. Only use the `games` examples in the [manifest reference](https://developer.couchmix.gg/docs/reference/manifest/)
+with a kit and console that support this format.
+
+## Update or remove the kit
+
+Run `couchmix upgrade` to get the latest release. Run `couchmix uninstall`
+to remove the kit and its local data. Read the list of files before you
+confirm.
+
+To set up tab completion for a different shell, run
+`couchmix completion --install zsh`. You can also use `bash`, `fish`, or
+`powershell` in place of `zsh`.
+
+---
+
+# Pair your console
+
+> Pair your computer and console on the same network. Use couchmix pair --development to playtest over SSH without granting full shell access.
+
+[Source](https://developer.couchmix.gg/docs/start/pair/) · Updated 2026-12-14
+
+Pair once per computer and console. This lets the [development kit](https://developer.couchmix.gg/docs/start/install/)
+send games over SSH. If you set up pairing when you flashed the console, you
+can go straight to [your first game](https://developer.couchmix.gg/docs/start/first-game/).
+
+## Find the console
+
+Connect both devices to the same home network. Wi-Fi and Ethernet both work.
+On the console, open **Settings → About → Developer mode**. If it's off, choose
+**Turn on**. Leave the launcher open while you pair.
+
+On your computer, run this command.
+
+```sh
+couchmix find
+```
+
+Look for your console's name and ID. If you see several consoles, compare the
+ID with **Console ID** under **Settings → About**.
+
+## Game development only
+
+Use this option to playtest with parental controls active. Anyone using
+the approved laptop can run games on every profile and read shared Local
+Dev logs and performance data. The console limits this key to its game
+development agent. It grants no shell access.
+
+```sh
+couchmix pair --development
+```
+
+1. On the TV, look for **Approve this laptop for game development**.
+   Check that the laptop name and key fingerprint match your terminal.
+2. Type the six digits from the TV into your terminal. If the codes
+   differ or you didn't start this request, choose **Don’t allow**.
+3. When the terminal says the codes match, review the warning and choose
+   **Approve**. Enter the parent PIN on the TV if prompted.
+
+The kit creates a dedicated key. If the console is already paired, include
+its ID, for example `couchmix pair --development --console 012345abcdef`.
+That selects development access in the kit. Any existing full access
+remains valid until [revoked on the console](https://developer.couchmix.gg/docs/start/pair/#remove-a-pairing).
+
+Run `couchmix dev` from a game folder to [start a playtest](https://developer.couchmix.gg/docs/develop/playtest/).
+You can try other projects or rebuild without another approval. If the
+console cannot confirm game development access, update the console and
+try the same command again.
+
+## Full console access
+
+Reserve this option for trusted administrators. The shell can read
+profile credentials, including itch.io tokens. Pairing when flashing
+or preparing a card also gives the computer full access.
+
+```sh
+couchmix pair
+```
+
+1. Look for **Allow this computer?** on the TV. Check the computer name.
+2. Type the six digits from the TV into your terminal and press Enter.
+3. Wait for **Codes match** in the terminal. Then select **Allow** on the TV.
+4. If parental controls are enabled, enter the parent PIN on the TV.
+   This applies even while restrictions are temporarily lifted.
+
+If the codes differ or you didn't start the request, choose **Don't allow**.
+If the prompt expires, run `couchmix pair` again. Once paired, run
+`couchmix dev` in your game folder.
+
+## If the console doesn't appear
+
+Open **Settings → About** on the console and look for **Address**. If it
+says **Not connected**, connect to your network first. Guest Wi-Fi can
+prevent devices from reaching each other.
+
+Try the address directly, replacing the example with the one on your TV.
+
+```sh
+couchmix find --host 192.168.1.42
+couchmix pair --console 192.168.1.42
+```
+
+For game development only, keep `--development` when you add `--console`.
+If a game is running, press **Home** so you can see the pairing request.
+
+## Switch consoles
+
+Use the ID from `couchmix find` in place of `012345abcdef`. To pair a
+second console and use it for one session, run these commands.
+
+```sh
+couchmix pair --console 012345abcdef
+couchmix dev --console 012345abcdef
+```
+
+Run `couchmix use 012345abcdef` to make it the default. If you run that
+command inside a project, it also updates the project's
+[console setting](https://developer.couchmix.gg/docs/reference/config/#console).
+
+## Remove a pairing
+
+Run `couchmix forget 012345abcdef` to remove the saved pairing from this
+computer. The console still has the computer's key.
+
+On the TV, open **Settings → Parental controls → Game development laptops**.
+Select the laptop, choose **Revoke access**, then **Confirm revocation**.
+Its connections and playtests end. Projects, saves and other laptops'
+approvals stay in place. Review computers with full console access separately.
+Revoking full console access disconnects all SSH sessions, including active
+playtest watches. On laptops that still have access, run `couchmix dev`
+again to restart the watch.
+
+---
+
+# Your first game
+
+> Run couchmix new outside an existing Git repository to create an SDL3 game. Play on TV with couchmix dev and keep a copy on the console with couchmix push.
+
+[Source](https://developer.couchmix.gg/docs/start/first-game/) · Updated 2026-12-14
+
+The starter is a small C game. Each player controls a bouncing ball. You
+can change how it moves by editing one line of code.
+
+## Create a project
+
+[Install the kit](https://developer.couchmix.gg/docs/start/install/) first. Open a terminal outside any
+existing Git repository and choose a new folder name for your game.
+
+```sh
+couchmix new my-game
+cd my-game
+couchmix check
+```
+
+The kit creates the project and checks the game. You can do this part
+without a console. The starter comes with an ARM64 build in `bin/game`.
+
+## Play on the TV
+
+[Pair your console](https://developer.couchmix.gg/docs/start/pair/) and start Docker or Podman on your
+computer. The starter uses it to compile your changes unless you have a
+matching Linux compiler and SDL3 installed.
+
+```sh
+couchmix dev
+```
+
+The kit checks which CPU the console has and sends the game over your
+network. If you're playing on a PC, the first build can take a few minutes
+while it downloads the SDK.
+
+Connect a second controller to add another player. You can also
+[play on your computer](https://developer.couchmix.gg/docs/build/sdl3/#play-on-your-computer) with a keyboard.
+
+| Action | Controller | Keyboard |
+| --- | --- | --- |
+| Move | Left stick or D-pad | Arrow keys or WASD |
+| Jump | A | Space or Enter |
+| Change color | B | X |
+
+## Make the players faster
+
+Leave the terminal open. In your editor, open `my-game/src/main.c` and
+find the line that starts with `#define SPEED`. Change it from `170.0f`
+to `300.0f`.
+
+```c
+#define SPEED 300.0f
+```
+
+Save the file. The terminal shows the build, then the game restarts.
+Hold the stick to one side and see how quickly you cross the screen.
+Try [changing the jump height](https://developer.couchmix.gg/docs/build/sdl3/#change-the-jump) next.
+
+## Keep a copy on the console
+
+Press `q` in the terminal to stop watching for changes. To play again
+without your computer, run this from the game folder.
+
+```sh
+couchmix push
+```
+
+Look for **My Game** in **Local Dev**. You can keep
+[playtesting](https://developer.couchmix.gg/docs/develop/playtest/) or [publish a release](https://developer.couchmix.gg/docs/publish/release/)
+for other people to install.
+
+---
+
+# Bring an existing game
+
+> Run couchmix init in the game folder to detect the project and write a manifest. Package a Linux or web export and try the archive on a paired console.
+
+[Source](https://developer.couchmix.gg/docs/build/existing/) · Updated 2026-12-14
+
+[Engine export matrix](https://developer.couchmix.gg/docs/build/engines.md)
+
+If you're using v0.2.0, follow the
+[instructions for that version](https://developer.couchmix.gg/docs/start/install/#check-your-kit-version).
+It supports one native game per repository and uses a different manifest.
+
+Open a terminal in your game's folder. If the repository holds
+[several games](https://developer.couchmix.gg/docs/build/multiple-games/), start in the folder for the game
+you want to add.
+
+```sh
+couchmix init
+```
+
+The kit looks for files like `index.html`, `project.godot` or `Cargo.toml`
+and prints the project type it found. For a single game at the repository
+root, it writes three files.
+
+| File | What to check |
+| --- | --- |
+| [couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/) | The title, player count and path to the HTML page or Linux program. |
+| [couchmix-dev.json](https://developer.couchmix.gg/docs/reference/config/) | The command to build on your computer and the files to watch for edits. The file can start with just `{}`. |
+| `.github/workflows/release.yml` | GitHub runs these steps when you push a version tag. Use `--no-workflow` to skip this file. |
+
+For local playtests, build the game yourself or set `build` in
+`couchmix-dev.json`.
+
+## Choose a build
+
+- [Web games](https://developer.couchmix.gg/docs/build/web/) use `entry` to name the first HTML page. One
+  build runs on ARM consoles and PCs.
+- [Godot 4](https://developer.couchmix.gg/docs/build/godot/) and [Defold](https://developer.couchmix.gg/docs/build/defold/) export a
+  Linux game with its assets.
+- [Rust](https://developer.couchmix.gg/docs/build/rust/) and [.NET](https://developer.couchmix.gg/docs/build/dotnet/) have templates for
+  Cargo and `.csproj` projects.
+- [Other native builds](https://developer.couchmix.gg/docs/build/native/) covers CMake, Make, Go, Zig and
+  games you already compiled.
+
+If the folder contains several build files, you can pick a template on the
+first run, for example `couchmix init --template rust`. Running `init` again
+keeps existing files. Save your edits before using `--force` because it
+replaces the game's entry, local settings and workflow.
+
+## Check the native launch path
+
+In this example, the Linux export lives in `dist/`.
+
+```text
+dist/
+  bin/star-hop
+  assets/sky.png
+  lib/
+```
+
+The console opens the game at the root of the export. In the repository's
+`couchmix.json`, set `exec` to `["bin/star-hop"]`. Leave `dist/` out of the
+path.
+
+```json
+{
+  "games": {
+    "star-hop": {
+      "title": "Star Hop",
+      "players": 2,
+      "exec": ["bin/star-hop"]
+    }
+  }
+}
+```
+
+Use a Linux build for the console's processor. Choose `arm64` for the
+supported boards and the Odin 2 Portal, or `amd64` for an Intel or AMD PC.
+
+## Test an exported folder
+
+From the game folder, check and [package the export](https://developer.couchmix.gg/docs/publish/package/)
+in one step. This example uses an ARM64 build you already made.
+
+```sh
+couchmix pack --dir dist --arch arm64 --no-build
+```
+
+The kit checks the program and bundled libraries, adds the manifest and writes
+`build/star-hop-linux-arm64.tar.gz`. To try exactly what players will get,
+unpack it in a fresh folder **outside the Git checkout**. Inside the checkout,
+the kit looks up the original project.
+
+On macOS or Linux, run these commands with a
+[paired console](https://developer.couchmix.gg/docs/start/pair/).
+
+```sh
+play=$(mktemp -d)
+tar -xzf build/star-hop-linux-arm64.tar.gz -C "$play"
+couchmix -C "$play" run
+```
+
+On Windows, extract the archive to a new folder outside the checkout, open a
+terminal there and run `couchmix run`.
+
+## Test from the project
+
+If `bin/star-hop` and its assets already sit in the game folder, you can
+[playtest while you edit](https://developer.couchmix.gg/docs/develop/playtest/) without making an archive.
+
+```sh
+couchmix check
+couchmix dev
+```
+
+These commands read the game folder and follow Git's ignore rules. If the kit
+can't find a file you just built, run `git check-ignore -v bin/star-hop` to
+see which rule excludes it.
+
+---
+
+# Which game engines can I use with Couchmix?
+
+> Match your engine’s export to a Linux ARM64, Linux x86-64 or web package. Check the renderer and runtime on a console before you release.
+
+[Source](https://developer.couchmix.gg/docs/build/engines/) · Updated 2026-12-14
+
+Couchmix runs native Linux programs and self-contained web games. Start with
+the files your engine exports. A project file, a Windows executable or an
+Android APK alone won't run on the console.
+
+One web export can cover both processors with the [current kit and console](https://developer.couchmix.gg/docs/start/install/#check-your-kit-version).
+For a native game, make a separate Linux package for each processor you support.
+The dev kit checks the files, but a successful check can't tell you whether
+an engine will open a window or draw the first frame.
+
+## Choose an export
+
+These are packaging options to try when your engine and version offer the
+listed export. The table doesn't certify individual engines or promise that
+every exporter supports both processors.
+
+| Engine or framework | Export to try | What to check |
+| --- | --- | --- |
+| [Godot 4](https://developer.couchmix.gg/docs/build/godot/) | Linux ARM64 or x86_64 preset | Match the preset to the CPU and keep the separate `.pck` if present. |
+| [Defold](https://developer.couchmix.gg/docs/build/defold/) | Linux bundle | Keep `game.projectc`, the executable and the archive files together. |
+| [SDL3](https://developer.couchmix.gg/docs/build/sdl3/) | Linux executable | Start with the kit’s C example and test controller hotplug. |
+| Unity, Unreal Engine, GameMaker | [Linux player or standalone build](https://developer.couchmix.gg/docs/build/native/#prebuilt-linux-games) for the target CPU | Verify Wayland support and the renderer in that build. A Linux x86-64 export covers PC consoles only. |
+| PICO-8, Ren’Py, LÖVE | A complete Linux game with its runtime, or a static web export if available | Bundle the required runtime or player files. A cartridge, script or `.love` file needs a player. |
+| MonoGame | [Self-contained .NET build](https://developer.couchmix.gg/docs/build/dotnet/) | Include the game content and CPU-specific native dependencies. |
+| Bevy | [Rust executable](https://developer.couchmix.gg/docs/build/rust/) | Enable a Wayland backend, copy the assets and check the GPU features used by the renderer. |
+| Phaser, Three.js, PixiJS | [Static web folder](https://developer.couchmix.gg/docs/build/web/) | Include the bundled JavaScript and assets. Load them with relative URLs. |
+| GDevelop, Babylon.js, PlayCanvas | [HTML and JavaScript export](https://developer.couchmix.gg/docs/build/web/#package-a-static-folder) | Test without a development server or remote assets. Use Canvas or WebGL2. |
+
+## Check the target
+
+- **Native Linux.** Use `arm64` for the supported boards and Odin 2 Portal.
+  All ARM64 executables and shared libraries need 16 KiB alignment for the Pi 5.
+  Use `amd64` for a 64-bit Intel or AMD PC. The game opens a Wayland window.
+  Choose a working OpenGL ES, OpenGL or Vulkan renderer for the
+  [target hardware](https://developer.couchmix.gg/docs/reference/hardware/).
+- **Web.** Use `web` for one static export on both processors. The
+  [web runtime](https://developer.couchmix.gg/docs/reference/runtime/#web-runtime) requires hardware WebGL2
+  even for Canvas games. It provides neither WebGPU nor Node.js APIs.
+
+## Test a clean export
+
+For a web game with its first page at `dist/index.html`, select the web
+template explicitly. Run these commands in the project folder containing
+`dist/`. The first command sets up the project without adding a release workflow.
+
+```sh
+couchmix init --template web --no-workflow
+couchmix pack --arch web --dir dist --no-build
+```
+
+If the project already has a [manifest](https://developer.couchmix.gg/docs/reference/manifest/),
+check that `entry` is `index.html`. Paths start inside the packaged folder.
+
+For a [native export](https://developer.couchmix.gg/docs/build/native/#prebuilt-linux-games), use
+`couchmix init --template generic --no-workflow` and set `exec` to the
+Linux launch command. In the pack command, replace `web` with `arm64` or `amd64`.
+
+[Try the packaged files](https://developer.couchmix.gg/docs/build/existing/#test-an-exported-folder)
+on a paired console. Open a level, play with a controller, save and restart.
+If the game won't start, [check the error and the log](https://developer.couchmix.gg/docs/develop/troubleshooting/).
+
+---
+
+# SDL3
+
+> The Couchmix SDL3 starter gives each controller a character. Edit the C source and run couchmix dev to rebuild for the paired console.
+
+[Source](https://developer.couchmix.gg/docs/build/sdl3/) · Updated 2026-12-14
+
+The [starter game](https://developer.couchmix.gg/docs/start/first-game/) draws a character for each
+controller. Move with the left stick or D-pad, press **A** to jump and **B**
+to change color. The game prints a line in the terminal each time a player
+joins or leaves.
+
+```sh
+couchmix new star-hop
+cd star-hop
+couchmix dev
+```
+
+## Change the jump
+
+In `src/main.c`, find `#define GRAVITY 900.0f` and replace it with this line.
+
+```c
+#define GRAVITY 600.0f
+```
+
+Save the file and wait for the game to restart. Press **A** again. The jump
+goes higher, and the confetti stays in the air longer. Both use `GRAVITY` in
+`update()`. To change the jump alone, restore the original gravity and adjust
+`p->vz = 330;` in `hop()`.
+
+You can change these settings in
+[src/main.c](https://github.com/couchmix/couchmix/blob/main/dev/kit/starter/src/main.c).
+
+| To change | Edit |
+| --- | --- |
+| How fast players move | `SPEED` |
+| The colors players cycle through | `PALETTE` |
+| How far to push the stick before moving | The `0.2f` thresholds in `direction()` |
+| The sound of a jump | `boing()` |
+
+## Play on your computer
+
+Install a C compiler, the SDL3 development files and `pkg-config`. Then run
+the desktop build.
+
+```sh
+python3 build.py --desktop
+```
+
+Press **Space** to join from the keyboard. Move with the arrow keys or
+**WASD**, jump with **Space** and change color with **X**. The desktop build
+stays in `build/desktop/`, so you can keep using the console build in
+`bin/game`.
+
+## Compile for a console
+
+The starter includes a working ARM64 build. Once you change the C source or
+switch to an AMD64 console, you need a compiler. The build script tries a
+matching Linux toolchain, a cross compiler, then the Couchmix SDK through
+Podman or Docker.
+
+During a [playtest](https://developer.couchmix.gg/docs/develop/playtest/) the kit picks the right processor
+for your console. To check both targets before a release, run these commands
+separately.
+
+```sh
+couchmix check --arch arm64
+couchmix check --arch amd64
+```
+
+Both builds write to `bin/game`. To keep a copy for each processor, run
+[couchmix pack](https://developer.couchmix.gg/docs/publish/package/) with the same `--arch` options
+instead.
+
+---
+
+# Godot 4
+
+> Create Linux export presets for arm64 and x86_64 in Godot 4. Save the presets before running couchmix init --template godot so the workflow uses their names.
+
+[Source](https://developer.couchmix.gg/docs/build/godot/) · Updated 2026-12-14
+
+Start in the folder that contains `project.godot`. You'll need the Linux
+export templates for your version of Godot.
+
+## Set up two Linux presets
+
+In Godot, open **Project → Export** and add a Linux preset for each processor.
+Set the architecture in each preset, even if you put the processor name in the
+title.
+
+| Preset name | Architecture | Couchmix target |
+| --- | --- | --- |
+| Linux ARM64 | `arm64` | `arm64` |
+| Linux x86_64 | `x86_64` | `amd64` |
+
+Save `export_presets.cfg` before you run `init`.
+
+```sh
+couchmix init --template godot
+```
+
+The kit reads the first matching preset for each architecture. If you already
+have presets named **Pi build** and **PC build**, for example, you can keep
+those names. If a preset is missing, the workflow uses the default name from
+the table.
+
+## Test a local export
+
+For a project named **Star Hop**, the kit sets `exec` to `["bin/star-hop"]`.
+Check the name in your [manifest](https://developer.couchmix.gg/docs/reference/manifest/) before exporting.
+
+With Godot on your path, run these commands from the project folder. Use your
+preset's exact name.
+
+```sh
+mkdir -p dist/bin
+godot --headless --path . --export-release "Linux ARM64" dist/bin/star-hop
+couchmix pack --arch arm64 --dir dist --no-build
+```
+
+You can also export from the editor to the same location. Keep any separate
+`.pck` file and shared libraries with the executable. To build for a PC,
+export with **Linux x86_64** into a clean folder and change `--arch` to
+`amd64`.
+
+[Run the exported game](https://developer.couchmix.gg/docs/build/existing/#test-an-exported-folder) on a
+paired console. If it opens with missing assets, check the export filters and
+make sure the archive includes the data file.
+
+## Check the GitHub build
+
+Commit `export_presets.cfg` with the project. Open the generated release
+workflow and compare `GODOT_VERSION`, `PRESET_ARM64` and `PRESET_AMD64` with
+your editor and presets. The kit reads the version from `config/features`. For
+example, if the kit found `4.4` and you use `4.4.1`, change `GODOT_VERSION` to
+`4.4.1`.
+
+The [release workflow](https://developer.couchmix.gg/docs/publish/workflows/) downloads the standard Godot
+editor and export templates on each runner. If you use the .NET edition or
+custom export templates, change the download and export steps to match your
+local build.
+
+---
+
+# Defold
+
+> Export a Defold Linux bundle for the console’s CPU. Put the executable beside game.projectc and package the whole folder with couchmix pack.
+
+[Source](https://developer.couchmix.gg/docs/build/defold/) · Updated 2026-12-14
+
+Run the kit in the folder with `game.project`.
+
+```sh
+couchmix init --template defold
+```
+
+The kit uses the project's title for the game tile. In
+[couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/) it sets `exec` to `["game"]`.
+That's the name the release workflow gives the Linux executable.
+
+## Prepare a bundle
+
+Use the Defold editor or Bob to make a Linux release bundle. Choose
+`arm64-linux` for an ARM console or `x86_64-linux` for a PC.
+
+1. Find the folder containing `game.projectc` in the bundle.
+2. Copy everything in that folder into a new `dist/` folder in your project.
+   Include the archive files and any shared libraries.
+3. Rename the game's executable to `game` so the program sits at `dist/game`.
+   Leave the data files under their original names.
+
+From the project folder, package the ARM64 build.
+
+```sh
+couchmix pack --dir dist --arch arm64 --no-build
+```
+
+If the kit reports that `game` is missing, look for an extra folder between
+`dist/` and `game.projectc`. Both `game` and `game.projectc` should sit
+directly under `dist/`.
+
+[Try the archive on a console](https://developer.couchmix.gg/docs/build/existing/#test-an-exported-folder)
+before you publish. Use a fresh `dist/` for the other architecture so you
+don't mix libraries from the two builds.
+
+## Build on GitHub
+
+The generated [release workflow](https://developer.couchmix.gg/docs/publish/workflows/) installs Java 21
+and downloads the stable version of `bob.jar`. It runs Bob once per processor
+and copies the bundle. It skips shared libraries and renames the first
+executable it finds to `game`.
+
+If your bundle contains several programs, edit the workflow to select your
+game's executable by name. If you use a specific version of Bob locally, set
+up the workflow to download the same version.
+
+---
+
+# Rust
+
+> Use couchmix init --template rust to set up a Cargo project. Package the Linux binary with its assets and use 16 KiB alignment for ARM64 builds.
+
+[Source](https://developer.couchmix.gg/docs/build/rust/) · Updated 2026-12-14
+
+Start in the folder containing your game’s `Cargo.toml`.
+
+```sh
+couchmix init --template rust
+```
+
+The kit uses the first `[[bin]]` name in `Cargo.toml`, or the package name if
+you haven't declared a binary. For a binary named `star-hop`, check that
+[couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/) starts the game with
+`"exec": ["bin/star-hop"]`.
+
+## Try a local build
+
+These commands build on an x86_64 Linux computer for an AMD64 console. Replace
+`star-hop` with the name of your binary. Add `/target` to `.gitignore` so the
+kit skips Cargo's intermediate files. Keep `bin/star-hop` visible to Git.
+
+```sh
+cargo build --release --bin star-hop
+install -D -m 755 target/release/star-hop bin/star-hop
+couchmix check --arch amd64
+```
+
+For [playtesting](https://developer.couchmix.gg/docs/develop/playtest/) on that same type of console, put
+the build and copy steps in [couchmix-dev.json](https://developer.couchmix.gg/docs/reference/config/).
+
+```json
+{
+  "build": "cargo build --release --bin star-hop && install -D -m 755 target/release/star-hop bin/star-hop",
+  "watch": ["src/**/*", "assets/**/*", "Cargo.toml", "Cargo.lock"]
+}
+```
+
+Run `couchmix dev` and edit a file under `src/`. The kit rebuilds the program,
+sends the changed files to the console and restarts the game.
+
+## Build for ARM64
+
+On an ARM64 Linux machine, set the linker flag for the Pi's 16 KiB pages
+before building.
+
+```sh
+RUSTFLAGS="-C link-arg=-Wl,-z,max-page-size=16384" cargo build --release --bin star-hop
+install -D -m 755 target/release/star-hop bin/star-hop
+couchmix pack --arch arm64 --no-build
+```
+
+If you build on a different processor, configure Cargo's target and linker
+first. The kit's `--arch` option checks the output and sets `COUCHMIX_ARCH`
+for your build command. Cargo needs its own target setting to cross-compile.
+
+## Check the release workflow
+
+The generated [GitHub workflow](https://developer.couchmix.gg/docs/publish/workflows/) runs Cargo on
+separate ARM64 and AMD64 Linux runners in the Couchmix SDK. It uses `--locked`
+when `Cargo.lock` was present during `init`. Commit that file with your
+changes.
+
+The workflow copies the binary to `dist/bin/` and any `assets/` folder to
+`dist/assets/`. For a workspace, check the path to `target/release/` and
+select the right package or binary in the build step. Add any other game data
+or [libraries the console doesn't provide](https://developer.couchmix.gg/docs/reference/runtime/) before
+the packaging step.
+
+---
+
+# .NET
+
+> Publish a self-contained .NET game for linux-arm64 or linux-x64. Include the runtime and content files and match the executable name in couchmix.json.
+
+[Source](https://developer.couchmix.gg/docs/build/dotnet/) · Updated 2026-12-14
+
+Run this command in the folder with your game's `.csproj` file.
+
+```sh
+couchmix init --template dotnet
+```
+
+If the folder has several projects, the kit looks for one with `OutputType`
+set to `Exe` or `WinExe`. Check the project name in the generated release
+workflow before building.
+
+## Choose the launch program
+
+For `StarHop.csproj`, the Linux executable normally has the name `StarHop`. If
+the project sets `AssemblyName`, use that name instead. Match capitalization
+exactly in [couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/).
+
+```json
+{
+  "games": {
+    "star-hop": {
+      "title": "Star Hop",
+      "exec": ["bin/StarHop"]
+    }
+  }
+}
+```
+
+The console starts the Linux executable directly. A self-contained publish
+includes the .NET runtime with your game.
+
+## Publish to a local folder
+
+Use a separate folder for each build so the libraries for one processor stay
+out of the other build.
+
+### ARM console
+
+```sh
+dotnet publish StarHop.csproj -c Release -r linux-arm64 --self-contained true -o dist/arm64/bin
+couchmix pack --dir dist/arm64 --arch arm64 --no-build
+```
+
+### Intel or AMD PC
+
+```sh
+dotnet publish StarHop.csproj -c Release -r linux-x64 --self-contained true -o dist/amd64/bin
+couchmix pack --dir dist/amd64 --arch amd64 --no-build
+```
+
+The .NET runtime name for an AMD64 console is `linux-x64`. Both builds put the
+executable under `bin/`, so the same manifest works for each.
+
+## Check the game content
+
+[Run the archive on your console](https://developer.couchmix.gg/docs/build/existing/#test-an-exported-folder)
+and load a level that uses textures and sound. If files are missing, check the
+publish folder. The game starts in the root of the archive, one level above
+`bin/`. Use `AppContext.BaseDirectory` to find files you ship beside the
+executable.
+
+The generated [GitHub workflow](https://developer.couchmix.gg/docs/publish/workflows/) builds each target
+in a clean job and publishes to `dist/bin/`. If you have several target
+frameworks, select the one you tested with `-f` in both your local command and
+the workflow.
+
+---
+
+# Other native builds
+
+> Build a 64-bit Linux game for arm64 or amd64 with CMake, Make, Go or Zig. You can also package a ready-made export with couchmix pack --dir dist --no-build.
+
+[Source](https://developer.couchmix.gg/docs/build/native/) · Updated 2026-12-14
+
+A native Couchmix game starts with a 64-bit Linux program or a script that
+launches one. Build for `arm64` on the supported boards and handheld, or
+`amd64` on an Intel or AMD PC.
+
+These examples use a program called `star-hop`. The
+[manifest](https://developer.couchmix.gg/docs/reference/manifest/) sets `"exec": ["bin/star-hop"]`, so the
+program goes in `dist/bin/star-hop` when you package `dist/`. The shell
+commands assume you're on Linux and building for the same CPU as your console.
+
+## CMake
+
+Run these commands in the folder with `CMakeLists.txt`.
+
+```sh
+couchmix init --template cmake
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target star-hop
+install -D -m 755 build/star-hop dist/bin/star-hop
+```
+
+The kit looks for a name in `add_executable()`. If you use a variable for the
+target, build several programs or change the output name, check the name in
+both `couchmix.json` and the release workflow. Adjust the `install` command if
+CMake puts the program in a subfolder.
+
+For an ARM64 build, use this configuration command in place of the first
+`cmake` line above. It sets the page alignment for the executable and shared
+libraries to 16 KiB.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_EXE_LINKER_FLAGS="-Wl,-z,max-page-size=16384" \
+  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-z,max-page-size=16384"
+```
+
+## Make
+
+```sh
+couchmix init --template make
+make
+install -D -m 755 star-hop dist/bin/star-hop
+```
+
+Check which program the kit found. It looks for names in variables such as
+`TARGET` and `PROGRAM`, then falls back to the game folder's name. Update the
+workflow and `exec` together if the guess is wrong.
+
+The release workflow sets `LDFLAGS` for each CPU. Use `$(LDFLAGS)` on the link
+line in your Makefile. For a local ARM64 build, run
+`LDFLAGS="-Wl,-z,max-page-size=16384" make` on a clean tree.
+
+## Go
+
+```sh
+couchmix init --template go
+mkdir -p dist/bin
+CGO_ENABLED=1 go build -trimpath -o dist/bin/star-hop ./cmd/star-hop
+```
+
+Use `.` in place of `./cmd/star-hop` if your main package lives beside
+`go.mod`. The kit checks that folder first, then looks under `cmd/`. If your
+project also builds tools or a server, make sure the workflow builds the game.
+The workflow sets the cgo and external linker flags for each processor.
+
+## Zig
+
+```sh
+couchmix init --template zig
+zig build -Dtarget="$(uname -m)-linux-gnu" -Doptimize=ReleaseFast --prefix dist
+```
+
+Check `dist/bin/` for the program your `build.zig` installs. If the filename
+differs from the first `.name` field in the build file, change `exec` to match
+the installed filename.
+
+## Prebuilt Linux games
+
+For an engine that already exports a complete Linux folder, start in your
+project and skip the generated build workflow.
+
+```sh
+couchmix init --template generic --no-workflow
+```
+
+Point `exec` at the program relative to the export. For example, use
+`["start.sh"]` if the export starts with `dist/start.sh`. A script needs a
+Unix shebang, such as `#!/bin/sh`, and an interpreter the
+[console provides](https://developer.couchmix.gg/docs/reference/runtime/).
+
+## Check the finished game
+
+Copy the assets the program reads into `dist/` and any extra shared libraries
+into `dist/lib/`. Leave out build tools and files for other processors. Choose
+one target for this folder.
+
+```sh
+couchmix pack --dir dist --arch amd64 --no-build
+```
+
+For an ARM console, change `amd64` to `arm64`. The kit checks the architecture
+and alignment of the program and its libraries.
+[Try the archive on your console](https://developer.couchmix.gg/docs/build/existing/#test-an-exported-folder)
+before you [publish](https://developer.couchmix.gg/docs/publish/release/).
+
+---
+
+# Web games
+
+> One static HTML and JavaScript package runs on ARM consoles and PCs with web support. Use relative asset URLs and the Gamepad API for controller input.
+
+[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-14
+
+One HTML and JavaScript build runs on both ARM consoles and PCs. Couchmix
+provides the browser, a local web server and controller support.
+
+> **Check your version**
+>
+> The kit and console software on the `main` branch support web games.
+> [Version 0.2.0](https://developer.couchmix.gg/docs/start/install/#check-your-kit-version) only supports
+> native games. Run `couchmix init --help` and look for `web` in the list of
+> templates.
+
+## Play a static game
+
+Put the HTML, scripts and assets in one folder. For example, a small game
+called Paddle might have these files.
+
+```text
+paddle/
+  index.html
+  game.js
+  assets/ball.png
+```
+
+With a [paired console](https://developer.couchmix.gg/docs/start/pair/), run these commands inside
+`paddle/`.
+
+```sh
+couchmix init --template web
+couchmix check --arch web
+couchmix dev
+```
+
+The kit opens `index.html` on the TV. Save a change to `game.js` and the
+game restarts. Press **q** in the terminal to stop watching. Use
+`couchmix push --launch` to keep a copy in the console library.
+
+If the first page is `play.html`, edit
+[couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/) before running `check`.
+
+```json
+{
+  "games": {
+    "paddle": {
+      "title": "Paddle",
+      "players": 2,
+      "entry": "play.html"
+    }
+  }
+}
+```
+
+Use a relative path to a real `.html` file. The kit rejects a link as the
+entry page, native Linux binaries anywhere in the package, and the native
+fields `exec` and `env`.
+
+## First launch and offline play
+
+The first web game needs a shared browser runtime. With game development
+access, connect the console to the internet so it can install the runtime
+if needed. The game itself can stay offline.
+
+With full console access, `couchmix dev`, `run` or `push` can download it and
+send it to the console over your local network. Other web games reuse it.
+
+If both devices are offline, the console needs the runtime installed or
+your computer needs a cached copy that matches the console's OS. After an
+OS update, try a launch while you're still online in case the required
+version changed.
+
+## Read a controller
+
+Poll `navigator.getGamepads()` once per frame. Slots 0 to 3 correspond to
+players 1 to 4. A disconnected controller leaves an empty slot. This example
+prints a message once each time player 1 presses the bottom face button.
+
+```js
+let wasDown = false
+function readPad() {
+  const pad = navigator.getGamepads()[0]
+  const down = pad?.buttons[0].pressed ?? false
+  if (down && !wasDown) console.log('Player 1 pressed A')
+  wasDown = down
+  requestAnimationFrame(readPad)
+}
+readPad()
+```
+
+Run [couchmix logs](https://developer.couchmix.gg/docs/develop/debug/) to see the message. Uncaught
+errors and unhandled promise rejections also appear in the game log.
+
+## Save progress and load assets
+
+Use `localStorage` or IndexedDB to save during play. Couchmix keeps each
+player profile's saves separate. Local Dev and the version installed from
+GitHub also have separate saves.
+
+Bundle scripts, fonts, sounds and images with your game and load them with
+relative URLs. Internet access is off by default. The browser runs in one
+fullscreen window. Popups, file pickers and Node.js APIs are unavailable.
+
+Use Canvas or WebGL2 for graphics and Web Audio for sound. The runtime
+requires hardware WebGL2. For video, use WebM with VP9 or AV1. For sound,
+use Ogg Opus, Vorbis, PCM WAV, FLAC or MP3. The runtime can't decode H.264
+or AAC, even if the browser reports support.
+
+## Package a static folder
+
+From the `paddle/` folder, make one archive for both console types.
+
+```sh
+couchmix pack --arch web
+tar -tzf build/paddle-web.tar.gz
+```
+
+Look for `couchmix.json`, the entry page and every file the page loads.
+When you [publish on GitHub](https://developer.couchmix.gg/docs/publish/release/), keep the
+`paddle-web.tar.gz` filename. If a release also includes a native build
+for the same game and processor, the console prefers that build.
+
+## Package an npm build
+
+If your project uses a bundler, check the files it produces. For a project
+with a build script and a `package-lock.json`, start in the folder containing
+`package.json`.
+
+```sh
+couchmix init --template web
+npm ci
+npm run build
+couchmix pack --arch web --dir dist --no-build
+```
+
+Use `npm install` if you don't have a lockfile. If the build writes
+`dist/index.html`, keep `entry` set to `index.html`. The kit treats `dist/` as
+the root of the package. That also keeps tools and dependencies in
+`node_modules/` out of the archive.
+
+With a `build` script in `package.json`, the generated GitHub workflow runs
+the npm build and packages `dist/` once. If your build writes to another
+folder, change both `--dir` above and the workflow's `dir` input.
+
+To [try the archive on the console](https://developer.couchmix.gg/docs/build/existing/#test-an-exported-folder),
+unpack it outside the Git checkout and run `couchmix run` in the new folder.
+This works even when Git ignores `dist/`.
+
+---
+
+# Multiple games in one repository
+
+> Keep one couchmix.json at the repository root and give each game a slug and folder. Use --game to choose which game to test or release.
+
+[Source](https://developer.couchmix.gg/docs/build/multiple-games/) · Updated 2026-12-14
+
+To check whether your kit supports multiple games, run `couchmix check --help`
+and look for `--game`. [Version 0.2.0](https://developer.couchmix.gg/docs/start/install/#check-your-kit-version)
+supports one game per repository.
+
+Keep one `couchmix.json` at the Git repository root. Each game gets a key,
+called a *slug*, and a path to its folder. The slug identifies the game's
+saves and releases, so keep it when you rename or move the folder.
+
+## Add two games
+
+For a new collection, create the Git repository **before** you add the games.
+That tells the kit where to put the shared
+[manifest](https://developer.couchmix.gg/docs/reference/manifest/).
+
+```sh
+git init arcade
+cd arcade
+couchmix new games/pong
+couchmix new games/racer
+```
+
+If you already have both games in a Git checkout, run `couchmix init` in each
+folder instead.
+
+```sh
+couchmix -C games/pong init
+couchmix -C games/racer init
+```
+
+A minimal `couchmix.json` for the two starters only needs the paths and launch
+commands.
+
+```json
+{
+  "games": {
+    "pong": {
+      "path": "games/pong",
+      "exec": ["bin/game"]
+    },
+    "racer": {
+      "path": "games/racer",
+      "exec": ["bin/game"]
+    }
+  }
+}
+```
+
+Each `exec` starts at the game's own folder. Pong runs `games/pong/bin/game`
+and uses `games/pong/cover.png`. It can have its own
+[build and watch settings](https://developer.couchmix.gg/docs/reference/config/) in
+`games/pong/couchmix-dev.json`.
+
+## Choose a game
+
+At the repository root, pass the slug with `--game`.
+
+```sh
+couchmix check --game pong
+couchmix dev --game racer
+```
+
+Inside a game's folder or one of its subfolders, the kit chooses the nearest
+game. If two games use the same folder, they share files and you need to pass
+`--game` to choose between them.
+
+If a game lives at the repository root, the kit skips the other games' folders
+when it watches, syncs or packages that game.
+
+## Package one game
+
+For an export in `games/pong/dist/`, use either command. The kit resolves
+`--dir` and `-o` from the directory where the command runs.
+
+```sh
+# From the repository root
+couchmix pack --game pong --dir games/pong/dist --no-build
+
+# From the game folder
+cd games/pong
+couchmix pack --dir dist --no-build
+```
+
+The archive contains a new `couchmix.json` with only Pong's entry. The kit
+drops `path` because the files are now at the root of the archive.
+
+## Choose a provider per game
+
+A private checkout can [publish to itch.io](https://developer.couchmix.gg/docs/publish/itch/). Use
+`couchmix publish-target --game pong itch:alice/pong` and supply the
+export options for that game. Configure each other game separately.
+Each itch.io project represents one game. A game without a configured
+target defaults to GitHub and needs a public repository for console lookup.
+
+## Release one game at a time
+
+The kit creates `.github/workflows/release-pong.yml` and
+`.github/workflows/release-racer.yml`. After you commit and push the project,
+preview Pong's first release.
+
+```sh
+couchmix release --game pong v0.1.0 --dry-run
+```
+
+Look for the tag `pong/v0.1.0`. Remove `--dry-run` to publish. Racer keeps its
+own version. If you prefer one version for the whole collection, use a
+[shared release workflow](https://developer.couchmix.gg/docs/publish/workflows/).
+
+## List games in Discover
+
+For GitHub, once both builds are published, you can
+[submit the games for review](https://developer.couchmix.gg/docs/publish/discovery/#submit-a-game)
+together. Preview the change from the repository root.
+
+```sh
+couchmix submit --game pong --game racer --dry-run
+```
+
+Remove `--dry-run` to submit. Adding a new slug later requires its own
+approval. Players can always look up a public game by `owner/repo/slug`.
+
+For itch.io, repeat `--game` to preview separate one-file pull requests.
+Submit games from different providers in separate commands.
+
+---
+
+# Playtest on your console
+
+> Run couchmix dev to rebuild and restart the game on a paired console when you save. Use couchmix run for one session or couchmix push to keep a copy.
+
+[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-14
+
+From your game folder, start a session on a [paired console](https://developer.couchmix.gg/docs/start/pair/).
+
+```sh
+couchmix dev
+```
+
+The kit builds on your computer, sends changed files over SSH, and starts
+the game on the console. Save a source file and watch the terminal. Once the
+build succeeds, the game restarts with your changes. If the build fails,
+fix the error and save again.
+
+For a [repository with several games](https://developer.couchmix.gg/docs/build/multiple-games/), you can
+also run `couchmix dev --game pong` from the repository root.
+
+## With game development access
+
+A [laptop approved for game development](https://developer.couchmix.gg/docs/start/pair/#game-development-only)
+can run `dev`, `run` and `push` for any player. The console runs the build
+in the game sandbox. The build command runs directly on the laptop, so
+review it before trying someone else's project.
+
+Local Dev games are visible during a session. If you and another developer
+use the same slug, you update the same game. Saves and play history follow
+the active profile. Only the watch that started a playtest can restart it.
+If another game is running, quit it on the TV first.
+
+Switching profiles, putting the console to sleep or restarting it ends the
+session. Run the command again to start a new one. A dropped connection
+also ends the watch. The laptop keeps its approval.
+
+Internet starts off even for games that request it. A parent can change
+**Settings → Parental controls → Local Dev internet access** for each
+game. The choice applies across edits and during a temporary unlock.
+Turning off parental controls keeps the shared project's internet setting.
+You can then change it from **Game info** too.
+A GitHub release of the same game needs its own approval.
+
+## Control the session
+
+Press these keys in the terminal running `couchmix dev`.
+
+| Key | What it does |
+| --- | --- |
+| `r` | Rebuild and restart. With full access this also reconnects after a dropped connection. |
+| `c` | Check the current files and print the game's entry point. |
+| `p` | Save a PNG in `build/screenshots/`. |
+| `h` | Press Home to pause the game and open the launcher. |
+| `s` | Reset the active profile's save for this local game and restart. |
+| `q` | Stop watching. The game can keep running on the console. |
+
+Screenshots and save resets require full console access.
+Both `s` and `couchmix run --reset-save` move the current save aside.
+The game starts fresh on that profile. Other profiles keep their saves.
+
+## Run once or keep a build
+
+Use `run` when you want to try a build without restarting on edits.
+
+```sh
+couchmix run
+```
+
+Use `push` to leave a copy in the library for someone to play later. Add
+`--launch` to start it right away.
+
+```sh
+couchmix push --launch
+```
+
+The build command gets `COUCHMIX_ARCH` from the console. It also gets
+`COUCHMIX_BUILD_PROFILE=dev` for `dev` and `run`, or `release` for `push`.
+All three use the same local game ID, such as `dev:pong`. The version
+installed from GitHub has its own saves.
+
+## When an edit doesn't show up
+
+1. Press `r`. If the change appears, check that the file matches a `watch`
+   pattern in [couchmix-dev.json](https://developer.couchmix.gg/docs/reference/config/).
+2. Run `couchmix dev --verbose` to see how many files each sync sends.
+   The kit skips files that Git ignores. Run `git check-ignore -v bin/game`
+   in a Git checkout to see which rule excludes your executable.
+3. Press `c` and compare the path with the file your build writes. Update
+   [couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/) if they differ.
+
+If the game starts and then exits, [read the last run's log](https://developer.couchmix.gg/docs/develop/debug/).
+
+---
+
+# Debug a game
+
+> Run couchmix logs and couchmix stats in a second terminal during playtests. Screenshots and virtual controller input require full console access.
+
+[Source](https://developer.couchmix.gg/docs/develop/debug/) · Updated 2026-12-14
+
+[Common errors and fixes](https://developer.couchmix.gg/docs/develop/troubleshooting.md)
+
+Keep `couchmix dev` running and open a second terminal in the same game
+folder. These commands inspect the selected console. If you have several,
+pass the same `--console` name or ID in both terminals.
+
+With [game development access](https://developer.couchmix.gg/docs/start/pair/#game-development-only),
+`logs` and `stats` show only Local Dev playtests. These are shared across
+profiles, so keep private data out of logs. Use `-n` with a value from 0
+to 500. Display details, virtual controllers and screenshots require
+full console access.
+
+## Read the last run's log
+
+```sh
+couchmix logs --no-follow -n 100
+```
+
+This prints up to 100 lines from the latest game on the console. Check the
+run name at the top if someone else has used the console. To follow the
+output through restarts, run `couchmix logs`. Press Ctrl+C to stop reading.
+
+If a native game crashes, `couchmix dev` can print the file and line where
+it failed. For C or C++, compile with `-g -fno-omit-frame-pointer` and keep
+debug symbols in the executable you send. The SDL3 starter already does
+this. On consoles with developer backtraces enabled, the crash tracer works
+with dynamically linked local builds. A stripped binary may show only
+addresses.
+
+## Check memory use
+
+```sh
+couchmix stats --once --json
+```
+
+Check `game` and `state` first. While the game is running, compare
+`memory.current` and `memory.peak` with `memory.max`. The values are in
+bytes. The console also reports `gpu_bytes`, `cpu_seconds`, and the screen
+mode and scale when available. CPU seconds accumulate over the run.
+
+To watch memory while you play, run `couchmix stats`. Load a level, return
+to the menu, and repeat. If memory keeps climbing, check which textures and
+sounds the game still holds after leaving the level. See
+[hardware limits](https://developer.couchmix.gg/docs/reference/hardware/) for the budget on your console.
+
+## Reproduce a controller issue
+
+Pick a free player slot from 1 to 4. If you're using a physical controller
+for player one, try player two.
+
+```sh
+couchmix input --pad 2 a right:500ms
+```
+
+This connects a virtual controller, taps A for 100 ms, then holds Right for
+half a second. The kit releases each button before it presses the next one.
+To test what happens when the controller drops out and comes back, run
+each command separately.
+
+```sh
+couchmix input --pad 2 disconnect
+couchmix input --pad 2 connect
+```
+
+Check that the game pauses and the same player can resume. Run
+`couchmix input --pad 2 disconnect` when you're done.
+
+## Capture the screen
+
+```sh
+couchmix screenshot -o frame.png
+```
+
+The PNG shows what's on the console display, including the launcher if
+you pressed Home. Wake the display first if the console is asleep. During
+a [playtest](https://developer.couchmix.gg/docs/develop/playtest/), press `p` instead to save a new
+timestamped file for each capture.
+
+---
+
+# Troubleshoot a Couchmix game or console
+
+> Find the cause of a missing game file, an ARM64 alignment error or a blank screen. Check the USB connection when the dev kit cannot find a board.
+
+[Source](https://developer.couchmix.gg/docs/develop/troubleshooting/) · Updated 2026-12-14
+
+Run `couchmix check` in your game folder first. If the check passes but the
+game closes on the TV, run `couchmix logs --no-follow -n 100` in the same
+folder and verify the game name at the top of the log.
+
+## Why is a file missing when I can see it on disk?
+
+For `the program 'bin/star-hop' is missing from the game directory`, check
+the spelling and capitalization in `exec`. For
+`the HTML entry 'index.html' is missing from the game directory`, check
+`entry`. Both paths start at the root of the package.
+
+When playing from your project, the kit respects Git’s ignore rules.
+Run `git check-ignore -v bin/star-hop` with the missing path. If it prints
+a rule, narrow that rule or [package a clean export](https://developer.couchmix.gg/docs/publish/package/#package-an-export-folder).
+With `couchmix pack --dir dist --no-build`, the program belongs at
+`dist/bin/star-hop`, and `exec` still names `bin/star-hop`.
+
+## Why does the Pi 5 need 16 KiB alignment?
+
+The Pi 5 uses 16 KiB memory pages. The kit checks every ARM64 package
+so the same build also works there. If an error includes
+`isn't aligned for 16 KiB pages` and `PT_LOAD`, relink the file named
+in the error. With GCC or Clang, pass `-Wl,-z,max-page-size=16384` at
+link time. A bundled library can fail this check even if the main
+executable passes. [Check the native binaries](https://developer.couchmix.gg/docs/reference/runtime/#native-binaries)
+again with `couchmix check --arch arm64`.
+
+If the error says `is built for another machine`, check the
+[CPU target](https://developer.couchmix.gg/docs/reference/hardware/#build-targets) instead. Use a separate
+export folder for each CPU to keep old libraries out of the package.
+
+## Why does a native game open on my desktop but show a blank screen on the TV?
+
+Check the game log for an X11 or renderer initialization error. Couchmix
+provides Wayland without an X server. Enable Wayland in the engine build and
+check that it can select a renderer the console supports.
+
+For example, `Needs Vulkan 1.2. This console supports OpenGL ES 3.1.`
+means the declared graphics requirement blocks launch. If the game can also
+run on GLES, test that path on the device before you add it to
+[`hardware.graphics`](https://developer.couchmix.gg/docs/reference/hardware/#declare-requirements).
+Listing a fallback in the manifest won't switch renderers for you.
+
+## Why does a 2D web game say “Hardware WebGL2 is unavailable”?
+
+The shared browser checks hardware WebGL2 before it loads the game, even
+when the game uses a 2D canvas. Test on a console with accelerated WebGL2.
+If the page loads but assets are missing, check the log for HTTP 404 errors,
+then check relative URLs and capitalization in the [web package](https://developer.couchmix.gg/docs/build/web/).
+
+## Why can't the kit find a board over USB?
+
+For `no recovery board found`, use a USB data cable and follow the
+procedure for your exact board. Disconnect power before changing connections.
+
+- [Raspberry Pi 5](https://couchmix.gg/devices/raspberry-pi-5/) uses the power
+  button to enter USB boot mode.
+- [ROCK 5C](https://couchmix.gg/devices/rock-5c/) uses the upper blue USB-A
+  port for data and USB-C for power. Check the MaskROM pin locations in the guide.
+- [Orange Pi 5B](https://couchmix.gg/devices/orange-pi-5b/) uses the middle
+  USB-C port for data and the outer USB-C port for power. Hold MaskROM while
+  applying power. Android's USB ID `2207:0006` changes to `2207:350b` in MaskROM.
+
+The two Rockchip boards share a recovery USB ID. Select `--board rock5c` or
+`--board opi5b` explicitly. Verify the device and back up data before
+[flashing](https://developer.couchmix.gg/docs/reference/cli/). Writing an image erases the selected storage.
+
+---
+
+# Package a game
+
+> Run couchmix pack to build and check a release archive in the build folder. Package a web game once or make a separate native archive for each processor.
+
+[Source](https://developer.couchmix.gg/docs/publish/package/) · Updated 2026-12-14
+
+[Common errors and fixes](https://developer.couchmix.gg/docs/develop/troubleshooting.md)
+
+For GitHub, run `couchmix pack` in your game folder to see what players will download.
+The command runs your build, checks the files and writes a `.tar.gz` archive under
+`build/`. You can do this without a console or GitHub account.
+For itch.io, [inspect a separate clean export](https://developer.couchmix.gg/docs/publish/package/#inspect-an-itch-export).
+
+```sh
+couchmix pack
+```
+
+The last two lines show the archive path, size, and SHA-256 checksum.
+Use `couchmix pack --json` if a script needs these values.
+
+## Choose a target
+
+For a [web game](https://developer.couchmix.gg/docs/build/web/), run `couchmix pack --arch web` once.
+The same archive runs on ARM64 and AMD64. For a native game, make one
+archive per CPU. Here are the filenames for the slug `my-game`.
+
+| Target | File in `build/` |
+| --- | --- |
+| Web, both CPUs | `my-game-web.tar.gz` |
+| ARM boards and handhelds | `my-game-linux-arm64.tar.gz` |
+| Intel and AMD PCs | `my-game-linux-amd64.tar.gz` |
+
+To build both native versions, run these commands.
+
+```sh
+couchmix pack --arch arm64
+couchmix pack --arch amd64
+```
+
+The kit sets `COUCHMIX_ARCH` for each build. Your build command needs to
+produce a Linux executable and libraries for that CPU. The
+[SDL3 starter](https://developer.couchmix.gg/docs/build/sdl3/) handles both targets. Without `--arch`,
+the kit chooses web for a manifest with `entry` and checks the built
+files for native games.
+
+## Package an export folder
+
+If you've already built the game in `dist/`, run this from the project
+folder.
+
+```sh
+couchmix pack --dir dist --no-build
+```
+
+The contents of `dist/` become the root of the archive. For example, if
+[couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/) says `"exec": ["bin/game"]`,
+put the program at `dist/bin/game`. For `"entry": "index.html"`, put the
+page at `dist/index.html`. Include the game's assets in `dist/` too.
+
+The kit writes a new `couchmix.json` with just the selected game. It drops
+the repository's `path` field and replaces any manifest in the export. If
+the export has no cover, the kit uses the one in your game folder.
+
+## Inspect the files
+
+For the ARM64 example, list the archive contents with `tar`.
+
+```sh
+tar -tzf build/my-game-linux-arm64.tar.gz
+```
+
+Look for `couchmix.json`, the program, and its assets at the paths you
+expect. Check for files you meant to keep private, too. When packing a
+separate export folder, the kit includes files there even if Git ignores
+them. When packing the project directly, it respects Git's ignore rules
+and can include source files.
+
+If packaging fails, check these common causes.
+
+- **Missing program.** Check the path and capitalization against `exec`.
+  When packing the project, check whether Git ignores the program.
+- **Wrong architecture.** Remove leftover libraries from a previous
+  export and rebuild for one CPU at a time. ARM64 builds must support
+  [16 KiB pages](https://developer.couchmix.gg/docs/reference/runtime/).
+- **Too many files.** Keep each archive below 2 GiB with at most
+  32,768 files and directories combined. Leave out build caches and
+  dependencies used only during development.
+
+Keep the generated filenames when you [publish the release](https://developer.couchmix.gg/docs/publish/release/).
+
+## Inspect an itch export
+
+[Publishing to itch.io](https://developer.couchmix.gg/docs/publish/itch/) always uses a clean export.
+To inspect a build before you publish, run your exporter for one target and
+edition, then package that folder locally. From the current SDL3 starter's
+game folder, run the following commands. For another engine, replace the
+first line with your exporter.
+
+```sh
+COUCHMIX_BUILD_PROFILE=release COUCHMIX_ARCH=arm64 COUCHMIX_EDITION=full python3 build.py
+couchmix pack --game star-hop --arch arm64 --no-build --dir dist/arm64/full
+tar -tzf build/star-hop-linux-arm64.tar.gz
+tar -xOzf build/star-hop-linux-arm64.tar.gz couchmix.json
+```
+
+Look for only the selected game, its launch target and runtime files.
+Check ignored and generated files in the export as well. Exclude other
+games, links, private keys, configuration, C/C++ source and build caches.
+Check the demo separately for paid content. Inspect scripts and bundled
+JavaScript for secrets.
+
+`pack` applies the general archive checks. The itch.io release adds
+stricter checks. It rejects hidden files, linked files, exported manifests,
+common source and configuration files, and JavaScript and CSS source maps.
+Let the kit generate the manifest. A release dry run previews the plan
+without building or validating the package.
+
+Use `couchmix release` to publish. It stages the validated archive and
+`couchmix-release.json` together, then uploads the directory with Butler.
+The generated descriptor binds the game ID, slug, CPU, edition and version
+to the archive name, size and SHA-256. A plain tarball uploaded alone
+won't have that descriptor.
+
+---
+
+# Publish on GitHub
+
+> Publish a game from a public repository with GitHub Releases. Couchmix prefers a matching native archive and falls back to a web build when available.
+
+[Source](https://developer.couchmix.gg/docs/publish/release/) · Updated 2026-12-14
+
+This is the default release path for a public repository. To keep your
+source private or sell the game, see [Publish on itch.io](https://developer.couchmix.gg/docs/publish/itch/).
+
+Players download your game from a GitHub Release. Publish one archive for
+a web game or one per CPU for a native game. If a release has both, the
+console prefers the native build for its CPU and uses the web build when
+that native build is missing.
+
+## Prepare the repository
+
+1. Push your game to a public GitHub repository. Set its Git remote name
+   to `origin`.
+2. On the default branch, check that [couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/)
+   is at the repository root. Commit the cover image in your game folder.
+3. Check that you committed the [release workflow](https://developer.couchmix.gg/docs/publish/workflows/)
+   under `.github/workflows/`. If you build on your own computer, you can
+   skip this step.
+4. Run `git status`. Commit any remaining source or asset changes and push
+   them before you tag the game.
+
+## Preview the release
+
+```sh
+couchmix release v0.1.0 --dry-run
+```
+
+Check the repository, tag, and whether the kit plans to push a tag or
+upload a build. A dry run skips the build and leaves GitHub unchanged.
+To verify a local build, [pack it first](https://developer.couchmix.gg/docs/publish/package/).
+
+## Publish with GitHub Actions
+
+With the generated workflow in place, run this from your game folder.
+
+```sh
+couchmix release v0.1.0
+```
+
+The kit tags the current commit and pushes the tag to `origin`. Open the
+**Actions** link it prints to follow the build. When the workflow finishes,
+check **Releases** for the files that match your game.
+
+- The web workflow uploads `my-game-web.tar.gz`.
+- The SDL3 starter uploads `my-game-linux-arm64.tar.gz` and
+  `my-game-linux-amd64.tar.gz`.
+
+## Upload from your computer
+
+Use `--upload` if the build depends on tools you have locally. This is also
+the default when the kit can't find a release workflow. Install the GitHub
+CLI and run `gh auth login` first.
+
+If you have already exported the game to `dist/`, use this command
+instead of pushing a tag.
+
+```sh
+couchmix release v0.1.0 --upload --dir dist --no-build
+```
+
+The kit checks the export, packages it, and uploads it to GitHub. A web
+game needs only one upload. For a second native target, export that build
+to a clean `dist/` and run the same command with the same tag. The kit
+leaves existing uploads in place.
+Use a new version to replace a build players can already download.
+
+For custom release notes, add `--notes "Added two-player mode"` or
+`--notes-file CHANGELOG.md` to the upload command.
+
+## Try the published version
+
+On the console, open **Search** and enter `owner/repo` for all games or
+`owner/repo/slug` for one. Select **Install**, then **Play**. This copy has
+separate saves from **Local Dev**. Share the same search term with testers
+as soon as the build is ready.
+
+## Submit to Discover
+
+To include the game in **Discover** and keyword search, sign in with
+`gh auth login` and run this command in your checkout after the release
+has finished.
+
+```sh
+couchmix submit
+```
+
+Choose the games to [submit for review](https://developer.couchmix.gg/docs/publish/discovery/#submit-a-game).
+You can also offer [optional developer support](https://developer.couchmix.gg/docs/publish/discovery/#offer-developer-support).
+Publishing a build never submits it automatically. Once a game is listed,
+future releases need no new catalog submission.
+
+For the next version, see [updates and pre-releases](https://developer.couchmix.gg/docs/publish/updates/).
+
+---
+
+# Publish on itch.io
+
+> The itch.io preview lets you publish a free game, paid game or demo while keeping the source private. Use Butler locally or a protected GitHub Actions workflow.
+
+[Source](https://developer.couchmix.gg/docs/publish/itch/) · Updated 2026-12-14
+
+Keep your source private and ship a downloadable Couchmix build through itch.io.
+You can publish locally without Git or GitHub, or build from a private GitHub
+repository. Each game gets its own itch.io project. A demo and the full game
+share a project, a manifest slug and a save format.
+
+> **Preview**
+>
+> Use a kit that includes `couchmix publish-target`. Pilot distribution
+> depends on live tests of local Butler uploads and protected GitHub Actions
+> releases. Use a controlled project and keep uploads hidden while checking
+> their access settings. Preview consoles support public Search. Linking
+> and installs require a console with itch.io device authorization enabled.
+> New paid checkouts require separate activation.
+
+## Set up the project
+
+1. [Create a downloadable project](https://itch.io/docs/creators/getting-started)
+   on itch.io. Even a Couchmix web game needs a downloadable package. An
+   embedded browser game alone won't work.
+2. Choose a free game, pay what you want, or a [minimum price](https://itch.io/docs/creators/pricing)
+   for the full game. Leave individually priced files and preorders out of
+   this release. For sales, read the [payment options](https://itch.io/docs/creators/payments).
+   Choose **Collected by itch.io** if you want itch.io to act as merchant of
+   record. With direct payments, you take that role.
+3. Copy the creator and project names from the public address. For example,
+   `https://alice.itch.io/star-hop` becomes `itch:alice/star-hop`. Replace
+   these examples with your own project. For a draft, pass `--game-id` with
+   the number from **Edit game**. Never copy the secret draft link.
+4. Keep one [couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/) at your repository
+   root. Try the game with `couchmix dev --game star-hop` before publishing.
+
+## Make a clean export
+
+The current [SDL3 starter](https://developer.couchmix.gg/docs/build/sdl3/) exports `bin/game` and the
+contents of `assets/` to `dist/{arch}/full` when `COUCHMIX_EDITION=full`.
+An itch.io release sets this automatically. A normal build leaves the
+edition unset and skips the export.
+For another engine, have your [build command](https://developer.couchmix.gg/docs/reference/config/#publish)
+write the runnable files into an empty folder for each target and edition.
+The paths inside each folder must match `exec` or `entry` in the manifest.
+The kit adds the selected game’s manifest and can pick up your cover.
+
+An optional demo needs a **separate export** that leaves out paid levels,
+assets and code. Use `--demo-dir 'dist/{arch}/demo'` only after implementing
+that build. The stock starter refuses to publish a demo until you provide one.
+[Inspect each export](https://developer.couchmix.gg/docs/publish/package/#inspect-an-itch-export)
+before releasing it. Anyone who can download the package can inspect or
+copy it, including the JavaScript in a web game.
+
+## Publish locally
+
+[Install Butler](https://itch.io/docs/butler/installing.html) 15.32.0 or newer,
+add it to your PATH and sign in to the creator account. This example builds
+for both native targets. Select only CPUs your exporter supports. For HTML,
+replace both `--arch` options with `--arch web`.
+
+```sh
+butler login
+couchmix publish-target --game star-hop itch:alice/star-hop --mode local \
+  --arch arm64 --arch amd64 --full-dir 'dist/{arch}/full'
+couchmix release --game star-hop v1.0.0 --dry-run
+couchmix release --game star-hop v1.0.0
+```
+
+The first command after login previews the changes before saving them to the
+game folder’s `couchmix-dev.json`. The release dry run shows the plan and
+prerequisites. The actual release builds each export, validates it and
+prints its inventory. Butler pushes to the **numeric game ID** to keep an
+address change from redirecting an upload.
+
+For an existing export, run from the repository root and identify exactly
+one CPU and edition. This also works for a local retry of an Actions build.
+
+```sh
+couchmix release --game star-hop v1.1.0 --upload --no-build \
+  --arch arm64 --edition full --dir games/star-hop/dist/arm64/full
+```
+
+## Build with GitHub Actions
+
+For the current native starter, the short setup command selects both CPUs
+and Actions by default. For another game, supply `--mode actions`, the
+target options and export paths as in the local example.
+
+To generate the workflow, use a released kit or run `dev/couchmix-dev`
+from a launcher source checkout at a publicly available commit. The
+workflow pins the kit's version and SHA-256 or the exact source commit.
+An unversioned development zipapp cannot supply this pin. Use
+[`--mode local`](https://developer.couchmix.gg/docs/publish/itch/#publish-locally) if you cannot pin the kit or protect
+release tags.
+
+```sh
+couchmix publish-target --game star-hop itch:alice/star-hop --dry-run
+couchmix publish-target --game star-hop itch:alice/star-hop
+```
+
+- Use a private, non-fork repository. Protect tags matching `star-hop/v*`
+  with a ruleset that limits creation and updates to trusted maintainers.
+  An unprotected tag fails the workflow before publication. For native
+  games, check that your account can use the
+  [hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+  for both CPUs. Native builds run in the SDK. HTML games build once on
+  the Ubuntu runner using its Node.js toolchain outside the SDK.
+- Add the [Butler credential](https://itch.io/docs/butler/login.html) as
+  the Actions secret `BUTLER_API_KEY`. Keep it out of the checkout, workflow
+  text, build scripts and game files.
+- Review and commit `couchmix.json`, the selected `couchmix-dev.json`,
+  `.github/workflows/release-star-hop.yml` and the inputs needed to build.
+  If the workflow path already holds different content, the kit shows a
+  diff and stops. Review the old workflow and move it aside yourself if
+  appropriate. Review any other workflows that can publish from the same tag.
+- Run `gh auth login` to let the kit check repository privacy before it
+  pushes a tag. Run `couchmix release --game star-hop v1.0.0 --dry-run`
+  to inspect the plan. Remove `--dry-run` to push `star-hop/v1.0.0`.
+  If the kit cannot rule out a second publisher, review the triggers before
+  tagging manually.
+
+The [workflow](https://developer.couchmix.gg/docs/publish/workflows/#private-itch-builds) builds the tagged
+commit. Open the Actions summary after the run, including after partial
+failures. The same checklist appears in the terminal for local releases.
+
+## Make new uploads available
+
+**Every new channel starts hidden.** Adding an architecture or demo later
+creates another channel. Pushing an update to an existing channel preserves
+its visibility.
+
+| Target | Full channel | Demo channel |
+| --- | --- | --- |
+| ARM64 | `couchmix-linux-arm64` | `couchmix-linux-arm64-demo` |
+| AMD64 | `couchmix-linux-amd64` | `couchmix-linux-amd64-demo` |
+| Web | `couchmix-web` | `couchmix-web-demo` |
+
+1. Open the **Edit game** link in the report, or find the project on your
+   [creator dashboard](https://itch.io/dashboard). Match each new channel
+   to the report’s edition.
+2. Keep full uploads at the project price. Mark **only demos** as free
+   demos on itch.io. The channel name cannot set access rights.
+3. Check the files and visibility before unhiding the intended uploads.
+   Publish the project page when ready. Test [as a separate player](https://developer.couchmix.gg/docs/publish/itch-play/)
+   who does not own the game. Confirm the demo works and the paid bytes
+   remain unavailable to that account. Check a buyer separately.
+
+Share `itch:alice/star-hop` for direct Search. A public listing in **Discover**
+is optional. Preview it with `couchmix submit --game star-hop --dry-run`.
+[Review the exact public fields](https://developer.couchmix.gg/docs/publish/discovery/#submit-an-itch-game)
+before submitting.
+
+## Troubleshooting and withdrawal
+
+- **Draft or identity check failed.** Check the ID, URL and creator login.
+  If the creator API cannot verify a draft, publish the page with all uploads
+  hidden before retrying. Reconfigure a changed project explicitly.
+- **Build failed.** Check the requested CPU and edition. For the native
+  starter, install the native or cross compiler, Docker or Podman. Other
+  engines need their own exporters. Ensure the build outputs the executable
+  or HTML entry under the exact configured folder.
+- **Partial release.** A channel may already be live even if another failed.
+  Check completed, pending, failed and unattempted channels on the dashboard.
+  Let pending work finish. On retry the kit compares the files with the remote
+  build signature before skipping a channel at the same version. Use a
+  [new stable version](https://developer.couchmix.gg/docs/publish/updates/#itch-updates) for changed bytes.
+- **Wrong build or file visibility.** Hide the affected upload immediately
+  in **Edit game** and correct the access settings. Replace bad bytes with a
+  new version. To withdraw a listing, request deletion of its file in
+  `couchmix/catalog`. Listing removal and upload visibility are independent.
+  Existing local copies can still play offline.
+
+---
+
+# Play an itch.io game
+
+> On a preview console, search for a public itch.io game by address without signing in. Installs require a compatible package and a console with sign-in enabled.
+
+[Source](https://developer.couchmix.gg/docs/publish/itch-play/) · Updated 2026-12-14
+
+On a console with the itch.io preview, enter the game's address in
+**Search**, for example `itch:alice/star-hop`. You can find public
+projects without signing in or waiting for a Discover listing. Only
+games with a compatible downloadable Couchmix package can install.
+
+Some preview builds support browsing only. Connecting a profile and
+installing games require a console with itch.io sign-in enabled. New
+paid checkouts can be switched off separately. In that case, linked
+players can still try demos, install free games, recover purchases and
+update games they can access.
+
+## Connect a profile
+
+Use the Couchmix profile you want to link. Go to **Settings → itch.io**
+or choose the connect action on the game's page.
+
+1. Scan the **Connect** QR code on the TV with your phone. You can use
+   Wi-Fi or mobile data. Check that the page opens on `https://itch.io`
+   before signing in.
+2. Compare the code on itch.io with the one on the TV. Cancel if they
+   differ. If they match, review the permissions and approve access on
+   your phone. The console checks for approval automatically.
+3. Check the name on the TV. **✓ Connected as @bob** means that profile
+   now uses Bob's account. The first connection and reconnecting the same
+   account finish automatically. Replacing a different account requires
+   confirmation on the TV. Canceling keeps the existing connection.
+
+Connecting alone never buys or downloads anything. If you already asked
+to install a game, the console resumes that request. A free game or demo
+may require connecting a free account once per profile.
+
+Keep both codes private. If the QR code expires, start again on the TV and
+scan the new one. The short code is only for comparison.
+
+## Install or buy
+
+Choose **Install demo** to try a separate free build when one is available.
+For a paid game, choose **Buy & install on itch.io**. If you already have
+access, use **Install full game** or **Already own it? Connect account**.
+
+| Starting point | Phone scans |
+| --- | --- |
+| First connection and purchase | Two, one to connect and one for checkout |
+| Connected and buying | One for checkout |
+| Already own it and need to connect | One to connect |
+| Connected with access | None |
+
+For checkout, check the creator's domain on the TV and sign in on your
+phone **as the account shown on the TV**. Your browser might be using
+another account. itch.io shows the final amount and handles payment.
+
+Leave checkout open on the TV while the console checks access. It starts
+the requested download once itch.io grants access. Choose **Play** when
+ready. If you had a demo installed, the full game replaces it and keeps
+your save. Closing checkout stops the automatic install. You can return
+later to install a completed purchase. The code expires after five minutes
+or when the console turns off its display. If you've paid, reopen the
+game and check access with the same account.
+
+## Already paid but still can't install?
+
+Choose **I already bought it** and check the linked username. Use
+[the itch.io receipt](https://itch.io/docs/creators/how-buying-works)
+to claim a guest or gift purchase. A bundle may require claiming the
+individual game. To switch accounts, leave checkout and open
+**Settings → itch.io**. Choose **Check again** after claiming or signing in.
+A new build may still be processing, or the creator may need to correct file
+access. Keep the receipt and contact the creator if necessary.
+**Don't pay a second time.**
+
+## Play offline or disconnect
+
+The installation is shared across profiles, with separate player saves.
+Updates and reinstalls require current download access. Anyone allowed
+to play can still launch the installed game offline. A game's own online
+features may need a connection.
+
+**Settings → itch.io → Disconnect from this profile** removes this profile's connection
+even offline. Other profiles, installations and saves remain. To revoke
+Couchmix access at itch.io, open [Settings → API keys](https://itch.io/user/settings/api-keys).
+Revocation can affect other profiles and consoles using the same authorization.
+Use a trusted console. A system administrator or a computer paired with
+full shell access can read local credentials.
+
+## For parents
+
+With parental controls on, unlock the adult controls to browse the store,
+connect an account, purchase, install or update. A **Play once** grant
+only lets a child play that build. It also works offline.
+
+Review the installed game's content rating and internet request before
+allowing it for everyone. An omitted rating means the content is unknown.
+You can choose whether the child may use the internet in that game.
+Review each new build, including a full game that replaces a demo at the
+same version. If installation fails, the old game and its approval stay
+in place.
+
+---
+
+# Release workflows
+
+> Customize the GitHub Actions workflow generated by couchmix new or init. GitHub builds the commit you tag and can publish separate versions for each game.
+
+[Source](https://developer.couchmix.gg/docs/publish/workflows/) · Updated 2026-12-14
+
+`couchmix new` and `couchmix init` write a GitHub Actions workflow under
+`.github/workflows/`. Start with that file when you change how your game
+builds. GitHub runs the workflow from the commit you tag.
+
+## Private itch builds
+
+[itch.io publication](https://developer.couchmix.gg/docs/publish/itch/#build-with-github-actions)
+uses a separate workflow generated by `couchmix publish-target`. It accepts
+protected tags such as `star-hop/v1.0.0` in a private repository. Keep
+publisher access restricted to trusted tag creators. A new tag builds the
+files committed at that tag. If your private repository cannot protect
+tags, use `--mode local` with a local build or prebuilt export.
+
+The SDK `ghcr.io/couchmix/sdk:v1` runs native builds on `ubuntu-24.04-arm`
+and `ubuntu-24.04`. HTML games build once, directly on `ubuntu-24.04`
+with the runner's Node.js toolchain. Each run uses a
+pinned Couchmix CLI. The jobs transfer private artifacts with one-day
+retention. A validation job checks the entire matrix before a separate
+publisher verifies the digest again. Only its Butler step receives
+`BUTLER_API_KEY`. The publisher never runs your project's build command.
+
+The remaining sections describe GitHub Releases. Keep `couchmix/release-action`
+out of itch.io workflows. Review any matching tag triggers before publication.
+
+## Choose a tag
+
+| Workflow | Example tag | When to use it |
+| --- | --- | --- |
+| `release.yml` | `v1.0.0` | One game or a shared version |
+| `release-pong.yml` | `pong/v1.0.0` | A game with its own version |
+
+For example, if `pong` lives in `games/pong/` and has `release-pong.yml`,
+the following command pushes `pong/v1.0.0`.
+
+```sh
+couchmix release --game pong v1.0.0
+```
+
+The kit looks for the game's own workflow first. If it finds only
+`release.yml`, it expects a shared tag such as `v1.0.0`. With `--upload`,
+the kit always uses the tag exactly as you give it.
+
+## Build a web game
+
+The [web workflow](https://developer.couchmix.gg/docs/build/web/) runs once with `arch: web`. For a
+static game it packages the game folder. If `package.json` has a `build`
+script, the generated workflow installs dependencies, runs `npm run build`,
+and packages `dist/`.
+
+If your build writes to another folder, change `dir` in the release step.
+Set `entry` relative to that folder. For example, use `"entry": "index.html"`
+for `dist/index.html`.
+
+## Build a native game for both CPUs
+
+The starter runs one job on each Linux architecture. Both jobs check out
+the same tag and run the build inside the Couchmix SDK image.
+
+```yaml title=".github/workflows/release.yml"
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arch: arm64, runner: ubuntu-24.04-arm}
+          - {arch: amd64, runner: ubuntu-24.04}
+    runs-on: ${{ matrix.runner }}
+    container: ghcr.io/couchmix/sdk:v1
+    env:
+      COUCHMIX_ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 build.py --force --with native
+      - uses: couchmix/release-action@v1
+        with:
+          arch: ${{ matrix.arch }}
+```
+
+The SDK includes a C and C++ toolchain, CMake, Ninja, and the development
+files for the [console libraries](https://developer.couchmix.gg/docs/reference/runtime/). If your
+engine needs a different build environment, use its Linux build tools
+and keep the release action as the last step.
+
+## Pass the build to the release action
+
+[The release action](https://github.com/couchmix/release-action) checks
+the files, packs them, and uploads the archive to the tag's GitHub
+Release. It skips the build command in `couchmix-dev.json`, so finish the
+build before this step.
+
+For [several games in one repository](https://developer.couchmix.gg/docs/build/multiple-games/), give
+the action the game slug even when it's part of the tag. Set `dir`
+relative to the checkout root, even if your build step runs in a subfolder.
+
+```yaml
+- uses: couchmix/release-action@v1
+  with:
+    game: pong
+    dir: games/pong/dist
+    arch: ${{ matrix.arch }}
+```
+
+Omit `dir` to package the selected game's folder. Omit `tag` to use the
+pushed tag. The `prerelease` input accepts `auto`, `true`, or `false`.
+Set `generate-notes: false` to skip automatic release notes.
+
+## Share a version across games
+
+To release Pong and Racer together, put both builds in `release.yml`.
+Have the workflow run on `v*` tags. Call the action once per web game and
+once per CPU for each native game. For Racer, change `game` to `racer` and
+`dir` to `games/racer/dist`. Remove the separate `release-pong.yml` and
+`release-racer.yml` files when you switch to the shared workflow.
+
+Commit the workflow and run `couchmix release --game pong v1.0.0 --dry-run`.
+Check that the proposed tag is `v1.0.0`. When you publish, the shared
+workflow builds both games regardless of which slug you used to push the
+tag. Only games with a matching archive on that release get an update.
+
+## Recover from a failed job
+
+If one CPU build succeeded, the release may already be visible on that
+console. For a temporary failure, rerun the failed job to add the missing
+archive to the same release. If you changed code or the workflow to fix
+the build, commit the fix and [publish a new tag](https://developer.couchmix.gg/docs/publish/release/).
+
+---
+
+# Get your game into Discover
+
+> Players can find a game by its GitHub address or, on preview consoles, its itch.io address. Submit the game to the Couchmix catalog for review to appear in Discover.
+
+[Source](https://developer.couchmix.gg/docs/publish/discovery/) · Updated 2026-12-14
+
+Players can look up a published [GitHub](https://developer.couchmix.gg/docs/publish/release/) or
+[itch.io](https://developer.couchmix.gg/docs/publish/itch/) game by its address. To reach more people,
+submit the game to the [Couchmix catalog](https://github.com/couchmix/catalog).
+Couchmix reviews each game individually, including free games.
+
+> **itch.io preview**
+>
+> Direct Search by itch.io address works on preview consoles without
+> signing in or waiting for a catalog listing. Connecting a profile and
+> installing games require a console with the itch.io OAuth client enabled.
+> Starting a new paid checkout requires separate activation.
+
+## Find a game on your console
+
+Open **Discover** to browse the catalog. In **Search**, type a few words
+from the game's title, slug, description or repository name. Each word
+must match the same game.
+
+If someone sent you a game address, enter it directly in **Search**.
+This also works for games outside the catalog.
+
+| Enter | What you'll see |
+| --- | --- |
+| `alice/arcade` | Every game in Alice's public repository |
+| `alice/arcade/pong` | Only the game with the slug `pong` |
+| `itch:alice/star-hop` | A single public itch.io project |
+
+For itch.io, follow [Play an itch.io game](https://developer.couchmix.gg/docs/publish/itch-play/) to
+connect a profile, install a demo or buy a game.
+
+For GitHub, open the game and choose **Install**, then **Play**. **View on GitHub**
+shows the repository QR code. If the game offers **Support developer**,
+select it to see a separate QR code and the destination domain. Check the
+domain before opening the link on your phone. Support is optional.
+
+## Submit an itch game
+
+First [publish and check the uploads](https://developer.couchmix.gg/docs/publish/itch/#make-new-uploads-available).
+You need a public project with at least one full Couchmix channel and a
+kit with `publish-target`. You can preview the listing now. Before opening
+a PR, check that [couchmix/catalog](https://github.com/couchmix/catalog)
+has pinned a launcher commit with itch.io support in `.github/launcher-revision`
+and published its first `itch-v1.json`.
+
+```sh
+couchmix submit --game star-hop --dry-run
+couchmix submit --game star-hop
+```
+
+Check the URL, ID, channels and public fields in the preview. Review text
+for private details. The kit reads the selected local manifest and public
+itch.io data. Your private Git remote and launch command stay out of the
+submission. With `gh auth login`, confirming opens a one-file pull request
+in [couchmix/catalog](https://github.com/couchmix/catalog). Select multiple
+itch.io games with repeated `--game` options for separate PRs. Submit
+GitHub games separately. Funding flags apply only to GitHub.
+
+If `gh` is missing or signed out, `--dry-run` still shows the proposed JSON.
+Compare it manually with `itch/<game_id>.json` in the catalog. To submit
+by hand, add or update that file in a catalog fork and open a PR.
+Here is an example for game ID 123456.
+
+```json title="itch/123456.json"
+{
+  "game_id": 123456,
+  "project": "alice/star-hop",
+  "slug": "star-hop",
+  "description": "A two-player planetary platformer.",
+  "players": 2,
+  "hardware": {"memory_mb": 512},
+  "content_rating": {"oars-1.1": {"violence-cartoon": "mild"}},
+  "internet": false
+}
+```
+
+The first five fields are required. Omit optional hardware, content rating
+or networking fields when undeclared. An omitted rating and an explicitly
+empty declaration have different meanings. Never include credentials,
+private paths, checkout links, executable instructions or the full manifest.
+Maintainers review creator authorization and public metadata. They may ask
+you to link the PR from the public project page to establish control.
+
+For a listing correction, submit the changed metadata. To delist, request
+deletion of the game's JSON in a PR. Direct Search still works while the
+project and compatible uploads remain public.
+
+## Prepare your game
+
+For GitHub, commit [couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/) at the root of your
+repository on the default branch. The catalog uses the title, description
+and cover from this branch. When players open a game, the console uses
+the release tag's details and artwork when available.
+
+For example, Alice keeps two games in one repository.
+
+```json title="couchmix.json"
+{
+  "games": {
+    "pong": {
+      "title": "Pong",
+      "description": "Two players",
+      "players": 2,
+      "path": "games/pong",
+      "exec": ["bin/play"]
+    },
+    "snake": {
+      "title": "Snake",
+      "description": "A shared maze",
+      "players": 1,
+      "path": "games/maze",
+      "entry": "index.html"
+    }
+  }
+}
+```
+
+Put covers in `games/pong/cover.png` and `games/maze/cover.png`. For a game
+at the repository root, omit `path` and put `cover.png` next to `couchmix.json`.
+Couchmix also accepts `cover.jpg` and `cover.jpeg`. Keep each image at or
+below 2 MiB.
+
+[Publish a build](https://developer.couchmix.gg/docs/publish/release/) for each game you want listed.
+Test the direct lookup and installation before submitting. Snake's search
+term is `alice/arcade/snake` because the slug comes from the key under
+`games`, even when the folder has a different name.
+
+## Submit a game
+
+Sign in to the [GitHub CLI](https://cli.github.com/) with `gh auth login`.
+Run this in your game checkout.
+
+```sh
+couchmix submit
+```
+
+Choose the games, decide whether to offer developer support, and check the
+diff. When you confirm, the kit opens one pull request in `couchmix/catalog`.
+New games default to support off. The kit leaves your game files and
+releases alone.
+
+For example, preview a submission for Pong and Snake with support enabled
+only for Pong.
+
+```sh
+couchmix submit --game pong --game snake --support pong --dry-run
+```
+
+Remove `--dry-run` to submit. The reviewers check the project's origin and
+release files. For support, explain how you're connected to the original
+author or authorized publisher. Once approved, each game gets its own
+tile after the catalog refreshes. Publish future versions as usual.
+Run [`couchmix submit`](https://developer.couchmix.gg/docs/reference/cli/#couchmix-submit) again to add
+another game or change support for a listed game.
+
+If your kit doesn't recognize `submit`, [check its version](https://developer.couchmix.gg/docs/start/install/#check-your-kit-version)
+or [submit by hand](https://developer.couchmix.gg/docs/publish/discovery/#submit-by-hand). The `couchmix-game` GitHub topic is
+only for older consoles that search by topic.
+
+## Offer developer support
+
+Put your funding options in `.github/FUNDING.yml` on the default branch
+of the game repository. You can use a [GitHub funding platform](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository).
+
+```yaml title=".github/FUNDING.yml"
+ko_fi: alice
+```
+
+You can also link directly to your own site. Replace the example URL with
+your public HTTPS link. The entire URL must fit in the QR code (458 UTF-8
+bytes). Use the ASCII form of the domain (Punycode for an internationalized
+domain) so phones and the TV agree on the destination.
+
+```yaml title=".github/FUNDING.yml"
+custom: ["https://support.alice.example/arcade?from=couchmix#tip"]
+```
+
+Enable support for each game you choose with `couchmix submit`. The
+publisher picks one eligible link for all supported games in the repository.
+It checks Polar, Ko-fi, Buy Me a Coffee, custom links, Patreon, Open
+Collective, Liberapay and GitHub Sponsors in that order. Other platforms
+rank alongside custom links. Ties go to the first URL in alphabetical
+order. Check the destination in the submission preview.
+
+For GitHub Sponsors, set `github: alice` to send players to
+`https://github.com/sponsors/alice`. Couchmix uses the account named in
+the funding link, which can differ from the repository owner. It doesn't
+verify that the page accepts sponsorships, so open it before submitting.
+Custom HTTPS links stay exactly as written, even on `github.com`.
+
+To change the link, edit `FUNDING.yml`. It updates on the next successful
+catalog publication and console refresh, without another review or game
+release. No changes to game code, game permissions or `couchmix.json` are
+needed.
+
+Couchmix uses only the funding links GitHub reports for the repository.
+Deleting `FUNDING.yml` may restore your account's default links. If you
+remove the last eligible link and have no defaults, the support button
+disappears after the catalog refreshes, even if the owner has a public
+GitHub Sponsors page.
+
+To turn off support for just Pong and keep its listing, submit this
+change for review.
+
+```sh
+couchmix submit --no-support pong
+```
+
+## Submit by hand
+
+Without the GitHub CLI, open a pull request to
+[`couchmix/catalog`](https://github.com/couchmix/catalog) in your browser.
+Add or edit one file under `repos/` using the lowercase owner and repository
+name separated by `--`. Read `id` and `owner.id` from
+`https://api.github.com/repos/OWNER/REPO` and replace the example numbers
+with those IDs.
+
+```json title="repos/alice--arcade.json"
+{
+  "repo": "alice/arcade",
+  "repo_id": 918273645,
+  "owner_id": 123456,
+  "games": {
+    "pong": { "support": true },
+    "snake": {}
+  }
+}
+```
+
+Keep the other games in an existing file. Use `{}` for a listing without
+support. Keep payment links in the game repository's `FUNDING.yml`.
+
+## Troubleshooting
+
+**Direct search returns nothing.** Check the repository name, public
+visibility and root manifest on the default branch.
+
+**Direct search works, but keywords don't.** Check that the catalog
+pull request has merged and includes the exact slug. Give the console
+time to refresh. Games in the same repository need separate approvals.
+
+**The tile appears without an Install button.** Check the
+[archive filenames](https://developer.couchmix.gg/docs/publish/package/) on the published release. If
+you've only published a beta, choose **Release channel → Pre-releases**
+on the game's page. See [updates and pre-releases](https://developer.couchmix.gg/docs/publish/updates/).
+
+**The support button is missing.** Check the game's approval and funding
+link. Local Dev copies never show support. Older installations may need
+an update or reinstall to record GitHub's repository and owner IDs.
+Couchmix hides support when the console can't verify its clock or when
+the catalog is seven days old. Cached browsing and installed games still
+work.
+
+---
+
+# Updates and pre-releases
+
+> A GitHub pre-release lets players opt into a public beta. Test the upgrade with existing saves before publishing a stable version.
+
+[Source](https://developer.couchmix.gg/docs/publish/updates/) · Updated 2026-12-14
+
+For itch.io, skip to [stable channel updates](https://developer.couchmix.gg/docs/publish/updates/#itch-updates).
+
+To test a new GitHub version with a smaller group, publish a pre-release. A
+hyphen in the version marks it as a pre-release by default. A hyphen in
+the game slug has no effect.
+
+```sh
+couchmix release v0.2.0-beta.1
+```
+
+Players on **Stable** can see that there's a beta on the game's page.
+They keep getting stable updates until they opt in. The beta is still
+public on GitHub. When you [upload from your computer](https://developer.couchmix.gg/docs/publish/release/#upload-from-your-computer),
+you can override the tag's default with `--prerelease` or `--no-prerelease`.
+
+## Try an update with an existing save
+
+1. On the console, install your last stable release from GitHub. Play
+   until you reach a save point, then close the game. A **Local Dev**
+   build uses a different save.
+2. Open the game's page and choose **Release channel → Pre-releases**.
+   Choose **Update** when the beta appears.
+3. Start the game. Check that you can load the old save and make more
+   progress. Close and reopen the game to verify that it saved.
+4. Switch back to **Stable**. If the stable version is older, choose
+   **Install stable release**. Check what happens when that version
+   opens a save from the beta.
+
+The console keeps one installed version per game. All versions share the
+same [saves and downloaded data](https://developer.couchmix.gg/docs/reference/storage/). If you change
+the save format, keep a copy of the old save before converting it. If
+your game finds a newer format it can't read, leave that save intact.
+
+**Switch version** lets a player choose a specific release. Installing
+a pre-release this way also opts that game into pre-releases. To change
+the default for all games, open **Settings → Storage → Pre-releases**.
+
+## Publish the stable version
+
+Commit and push your final changes. Give the stable version a new tag.
+
+```sh
+couchmix release v0.2.0
+```
+
+On the console, select **Check for update** or **Update** on the game's
+page. The console keeps the installed version until the new copy is
+ready. Allow space for the download and the unpacked game, plus 256 MiB
+of free space. The first [web game](https://developer.couchmix.gg/docs/build/web/) on a console also
+needs room for the shared runtime. Other web games reuse it.
+
+## How versions sort
+
+Use tags such as `v0.2.0-beta.1`, `v0.2.0`, and `v0.2.1`. Couchmix sorts
+by semantic version when all matching tags follow that format. Otherwise
+the list uses publication dates.
+
+For [games that share a repository](https://developer.couchmix.gg/docs/build/multiple-games/), the
+console ignores the slug prefix when comparing tags. For example,
+`pong/v1.0.0` is older than `v2.0.0`, even if you published it yesterday.
+Keep increasing version numbers when you change how you tag releases.
+
+Couchmix normally checks the latest 100 releases across the repository.
+**Switch version** lists up to 20 compatible releases for one game. If
+another game publishes often, an older game's last release can drop out
+of that search.
+
+## Itch updates
+
+Use stable versions such as `v1.1.0`. If you push `star-hop/v1.1.0`,
+Butler receives `v1.1.0`. A hyphen in the version is rejected. The console
+checks the current build for the installed edition and target. GitHub
+prerelease controls and the historical release picker don't apply.
+
+1. Play the prior build on a test console and save progress.
+2. Run `couchmix release --game star-hop v1.1.0 --dry-run`. Review the
+   channels and remove `--dry-run` to publish. Check the report, especially
+   for [new hidden uploads](https://developer.couchmix.gg/docs/publish/itch/#make-new-uploads-available).
+3. Update with an authorized account. Verify saves on two profiles and
+   test upgrading from a demo to the full game, including at the same
+   version. Disconnect the network and check that the installed game still
+   starts. A replacement build needs a fresh parental approval.
+
+A routine version update needs no catalog PR. Run `couchmix submit --game star-hop --dry-run`
+when listing fields change. Keep the numeric project ID and manifest slug
+stable across updates and reinstalls.
+
+---
+
+# Couchmix CLI
+
+> Run couchmix --help for installed commands and add --help after a command for its options. Use the CLI to pair, test, publish and submit a game to Discover.
+
+[Source](https://developer.couchmix.gg/docs/reference/cli/) · Updated 2026-12-14
+
+Run `couchmix --help` to list commands in your installed kit. Add
+`--help` after a command for its full list of options, for example
+`couchmix release --help`.
+
+## Choose a project or console
+
+Use `-C` to run a command from another directory. Use `--console` to
+choose a paired console by name or ID for one command.
+
+```sh
+couchmix -C games/pong dev --console den
+```
+
+In a [repository with several games](https://developer.couchmix.gg/docs/build/multiple-games/),
+`--game` takes a slug from [couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/).
+It works with `check`, `rate`, `dev`, `run`, `push`, `pack`, `publish-target`, `release` and `submit`.
+If your kit doesn't recognize this option, [check its version](https://developer.couchmix.gg/docs/start/install/#check-your-kit-version).
+
+## Create and check a game
+
+### couchmix new
+
+`couchmix new my-game` creates a [starter game](https://developer.couchmix.gg/docs/start/first-game/)
+in a new or empty directory. The default name is `my-game`.
+
+### couchmix init
+
+`couchmix init` adds Couchmix files to [an existing project](https://developer.couchmix.gg/docs/build/existing/).
+Use `--name` to set the title, `--build` for a local build command and
+`--watch` for each file pattern you want to watch.
+
+```sh
+couchmix init --template make --build "make" --watch "src/**/*"
+```
+
+Add `--no-workflow` to skip the GitHub workflow. Save your edits before
+using `--force`. It replaces the selected game entry and regenerates its
+settings and workflow. Both `new` and `init` accept `--agents` to write
+playtesting instructions in `AGENTS.md`.
+
+### couchmix rate
+
+`couchmix rate` asks about a game's [content and interactive features](https://developer.couchmix.gg/docs/reference/manifest/#content-and-interactive-features).
+Press Enter to keep the suggested answer or type `q` to cancel.
+Confirm the summary to save your answers in `couchmix.json`.
+
+### couchmix check
+
+`couchmix check` validates any content declaration, runs the local build
+and checks the launch target.
+It doesn't need a console. Add `--json` for scripts.
+
+```sh
+couchmix check --arch arm64 --json
+```
+
+Use `arm64` for ARM boards and handhelds, `amd64` for Intel or AMD PCs,
+or `web` for [HTML packages](https://developer.couchmix.gg/docs/build/web/). The default, `auto`,
+inspects the build output.
+
+## Connect a console
+
+| Command | What it does |
+| --- | --- |
+| `couchmix find` | List consoles on your network. Add `--wait 30` to allow time for a console to boot. |
+| `couchmix pair --development` | Request [game development access](https://developer.couchmix.gg/docs/start/pair/#game-development-only) on every profile. Use `--console` with an address or ID to choose a device. |
+| `couchmix pair` | Request full console access, including a shell. |
+| `couchmix use den` | Make the paired console named `den` the default. Also update this project's [local settings](https://developer.couchmix.gg/docs/reference/config/#console). |
+| `couchmix forget den` | Remove the pairing and saved host key from this computer. |
+
+### couchmix flash
+
+`couchmix flash` writes a console image to a supported device. **Flashing can
+erase the selected drive.** Follow the [setup guide for your device](https://couchmix.gg/devices/guides/)
+and check its name and capacity before confirming. Add `--wifi "Home Wi-Fi"`
+to supply a network name. The kit prompts for the password.
+
+For a console with two system slots, see the
+[repair instructions](https://github.com/couchmix/couchmix/blob/main/dev/README.md#repair-an-ab-console)
+before using `--repair`.
+
+### couchmix prepare-card
+
+`couchmix prepare-card` sets up pairing on an already flashed card.
+Mount the boot partition on your computer before the console's first boot.
+The kit can find a single card automatically. To choose one, pass the
+mounted boot directory. Add `--wifi` to set up Wi-Fi at the same time.
+
+## Play a local build
+
+Run these commands from the game folder. They send files to the console
+over SSH and share the same local saves.
+
+| Command | When to use it |
+| --- | --- |
+| `couchmix dev` | [Play while you edit](https://developer.couchmix.gg/docs/develop/playtest/). Add `--verbose` to see more build and sync details. |
+| `couchmix run` | Play once. Use `--watch` to restart on edits, or `--reset-save` to clear the active profile's progress for this game. |
+| `couchmix push` | Keep the game in the library. Add `--launch` to start it too. |
+
+With game development access, the console installs the web runtime
+itself if needed. With full access, all three commands can install the
+[shared web runtime](https://developer.couchmix.gg/docs/reference/runtime/#first-launch) on the console
+over SSH the first time you use it.
+
+## Inspect a run
+
+Open another terminal and run these commands while the game is playing.
+See [Debug a game](https://developer.couchmix.gg/docs/develop/debug/) for examples. Game development
+access includes shared Local Dev logs and stats. Sending input, taking
+screenshots and resetting a save require full console access.
+
+| Command | Result |
+| --- | --- |
+| `couchmix logs` | Print the last 40 lines and follow new output. Change the count with `-n` or stop after printing with `--no-follow`. |
+| `couchmix stats` | Show resource use until you quit. Add `--once --json` for one reading. |
+| `couchmix input --pad 2 a` | Tap A on a virtual controller in slot 2. Slots run from 1 to 4. |
+| `couchmix screenshot` | Save the TV image as `screenshot.png`. Use `-o frame.png` to choose a filename. |
+
+## Package and publish
+
+### couchmix pack
+
+`couchmix pack` creates a [release archive](https://developer.couchmix.gg/docs/publish/package/) in
+`build/`. Use `--dir` for a separate export folder, `--no-build` to skip
+the build command, and `-o` to choose an existing output directory or
+the exact release filename.
+
+```sh
+couchmix pack --arch amd64 --dir dist --no-build
+```
+
+### couchmix publish-target
+
+Set or inspect a game's [itch.io destination](https://developer.couchmix.gg/docs/publish/itch/). Omit
+the address to inspect the current target. Choose the slug explicitly
+when several games share a folder.
+
+```sh
+couchmix publish-target --game star-hop itch:alice/star-hop --mode local \
+  --arch arm64 --arch amd64 --full-dir 'dist/{arch}/full' --dry-run
+```
+
+| Option | Effect |
+| --- | --- |
+| `--game-id ID` | Bind a draft project or confirm a change of numeric ID. |
+| `--mode actions` or `--mode local` | Use a private GitHub Actions workflow or run Butler here. |
+| `--arch TARGET` | Repeat for `arm64` and `amd64`, or select `web` alone. |
+| `--full-dir DIR` | Folder of runnable files relative to the selected game. |
+| `--demo-dir DIR` | Enable a free demo from its own separate export folder. |
+| `--dry-run` | Preview settings, channels and workflow without writing. |
+| `--json` | Return machine-readable output without prompting. |
+| `--yes` | Apply settings without prompting. |
+| `--remove` | Remove the selected settings and restore GitHub as the default. Review workflow files separately. |
+
+### couchmix release
+
+Preview the repository, tag and [release method](https://developer.couchmix.gg/docs/publish/release/)
+before you publish.
+
+```sh
+couchmix release v0.1.0 --dry-run
+```
+
+Remove `--dry-run` to publish. For GitHub, the kit pushes a tag if it finds a release
+workflow. Otherwise, it builds and uploads from this computer using the
+GitHub CLI. Use `--upload` to choose a local upload even with a workflow.
+It accepts the same build options as `pack`. Use `--add-topic` only if
+you want to add `couchmix-game` for older consoles that search by topic.
+
+For itch.io the saved target controls publication. Use a stable version.
+`--upload` overrides Actions for one local publication. Select a subset
+locally with `--arch` and `--edition full` or `--edition demo`. A `--dir`
+override must identify one target and edition and point to a clean folder
+beneath the game. Use `--no-build` to package an existing export. GitHub
+release notes, topic, repository and prerelease flags don't apply.
+
+### couchmix submit
+
+After publishing, run `couchmix submit` in your game checkout to
+[request a catalog listing](https://developer.couchmix.gg/docs/publish/discovery/#submit-a-game).
+For a GitHub game, the kit uses the signed-in GitHub CLI (`gh`) to read
+the public default branch. For an [itch.io game](https://developer.couchmix.gg/docs/publish/discovery/#submit-an-itch-game)
+it previews the public fields from your local manifest and verifies the
+published project and channels. If `gh` is missing or signed out, use
+`--dry-run` to preview the itch.io JSON and open a PR by hand. With
+`gh` signed in, review the diff before confirming. The kit creates or
+reuses a fork when needed and opens a pull request in `couchmix/catalog`.
+You don't need a paired console.
+
+```sh
+couchmix submit --game pong --game snake --support pong --dry-run
+```
+
+| Option | Effect |
+| --- | --- |
+| `--repo OWNER/REPO` | Choose the GitHub repository explicitly instead of using the checkout's remote. |
+| `--game SLUG` | Repeat for multiple games. GitHub uses one PR per repository, itch.io one per game. Submit each provider separately. |
+| `--support SLUG` | Request the **Support developer** action for this game. Uses the [repository's funding links](https://developer.couchmix.gg/docs/publish/discovery/#offer-developer-support). |
+| `--no-support SLUG` | Keep this game listed and turn off developer support. |
+| `--dry-run` | Preview the changes without creating a fork, branch or pull request. |
+| `--json` | Return machine-readable output for scripts. |
+| `--yes` | Submit without asking for confirmation. |
+
+Both support options apply only to GitHub. Repeat either option for additional slugs. When using `--game`,
+include each slug whose support setting you want to change. New games
+default to support off. To submit from a script, pass the game slugs
+and `--yes`.
+
+If `submit` is missing from `couchmix --help`, [check your kit version](https://developer.couchmix.gg/docs/start/install/#check-your-kit-version)
+or [submit by hand](https://developer.couchmix.gg/docs/publish/discovery/#submit-by-hand).
+
+## Manage the kit
+
+| Command | What it does |
+| --- | --- |
+| `couchmix --version` | Show the installed version. |
+| `couchmix upgrade` | Install the latest release. |
+| `couchmix completion --install` | Set up completion for detected shells. |
+| `couchmix uninstall` | List the files it plans to remove and ask for confirmation. |
+
+---
+
+# couchmix.json
+
+> Put couchmix.json at the repository root. Give each game a stable slug and set exec for a native launch command or entry for an HTML page.
+
+[Source](https://developer.couchmix.gg/docs/reference/manifest/) · Updated 2026-12-14
+
+[JSON Schema](https://developer.couchmix.gg/schemas/couchmix.schema.json)
+
+If you installed [v0.2.0](https://developer.couchmix.gg/docs/start/install/#check-your-kit-version), use the
+[v0.2.0 manifest format](https://github.com/couchmix/couchmix/blob/v0.2.0/docs/DEVELOPING.md#game-folder).
+That version puts the fields at the top level of the file.
+
+Put one `couchmix.json` at the root of your repository. The development kit uses it to
+choose which files to send. On GitHub the public manifest also lists your
+games. On [itch.io](https://developer.couchmix.gg/docs/publish/itch/) the repository can stay private.
+Each build includes just the selected game entry with the folder path removed.
+Run `couchmix init` in an existing game folder to create a first draft.
+
+If your Linux executable is `bin/star-hop`, this is a complete manifest.
+
+```json title="couchmix.json"
+{
+  "games": {
+    "star-hop": {
+      "title": "Star Hop",
+      "description": "Hop between planets and collect more crystals than your rival.",
+      "players": 2,
+      "exec": ["bin/star-hop"]
+    }
+  }
+}
+```
+
+Run `couchmix check` from the game folder to build the game and check the
+launch command. Use `couchmix check --game star-hop` to pick a game by slug.
+
+## Game IDs
+
+The key under `games` is the **slug**. Couchmix uses it in release filenames,
+game IDs and [save folders](https://developer.couchmix.gg/docs/reference/storage/). To rename a game for
+players, change `title`. Changing the slug gives the game a new set of saves.
+
+- Start a slug with an ASCII letter or digit. The rest can also include dots,
+  underscores and hyphens. The limit is 128 characters.
+- Couchmix converts slugs to lowercase. It rejects a file that contains both
+  `Star-Hop` and `star-hop`.
+- List 1 to 64 games in the `games` object. The file can contain up to 64 KiB of
+  UTF-8 JSON. Each key in an object must be unique.
+
+## Game fields
+
+Each game needs exactly one launch target, either `exec` or `entry`. All
+other fields are optional.
+
+| Field | Meaning |
+| --- | --- |
+| `title` | Display name. The public listing falls back to the slug. |
+| `description` | Text players see on the game page. Defaults to an empty string. |
+| `players` | Player count from 1 to 8. Defaults to 1. The console provides up to four controllers. |
+| `path` | Game folder relative to the repository root. Defaults to `.`. |
+| `exec` | Program and arguments for a native game. |
+| `entry` | Path to the first HTML file in a web package. |
+| `env` | Extra environment variables for a native game. |
+| `internet` | Initial [internet setting](https://developer.couchmix.gg/docs/reference/storage/#internet-access). Defaults to `false`. |
+| `content_rating` | Optional [content and interactive features](https://developer.couchmix.gg/docs/reference/manifest/#content-and-interactive-features) reported by the developer. |
+| `native_scale` | Expose the display’s [native scale](https://developer.couchmix.gg/docs/reference/controllers/#display-and-sound) to the game. Defaults to `false`. |
+| `hardware` | [Memory, graphics and performance requirements](https://developer.couchmix.gg/docs/reference/hardware/#declare-requirements). |
+
+To add a cover, put `cover.png`, `cover.jpg` or `cover.jpeg` in the game
+folder. Couchmix checks those filenames in that order.
+
+## Content and interactive features
+
+Run `couchmix rate` to describe a native or web game for families. In a
+repository with several games, use `couchmix rate --game star-hop`. The
+questionnaire explains the choices and asks before it updates the selected
+game. You can also edit the entry directly.
+
+```json
+{
+  "entry": "index.html",
+  "content_rating": {
+    "oars-1.1": {
+      "violence-cartoon": "mild",
+      "money-advertising": "moderate"
+    }
+  }
+}
+```
+
+Use the [OARS 1.1 attributes](https://github.com/hughsie/oars/blob/master/specification/oars-1.1.rnc)
+or `money-advertising` from the [OARS questionnaire](https://hughsie.github.io/oars/generate.html).
+Each value is `none`, `mild`, `moderate`, `intense` or `unknown`. Include
+optional features that players can turn on. Use `unknown` when unsure.
+
+- Omit `content_rating` to leave content information unavailable.
+- Inside `oars-1.1`, omitted attributes count as `none`. An empty object
+  (`"content_rating": {"oars-1.1": {}}`) reports that no categories apply.
+- Run `couchmix check` to catch mistakes before publishing. The console
+  shows parents the installed release's declaration when approving a game.
+  Only parents can grant access to the game or the internet under parental controls.
+
+## Paths
+
+Use forward slashes on every platform. Write `bin/star-hop` without a leading
+slash or `./`. Paths must stay inside their folder. Avoid empty path
+components, `..`, backslashes and drive letters.
+
+For example, if `path` is `games/star-hop` and `exec` starts with
+`bin/star-hop`, the kit looks for `games/star-hop/bin/star-hop`. When you
+[pack a separate build folder](https://developer.couchmix.gg/docs/publish/package/) with `--dir dist`,
+it looks for `dist/bin/star-hop` instead. The copy on the console has one game
+in its manifest and the kit removes `path`.
+
+See [Multiple games in one repository](https://developer.couchmix.gg/docs/build/multiple-games/) for
+folder layout and game selection.
+
+## Native launch command
+
+`exec` is an array of up to 32 strings. The first string names a Linux
+executable or a script with a Unix shebang. Each remaining string is one argument.
+The console passes these directly to the program without a shell. Each
+string can use up to 4,096 UTF-8 bytes.
+
+Use `env` for variables your program reads at launch. For example, a game
+that accepts a `--level` argument and reads `GAME_DATA` could use these
+fields in its entry.
+
+```json
+{
+  "exec": ["bin/star-hop", "--level", "Crystal Caves"],
+  "env": {
+    "GAME_DATA": "/app/assets"
+  }
+}
+```
+
+You can set up to 32 variables. Start each name with a letter or underscore.
+Use up to 128 ASCII letters, digits or underscores in total. Each value must
+be a string of up to 4,096 UTF-8 bytes. Leave `HOME`, `PATH`,
+`LD_LIBRARY_PATH` and all `COUCHMIX_*` variables to the console. See the full list of
+[reserved names](https://github.com/couchmix/couchmix/blob/main/console/runner/manifest.py).
+Put extra shared libraries in [`lib/`](https://developer.couchmix.gg/docs/reference/runtime/#shared-libraries).
+
+## Web packages
+
+Use `"entry": "index.html"` for a web game. The path can use up to 4,096
+UTF-8 bytes and must point to a regular `.html` file inside the game
+folder. Omit `exec` and `env`, and leave native Linux binaries out of
+the package.
+
+Set `entry` relative to the folder you package. If you run
+`couchmix pack --arch web --dir dist` and your game opens
+`dist/play/start.html`, use `"entry": "play/start.html"`.
+
+The same [web build](https://developer.couchmix.gg/docs/build/web/) runs on ARM64 and AMD64 consoles
+with the [web runtime](https://developer.couchmix.gg/docs/reference/runtime/#web-runtime).
+
+---
+
+# couchmix-dev.json
+
+> Put optional couchmix-dev.json settings in your game folder. Set the build command, choose which edits restart the game and select a console.
+
+[Source](https://developer.couchmix.gg/docs/reference/config/) · Updated 2026-12-14
+
+[JSON Schema](https://developer.couchmix.gg/schemas/couchmix-dev.schema.json)
+
+Put `couchmix-dev.json` in the game folder on your computer. The file is
+optional. Without it, the kit uses the files already in the folder and
+watches for edits.
+
+The [SDL3 starter](https://developer.couchmix.gg/docs/build/sdl3/) uses these settings.
+
+```json title="couchmix-dev.json"
+{
+  "build": "python3 build.py",
+  "watch": ["src/**/*", "assets/**/*", "couchmix.json", "cover.*", "build.py"]
+}
+```
+
+In a [repository with several games](https://developer.couchmix.gg/docs/build/multiple-games/), each game
+folder can have its own settings. Games that share a folder also share this
+file. Keep the public title and launch command in the repository’s
+[`couchmix.json`](https://developer.couchmix.gg/docs/reference/manifest/).
+
+## Build command
+
+`build` is a single command string. The kit runs it in the game folder on
+your computer before collecting files. Leave it out if your engine already
+exports a playable build there.
+
+Most commands run in a shell. For `python build.py` and `python3 build.py`,
+the kit runs the script with its own Python interpreter. The command must
+finish without prompting. A nonzero exit code stops that build and the
+kit prints the output.
+
+The kit sets `COUCHMIX_BUILD_PROFILE` so one build script can choose
+different compiler flags for development and releases.
+
+| Command | Profile |
+| --- | --- |
+| `dev`, `run`, `run --watch` | `dev` |
+| `push`, `check`, `pack`, `release` | `release` |
+
+For `dev`, `run` and `push`, the kit sets `COUCHMIX_ARCH` to the paired
+console’s CPU architecture. For local checks and packages, pass an explicit
+target such as `couchmix check --arch arm64` to set it. With the default
+`--arch auto`, your script can choose a target and the kit inspects the
+resulting files.
+
+Use `couchmix pack --no-build` to package an existing build. When
+`release` pushes a GitHub Release tag, the local build is a preliminary check. The
+[GitHub workflow](https://developer.couchmix.gg/docs/publish/workflows/) builds the published files.
+
+## Publish
+
+Run [`couchmix publish-target`](https://developer.couchmix.gg/docs/reference/cli/#couchmix-publish-target)
+to manage destinations. With no target for a game, `release` uses GitHub.
+The key under `publish` matches the slug in `couchmix.json`, even when
+two games share a folder.
+
+```json title="games/star-hop/couchmix-dev.json"
+{
+  "build": "python3 build.py",
+  "publish": {
+    "star-hop": {
+      "target": "itch:alice/star-hop",
+      "game_id": 123456,
+      "mode": "local",
+      "targets": ["arm64", "amd64"],
+      "exports": {
+        "full": "dist/{arch}/full",
+        "demo": "dist/{arch}/demo"
+      }
+    }
+  }
+}
+```
+
+Remove `demo` from `exports` unless you have a separate demo build.
+Use `["web"]` for an HTML game. `{arch}` is the only path substitution.
+Each path is relative to the game folder. Give every CPU and edition its
+own clean directory. Keep keys and credentials outside the checkout.
+
+For each itch.io release build, read `COUCHMIX_BUILD_PROFILE=release`,
+`COUCHMIX_ARCH` (`arm64`, `amd64` or `web`) and `COUCHMIX_EDITION`
+(`full` or `demo`). Other kit commands leave the edition unset. The
+current SDL3 starter exports runtime files only for `COUCHMIX_EDITION=full`
+and requires a separate demo exporter before you can select `demo`.
+The kit packages each export before running the next build. With
+`"mode": "actions"` the tagged workflow performs these builds remotely.
+
+## Watch patterns
+
+`watch` is a list of filename patterns relative to the game folder.
+`couchmix dev` and `couchmix run --watch` rebuild and restart when a
+matching file changes.
+
+- `src/*.c` matches C files directly inside `src/`.
+- `src/**/*.c` also matches C files in subfolders.
+- `assets/**/*` matches every file under `assets/`.
+
+Omitting `watch` or setting it to `[]` uses `["**/*"]`. With this default,
+the kit follows Git’s ignore rules. The kit also watches the root manifest
+and the local settings file. Restart the command after changing the build
+command, watch list or console so it reads the new settings.
+
+The watch list only determines when to rebuild. Each sync also includes
+changes to files outside the watch list. Git’s ignore rules determine
+which files the kit can send. If the kit reports a missing program after
+a successful build, check whether Git ignores it.
+
+```sh
+git check-ignore -v bin/game
+```
+
+If that prints a rule, adjust it so the executable reaches the console.
+Leave generated files out of explicit watch patterns so writing the
+executable doesn’t trigger another build.
+
+## Console
+
+Set `console` to a paired console’s ID or name, or a `user@host` address
+if you manage SSH yourself. The first available setting wins.
+
+1. A command-line choice such as `couchmix dev --console den`
+2. The `COUCHMIX_CONSOLE` environment variable
+3. The `console` field in this file
+4. The default [paired console](https://developer.couchmix.gg/docs/start/pair/) selected with `couchmix use`
+
+If your default console uses game development access, the project can
+select only a console paired for game development. The same restriction
+applies when you have a development pairing and no default. In either case
+the kit skips automatic pairing from prepared cards. Use `--console ID`
+to choose another console explicitly.
+
+For a shared project, use the environment variable to keep your choice local.
+Running `couchmix use` inside a project also writes its `console` setting.
+
+## Local name
+
+Local play uses the title from the manifest. If the title is missing,
+the kit uses the optional `name` string, then falls back to a name derived
+from the slug. Changing `name` leaves the game’s ID and saves alone.
+
+---
+
+# Runtime and libraries
+
+> Couchmix runs native Linux games on Wayland and serves web games through a local browser runtime. Check shared libraries, binary alignment and browser features.
+
+[Source](https://developer.couchmix.gg/docs/reference/runtime/) · Updated 2026-12-14
+
+[Common errors and fixes](https://developer.couchmix.gg/docs/develop/troubleshooting.md)
+
+Couchmix runs native Linux games and [web games](https://developer.couchmix.gg/docs/reference/runtime/#web-runtime).
+For a native game, the console opens the program named in
+[`exec`](https://developer.couchmix.gg/docs/reference/manifest/#native-launch-command) with the game
+folder mounted read-only at `/app`. This is also the working directory, so
+opening `assets/map.png` reads `/app/assets/map.png`.
+
+## Native binaries
+
+Build a separate executable for each CPU you support. Both targets accept
+static binaries and dynamically linked binaries that use the system’s glibc
+loader.
+
+| Target | Linux loader | Page alignment |
+| --- | --- | --- |
+| `arm64` | `/lib/ld-linux-aarch64.so.1` | 16 KiB |
+| `amd64` | `/lib64/ld-linux-x86-64.so.2` | 4 KiB |
+
+The kit checks ARM64 files for 16 KiB alignment so the same package works on
+the Raspberry Pi 5 and boards with smaller pages. If you get a
+`PT_LOAD` alignment error, rebuild the file named in the error. For GCC
+or Clang, add `-Wl,-z,max-page-size=16384` to the link step for that
+executable or shared library.
+
+To start from a script, use an absolute interpreter path on the first line
+and Unix line endings. For a game that accepts a `--settings` argument, set
+`"exec": ["start.sh"]` and use this script to pass a path in the
+[active profile’s save folder](https://developer.couchmix.gg/docs/reference/storage/).
+
+```sh title="start.sh"
+#!/bin/sh
+exec ./bin/star-hop --settings "$COUCHMIX_SAVE_DIR/settings.json"
+```
+
+Mark the script executable with `chmod +x start.sh`. The interpreter must
+exist on the console. Using the shell’s `exec` lets the game receive quit
+requests directly.
+
+## Shared libraries
+
+The console includes these libraries from Debian trixie. The
+[runtime package list](https://github.com/couchmix/couchmix/blob/main/console/setup/steps/packages.sh)
+gives their exact package names.
+
+| Area | Available libraries |
+| --- | --- |
+| SDL2 | Core, image, mixer, TTF and net |
+| SDL3 | Core, image and TTF |
+| Graphics | EGL, OpenGL ES, OpenGL, GLU, Vulkan, Mesa and GBM |
+| Sound | OpenAL, PulseAudio, ALSA and PipeWire |
+| Windowing | Wayland EGL, libdecor, xkbcommon, X11, Xext and Xi |
+
+Games display through Wayland. The X11 libraries let programs link, but
+there’s no X server in the game environment. For audio, use SDL’s default
+output or a PulseAudio client. See [Display and sound](https://developer.couchmix.gg/docs/reference/controllers/#display-and-sound).
+
+Ship other libraries directly in `lib/` at the game root. The console sets
+`LD_LIBRARY_PATH` to `/app/lib`. Use the same CPU target for every library
+and the executable. Include the filename the executable requests, including
+any version number.
+
+```text
+star-hop/
+  bin/star-hop
+  lib/libcrystals.so.2
+  assets/map.png
+  couchmix.json
+```
+
+## Diagnose a failed launch
+
+1. Run `couchmix check --arch arm64` or `couchmix check --arch amd64` for
+   the [target console](https://developer.couchmix.gg/docs/reference/hardware/). Check the program path,
+   target and alignment if the build fails.
+2. Run `couchmix run` on a paired console, then read
+   `couchmix logs --no-follow`. A successful local check can still miss a
+   library that the game loads when it starts.
+3. On Linux, run `readelf -d bin/star-hop` and look at the `NEEDED` lines.
+   If the log names a missing library, check that your package includes
+   that exact filename. A bundled library may have dependencies of its own.
+
+For a working build, see the [SDL3 starter](https://developer.couchmix.gg/docs/build/sdl3/). The
+[debugging guide](https://developer.couchmix.gg/docs/develop/debug/) covers logs and memory use
+during play.
+
+## Web runtime
+
+The console opens the HTML page named in [`entry`](https://developer.couchmix.gg/docs/reference/manifest/#web-packages)
+in a single fullscreen window. Package your [web game](https://developer.couchmix.gg/docs/build/web/)
+as static files. Couchmix provides the browser and serves your files over
+a private HTTP connection on the console. Use relative URLs for assets.
+
+### First launch
+
+Web games share one copy of Electron. Allow about 105 MiB for the download
+and 295 MiB for the installed runtime, in addition to your game and the
+console’s 256 MiB free-space reserve.
+
+With game development access, the console downloads its own runtime on
+first launch if needed. With full access, the kit checks the console’s
+required version and architecture before
+sending the runtime over SSH. For [offline play](https://developer.couchmix.gg/docs/build/web/#first-launch-and-offline-play),
+it can reuse a download after checking the file size and SHA-256.
+
+- macOS and Linux use `~/.cache/couchmix/runtimes/web/` by default. If
+  you set `XDG_CACHE_HOME`, the kit uses that directory instead of `~/.cache`.
+- Windows uses `%LOCALAPPDATA%\couchmix\runtimes\web`.
+
+### Browser features
+
+- Draw with Canvas or WebGL2 and play sound with Web Audio. The runtime
+  requires hardware WebGL2, even for a 2D game. WebGPU is unavailable.
+- Use Ogg Opus, Vorbis, PCM WAV, FLAC or MP3 for audio and WebM with VP9 or
+  AV1 for video. The runtime cannot decode H.264 or AAC, even when
+  `canPlayType()` reports support.
+- Read [controllers with the Gamepad API](https://developer.couchmix.gg/docs/reference/controllers/#web-controllers)
+  and [save progress in the browser](https://developer.couchmix.gg/docs/reference/storage/#web-saves).
+- Keep navigation inside the game. Popups, file pickers, browser downloads
+  and Node.js globals are unavailable.
+
+Run `couchmix logs` to read `console.log()` output, uncaught exceptions
+and unhandled promise rejections while the game runs.
+
+---
+
+# Controllers and display
+
+> Couchmix assigns up to four controllers in player order. Read input with SDL or the browser Gamepad API and handle disconnects, pauses and display scaling.
+
+[Source](https://developer.couchmix.gg/docs/reference/controllers/) · Updated 2026-12-14
+
+Couchmix gives a game up to four controllers in player order. Make every
+menu usable with a controller, including the first screen and any prompts
+that appear after a player disconnects.
+
+## Button positions
+
+Native games use SDL’s gamepad API for input and rumble. Face buttons follow
+their physical positions. A controller may have a different letter printed
+on the same button.
+
+| Position | SDL2 | SDL3 |
+| --- | --- | --- |
+| Bottom | A | `SDL_GAMEPAD_BUTTON_SOUTH` |
+| Right | B | `SDL_GAMEPAD_BUTTON_EAST` |
+| Left | X | `SDL_GAMEPAD_BUTTON_WEST` |
+| Top | Y | `SDL_GAMEPAD_BUTTON_NORTH` |
+
+**Home** belongs to the console. Pressing it opens RoomGlass, the Couchmix
+launcher. Use a different button for an in-game pause menu.
+
+## Players joining and leaving
+
+Open each controller as it appears. In SDL3, handle
+`SDL_EVENT_GAMEPAD_ADDED` and pass `event.gdevice.which` to
+`SDL_OpenGamepad`. Keep the device ID alongside the player’s state. Handle
+`SDL_EVENT_GAMEPAD_REMOVED` by closing the matching gamepad.
+
+If a controller in use disconnects, the console pauses play. When a
+controller joins or reconnects, check its device ID before assigning
+it to a player. The starter’s
+[`join` and `leave` functions](https://github.com/couchmix/couchmix/blob/main/dev/kit/starter/src/main.c)
+show how to handle both events.
+
+To try a second player without another controller, run these commands one
+at a time on your computer while the starter is playing. Use a free slot.
+
+```sh
+couchmix input --pad 2 connect
+couchmix input --pad 2 right:500ms a
+couchmix input --pad 2 disconnect
+```
+
+The second character should move right for half a second and hop.
+Disconnecting the controller should pause the game.
+
+## Web controllers
+
+Read `navigator.getGamepads()` each frame. Slots 0 through 3 correspond
+to players 1 through 4. An empty slot is `null`. Listen for
+`gamepadconnected` and `gamepaddisconnected` when players join or leave.
+
+```js
+const playerOne = navigator.getGamepads()[0]
+const jumpHeld = playerOne?.buttons[0].pressed ?? false
+```
+
+Button 0 is the bottom face button. To vibrate a controller that supports
+rumble, call `vibrationActuator.playEffect()` with strengths from 0 to 1
+and a duration of up to 5,000 milliseconds.
+
+```js
+playerOne?.vibrationActuator?.playEffect("dual-rumble", {
+  duration: 150,
+  strongMagnitude: 0.6,
+  weakMagnitude: 0.3
+})
+```
+
+## Display and sound
+
+For a native game, open a fullscreen Wayland window. The
+[web runtime](https://developer.couchmix.gg/docs/reference/runtime/#web-runtime) opens one for you.
+RoomGlass removes the launch screen when your first window appears. For
+a slow load, draw a loading screen before you read large assets.
+
+By default, games see a 1920 × 1080 surface on a 4K TV. Use the window’s
+reported pixel dimensions when you create render targets. The
+[SDL3 starter](https://developer.couchmix.gg/docs/build/sdl3/) draws at 640 × 360 and lets SDL scale the
+picture to fit.
+
+To let a game use the TV’s native scale, set `"native_scale": true` in
+the game’s [manifest entry](https://developer.couchmix.gg/docs/reference/manifest/#game-fields). A
+3840 × 2160 frame has four times as many pixels as a 1080p frame. Check
+frame times on your slowest supported device before enabling this.
+
+PipeWire handles sound through its PulseAudio interface. Use the default
+playback device. Games have access to the PulseAudio socket only.
+
+## Pause and resume
+
+When a player presses **Home**, the console fades out the audio, mutes
+rumble and freezes the game. **Resume** continues the same process.
+
+Your clock may advance while the game is frozen. If a player spends
+30 seconds in RoomGlass, the next frame could otherwise advance the
+simulation by 30 seconds. The starter limits each update to 50 milliseconds.
+
+```c
+// Set last to SDL_GetTicksNS() before entering the game loop.
+Uint64 now = SDL_GetTicksNS();
+float dt = (float)(now - last) / 1e9f;
+last = now;
+if (dt > 0.05f) dt = 0.05f;
+```
+
+Try pausing mid-jump with sound playing. On resume, the character should
+finish the jump and audio should return.
+
+## Close game
+
+In a native game, handle a window close request or the SDL quit event
+(`SDL_EVENT_QUIT` in SDL3). The console normally allows three seconds
+to exit. In a web game, [save progress during play](https://developer.couchmix.gg/docs/reference/storage/#web-saves)
+so a player can close the window at any time. Relaunch the game to check
+that it reads the last save.
+
+---
+
+# Saves, downloads and networking
+
+> Native games use /save for player progress and /data for shared downloads. Web games save to localStorage or IndexedDB in a separate profile for each player.
+
+[Source](https://developer.couchmix.gg/docs/reference/storage/) · Updated 2026-12-14
+
+Native games save player progress in `/save` and shared downloads in
+`/data`. Web games use [browser storage](https://developer.couchmix.gg/docs/reference/storage/#web-saves).
+
+[An itch.io demo and full game](https://developer.couchmix.gg/docs/publish/itch/) use the same saves for
+each player. Keep save formats compatible and test a demo upgrade. Another
+project, a GitHub version and a Local Dev copy each have their own storage.
+Keep account credentials out of game files, saves and shared downloads.
+
+## Web saves
+
+Write progress to `localStorage` or IndexedDB at checkpoints during play.
+The console keeps a separate browser profile for each game and player
+profile. The game’s origin stays the same across launches and updates, so
+the browser can read the previous save.
+
+For example, save a level number and default to level 1 on the first launch.
+
+```js
+const level = Number(localStorage.getItem("level") ?? "1")
+
+function saveLevel(nextLevel) {
+  localStorage.setItem("level", String(nextLevel))
+}
+```
+
+## Game folders
+
+| Path | Contents and lifetime |
+| --- | --- |
+| `/app` | Read-only game files. This is the working directory. Updates replace these files. |
+| `/save` | Progress and settings for the active profile. Also `$HOME` and `$COUCHMIX_SAVE_DIR`. |
+| `/data` | Downloads for this game, shared across profiles. Also `$COUCHMIX_DATA_DIR`. |
+| `/tmp` | Up to 256 MiB of temporary files for one launch. |
+| `$XDG_CACHE_HOME` | Files the game can recreate. Couchmix can clear an oversized cache after exit. |
+
+The console manages the shader cache separately from saves. Players can
+clear saves and downloads independently on the game page. Check that
+downloaded files still exist before loading a save that refers to them.
+
+## Save a game
+
+Write progress at checkpoints and when the player closes the game. A player
+can pause the game at any time, including during a write. For a single save
+file, write a temporary file beside the previous save, check that the write
+and close succeeded, then rename it over the previous file. Couchmix syncs
+the changes to disk once the files stop changing.
+
+Updates, downgrades and [pre-releases](https://developer.couchmix.gg/docs/publish/updates/) use the same
+saves. Include a format version so older builds can detect a newer save and
+leave it intact.
+
+### Which save will I see?
+
+The game ID and the active profile determine which files appear in
+`/save`. For a game with the slug `star-hop`, the source is part of the ID.
+
+- `couchmix dev`, `run` and `push` use `dev:star-hop`. Two local projects
+  with that slug share the same saves on a console.
+- A release installed from a GitHub repository called `orbit/games` uses
+  `github:orbit/games/star-hop`. Its saves are separate from Local Dev.
+
+With full console access, run `couchmix run --reset-save` to test a first
+launch. This moves the
+active profile’s Local Dev save aside. Other profiles, the GitHub install
+and shared downloads keep their data.
+
+## Disk space
+
+Leave at least **256 MiB** free. Couchmix can stop a running game if its
+saves, downloads or cache grow while free space is below that reserve.
+The download folder can hold up to 100,000 files and directories combined.
+Saves have no fixed file count limit.
+
+In a native game, call `statvfs` on `/data` before a large download. This
+function returns the number of bytes available after the reserve, or zero
+if the check fails.
+
+```c
+#include <stdint.h>
+#include <sys/statvfs.h>
+
+uint64_t download_budget(void) {
+    struct statvfs fs;
+    if (statvfs("/data", &fs) != 0) return 0;
+    uint64_t available = (uint64_t)fs.f_bavail * fs.f_frsize;
+    uint64_t reserve = 256ULL << 20;
+    return available > reserve ? available - reserve : 0;
+}
+```
+
+Allow room for temporary files and the extracted content. Free space can
+change during a download, so handle a failed write even after this check.
+
+## Internet access
+
+Games start offline by default. Set `"internet": true` inside the game’s
+[`couchmix.json` entry](https://developer.couchmix.gg/docs/reference/manifest/#game-fields) to request
+access by default. Players can override this setting on the game page.
+
+With access enabled, native games can make outbound TCP and UDP connections
+to public IPv4 addresses and resolve domain names. Games cannot reach other
+devices on the player’s LAN or accept unsolicited inbound connections.
+
+Web games still follow browser rules for remote assets. The runtime uses
+`Cross-Origin-Embedder-Policy: require-corp`. A remote server must allow
+the request through CORS or a suitable `Cross-Origin-Resource-Policy`
+header. Bundle assets with your game when you need them for offline play.
+
+Try a playtest with access turned off. Then turn it on and press **Home**
+during a download. On resume, check that a timed-out request can retry or
+cancel without losing the player’s save.
+
+---
+
+# Hardware and graphics
+
+> Choose a Linux build for the console’s processor or a web build for both CPUs. Declare minimum memory and graphics APIs and test on the slowest device you support.
+
+[Source](https://developer.couchmix.gg/docs/reference/hardware/) · Updated 2026-12-14
+
+For native games, choose the build for the console’s processor, even when
+your development computer has a different CPU. The kit picks the target
+for you during [`couchmix dev`](https://developer.couchmix.gg/docs/develop/playtest/).
+One [web build](https://developer.couchmix.gg/docs/build/web/) works on both processors.
+
+## Build targets
+
+| Console | GPU | Target |
+| --- | --- | --- |
+| [Raspberry Pi 5](https://couchmix.gg/devices/raspberry-pi-5/) | VideoCore VII | `arm64` |
+| [Radxa ROCK 5C](https://couchmix.gg/devices/rock-5c/) | Mali-G610 MC4 | `arm64` |
+| [Orange Pi 5B](https://couchmix.gg/devices/orange-pi-5b/) | Mali-G610 MC4 | `arm64` |
+| [AYN Odin 2 Portal](https://couchmix.gg/devices/ayn-odin-2-portal/) | Adreno 740 | `arm64` |
+| [x86-64 PC](https://couchmix.gg/devices/x86-64/) | Varies by model | `amd64` |
+
+The Pi 5 needs [16 KiB alignment](https://developer.couchmix.gg/docs/reference/runtime/#native-binaries)
+for ARM64 executables and libraries. The ROCK 5C Lite lacks the GPU in the
+standard ROCK 5C.
+
+## Declare requirements
+
+Set `hardware` inside the game’s [manifest entry](https://developer.couchmix.gg/docs/reference/manifest/).
+This game needs 768 MiB of memory and can draw with either OpenGL ES 3.1
+or Vulkan 1.2.
+
+```json title="couchmix.json"
+{
+  "games": {
+    "star-hop": {
+      "exec": ["bin/star-hop"],
+      "hardware": {
+        "memory_mb": 768,
+        "graphics": {
+          "gles": "3.1",
+          "vulkan": "1.2"
+        },
+        "tier": "standard"
+      }
+    }
+  }
+}
+```
+
+Each field is optional.
+
+- **`memory_mb`** is the minimum memory available to the game, in MiB.
+  Use a whole number from 1 to 1,048,576. Couchmix blocks launch if the
+  game’s memory budget is smaller.
+- **`graphics`** lists the APIs your game can use. The console needs
+  to meet just one of the listed minimum versions. Use `gl` for desktop
+  OpenGL, `gles` for OpenGL ES or `vulkan` for Vulkan. Write each version
+  as a quoted string such as `"3.1"`. Omit the field if you have no minimum.
+- **`tier`** describes the performance level you recommend. In increasing
+  order, the values are `light`, `standard` and `high`. A lower tier
+  triggers a warning but still allows play if the other requirements pass.
+
+Only list renderers the game can actually select. For example, if your
+engine always starts in Vulkan, listing GLES as a fallback could let it
+start on a console where it can’t draw a frame.
+
+Web games require hardware WebGL2. The [web runtime](https://developer.couchmix.gg/docs/reference/runtime/#web-runtime)
+checks for it when the game opens. Leave out `hardware.graphics` unless
+you also require a specific native graphics API.
+
+## Choose quality at launch
+
+Native games can read these environment variables at startup.
+
+| Variable | Value |
+| --- | --- |
+| `COUCHMIX_HARDWARE_TIER` | Detected `light`, `standard` or `high` tier |
+| `COUCHMIX_PREFERRED_GRAPHICS` | Preferred renderer, `gles` or `vulkan` |
+| `COUCHMIX_MEMORY_MAX` | Total game memory limit in bytes |
+| `COUCHMIX_VRAM_BUDGET` | Vulkan heap budget in bytes, when enabled |
+
+Use the tier to choose initial settings, then check that the renderer
+supports the features you use. For example, start with smaller textures
+and fewer shadows on `light` devices.
+
+The console normally keeps 512 MiB of system memory for itself. GPU buffers
+count toward the game’s limit. The default Vulkan budget is half the game
+limit and comes out of that same allowance. Read `COUCHMIX_MEMORY_MAX`
+for the actual budget, since two devices with the same GPU can have
+different amounts of memory.
+
+## Measure on the device
+
+Run the busiest level on the slowest device you plan to support. Keep
+`couchmix stats` open in another terminal or take a single reading with
+`couchmix stats --once --json`. Check memory while switching levels,
+when textures from both may be loaded at once.
+
+For 60 frames per second, each frame has about 16.7 ms. If frame times
+spike on a 4K TV, try the [default display scale](https://developer.couchmix.gg/docs/reference/controllers/#display-and-sound)
+first. The headless simulator uses software rendering, so measure graphics
+performance on real hardware.
