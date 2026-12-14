@@ -29,6 +29,8 @@ jobs:
         with:
           repository: couchmix/couchmix
           ref: main
+          fetch-depth: 0
+          filter: blob:none
           persist-credentials: false
           sparse-checkout: |
             sites/developer.couchmix.gg
