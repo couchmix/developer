@@ -2,7 +2,7 @@
 
 > Install the Couchmix CLI on your development computer with the shell or PowerShell installer. Run couchmix --version before choosing a game format.
 
-[Source](https://developer.couchmix.gg/docs/start/install/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/start/install/) · Updated 2026-12-15
 
 Install the kit on the computer where you write your game. The installer downloads
 the `couchmix` command from the [latest GitHub release](https://github.com/couchmix/couchmix/releases/latest)
@@ -67,7 +67,7 @@ with a kit and console that support this format.
 
 ## Update or remove the kit
 
-Run `couchmix upgrade` to get the latest release. Run `couchmix uninstall`
+Run `couchmix upgrade` (or `couchmix update`) to get the latest release. Run `couchmix uninstall`
 to remove the kit and its local data. Read the list of files before you
 confirm.
 

@@ -2,7 +2,7 @@
 
 > Run couchmix --help for installed commands and add --help after a command for its options. Use the CLI to pair, test, publish and submit a game to Discover.
 
-[Source](https://developer.couchmix.gg/docs/reference/cli/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/reference/cli/) · Updated 2026-12-15
 
 Run `couchmix --help` to list commands in your installed kit. Add
 `--help` after a command for its full list of options, for example
@@ -220,6 +220,6 @@ or [submit by hand](https://developer.couchmix.gg/docs/publish/discovery/#submit
 | Command | What it does |
 | --- | --- |
 | `couchmix --version` | Show the installed version. |
-| `couchmix upgrade` | Install the latest release. |
+| `couchmix upgrade` | Install the latest release (alias: `couchmix update`). |
 | `couchmix completion --install` | Set up completion for detected shells. |
 | `couchmix uninstall` | List the files it plans to remove and ask for confirmation. |
