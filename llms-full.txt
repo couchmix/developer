@@ -1027,7 +1027,7 @@ before you [publish](https://developer.couchmix.gg/docs/publish/release/).
 
 > One static HTML and JavaScript package runs on ARM consoles and PCs with web support. Use relative asset URLs and the Gamepad API for controller input.
 
-[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-18
 
 One HTML and JavaScript build runs on both ARM consoles and PCs. Couchmix
 provides the browser, a local web server and controller support.
@@ -1118,11 +1118,26 @@ readPad()
 Run [couchmix logs](https://developer.couchmix.gg/docs/develop/debug/) to see the message. Uncaught
 errors and unhandled promise rejections also appear in the game log.
 
+## Let each player choose a profile
+
+For split-screen play, add `"players": 2` and `"multi_profile": true`
+to the game entry. Reserve the top-level `__couchmix` path for console
+assets. The [multi-profile guide](https://developer.couchmix.gg/docs/build/multi-profile/#web-games)
+shows how to match controller slots to players, load avatar images,
+and keep player settings separate from family scores.
+
+This API needs web runtime v2. A console with session support and the v1
+runtime asks for an update before opening an opted-in game. In desktop
+browsers, check for `window.couchmix` at startup and let players use
+local guest slots when it is absent.
+
 ## Save progress and load assets
 
-Use `localStorage` or IndexedDB to save during play. Couchmix keeps each
-player profile's saves separate. Local Dev and the version installed from
-GitHub also have separate saves.
+Use `localStorage` or IndexedDB to save during play. In a multi-profile
+game, those APIs use the primary player's save. When everyone starts
+as a Guest, they use temporary storage that disappears on exit. Use
+`couchmix.storage.forSlot(slot)` for each player's progress. Local Dev
+and the version installed from GitHub also have separate saves.
 
 Bundle scripts, fonts, sounds and images with your game and load them with
 relative URLs. Internet access is off by default. The browser runs in one
@@ -1172,6 +1187,210 @@ folder, change both `--dir` above and the workflow's `dir` input.
 To [try the archive on the console](https://developer.couchmix.gg/docs/build/existing/#test-an-exported-folder),
 unpack it outside the Git checkout and run `couchmix run` in the new folder.
 This works even when Git ignores `dist/`.
+
+---
+
+# Multiplayer with profiles
+
+> Let each controller choose a local profile or Guest. Save individual settings and keep a shared leaderboard in a native or web game.
+
+[Source](https://developer.couchmix.gg/docs/build/multi-profile/) · Updated 2026-12-18
+
+Suppose Chris and Leo race together. Chris uses steering assist, Leo
+drives without it, and both want to see the fastest lap on each track.
+Save steering assist in each player's personal save. Put lap records
+in the game's shared save, keyed by track and profile ID. When Leo
+plays solo tomorrow, the game can load his settings and show both times.
+
+## Enable profile selection
+
+In [couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/), set `multi_profile` to
+`true` and `players` to at least 2. The console can assign up to four
+controllers. For a web game, replace `exec` with `"entry": "index.html"`.
+
+```json title="couchmix.json"
+{
+  "games": {
+    "hill-race": {
+      "title": "Hill Race",
+      "players": 4,
+      "multi_profile": true,
+      "exec": ["bin/hill-race"]
+    }
+  }
+}
+```
+
+On a console with several profiles, **Play** opens **Who’s playing?**
+Each controller can choose any free profile or **Guest**. With one
+controller, **A** launches the game. With several, press **A** on each
+participating controller, then **Start**. The active console profile
+stays the same. On a one-profile console the first controller gets
+that profile and other players join as Guests.
+
+When a new controller connects and there's room, Couchmix holds it
+until the player chooses a profile or Guest. The game may pause during
+that choice. **B** skips the controller. Players can add it later from
+**Home → Players**. Reconnecting an assigned controller keeps its
+player. Switching an assigned player to a different profile requires
+a new launch.
+
+## Native games
+
+Read the UTF-8 JSON file named by `COUCHMIX_SESSION_FILE` at launch.
+The file is read-only. On a desktop without that variable, use the
+game’s own player selection or temporary Guest slots.
+
+| Field | Meaning |
+| --- | --- |
+| `version` | The file format, currently `1`. |
+| `generation` | Starts at `1` and increases when a player joins. |
+| `primary_profile` | The lowest-slot profile at launch or `null` for all Guests. This stays fixed. |
+| `shared_save_dir` | `/shared`, also available as `COUCHMIX_SHARED_SAVE_DIR`. |
+| `players` | An array of this session’s participants, including Guests. |
+
+Each player has a zero-based `slot`, a `device` such as
+`/dev/input/event2`, a `kind` of `profile` or `guest`, and a display
+`name`. A profile also has an opaque `id`, an avatar slug such as
+`fox` in `avatar`, an integer `avatar_index`, a PNG filename in
+`avatar_path`, and a personal `save_dir`. Those five fields are
+`null` for Guests. Allow for missing artwork.
+
+In SDL3, open the controller from `SDL_EVENT_GAMEPAD_ADDED` and match
+its path to `device`. Reopen the session file each time. Couchmix
+replaces it atomically before the controller appears, so an old open
+file can still refer to the previous generation.
+
+```c
+#include <SDL3/SDL.h>
+#include <stdlib.h>
+
+// Implement this callback with your game's JSON parser. Copy any
+// player fields you need before the caller frees the JSON buffer.
+bool join_from_json(const char *json, const char *device);
+
+bool join_controller(SDL_Gamepad *pad) {
+    const char *file = getenv("COUCHMIX_SESSION_FILE");
+    const char *device = SDL_GetGamepadPath(pad);
+    if (!file || !device) return false;
+    char *json = SDL_LoadFile(file, NULL);
+    if (!json) return false;
+    bool joined = join_from_json(json, device);
+    SDL_free(json);
+    return joined;
+}
+```
+
+Have the callback check the version, find the matching player, and
+attach their existing state on reconnect. Only write personal settings
+when `save_dir` is present. When a player beats a time, update that
+player's entry in memory and [replace the shared records file
+atomically](https://developer.couchmix.gg/docs/reference/storage/#save-a-game). See the
+[native time trial](https://github.com/couchmix/couchmix/tree/main/console/carts/time-trial)
+for a complete game.
+
+## Web games
+
+The bridge requires **web runtime v2**. A console with session support
+and runtime v1 asks for an update before launch. Ordinary browsers leave
+`window.couchmix` undefined. Check for it before using the API and fall
+back to temporary players with the Gamepad API.
+
+For opted-in games the frozen object is available to the first page
+script. It exposes `version`, `generation`, `primaryProfile` and
+`players`. Each player has `slot`, `kind`, `id`, `name`, `avatar`,
+`avatarIndex` and `avatarUrl`. Match `slot` to `Gamepad.index`.
+There may be gaps in slot numbers.
+
+```js
+const cm = window.couchmix
+const racers = new Map()
+
+function readPlayers() {
+  for (const player of cm.players) {
+    racers.set(player.slot, player)
+  }
+}
+
+if (cm?.version === 1) {
+  readPlayers()
+  cm.addEventListener("playerschange", readPlayers)
+}
+```
+
+The bridge updates `cm.players` and fires `playerschange` before the
+new player's `gamepadconnected` event. Read the new array in the
+listener. To stop listening, call
+`cm.removeEventListener("playerschange", readPlayers)`.
+
+Use `player.avatarUrl` as an image source, or call `cm.avatarUrl("fox")`
+for a previously saved slug. These same-origin URLs work on a canvas.
+Use a placeholder if the URL is `null` or the image fails to load.
+
+```js
+// Call once per finisher and await completion before starting the next lap.
+async function finish(slot, milliseconds, assist) {
+  const player = racers.get(slot)
+  if (!player?.id) return // Guest or desktop
+  const prefs = cm.storage.forSlot(slot)
+  await prefs.set("assist", JSON.stringify(assist))
+
+  const scores = cm.storage.shared
+  const key = "hill." + player.id
+  const previous = await scores.get(key)
+  if (previous === null || milliseconds < Number(previous)) {
+    await scores.set(key, String(milliseconds))
+  }
+}
+```
+
+To display the leaderboard, read `await cm.storage.shared.keys()`,
+select keys starting with `hill.`, load the times and sort numerically.
+Use the profile ID after the prefix to look up current players. Catch
+failed writes and let the race continue even if a record couldn't be saved.
+See the [web time trial](https://github.com/couchmix/couchmix/tree/main/console/carts/time-trial-web)
+for a working example.
+
+- `storage.forSlot(slot)` and `storage.forProfile(id)` return the same
+  personal area for a participant. They return `null` for Guests and
+  unknown players. `storage.shared` is available even in an all-Guest game.
+- Each area provides asynchronous `get(key)`, `set(key, value)`,
+  `delete(key)`, `keys()` and `clear()`. A missing key reads as `null`.
+- Use string keys of 1–256 UTF-8 bytes. Avoid slashes, backslashes,
+  NUL and the keys `.` and `..`. String values can use up to 4 MiB
+  each. Each area allows 1,024 keys and 64 MiB including JSON encoding.
+
+## Protect player data
+
+Use profile IDs for records. Names can change. A saved copy of a name
+can remain on a shared leaderboard after the profile is deleted. Offer a
+way to remove old scores and explain what you keep. Keep local profile
+names off the network and out of logs.
+
+Guests can play without a profile. Keep their personal settings in memory.
+The [storage reference](https://developer.couchmix.gg/docs/reference/storage/#multi-profile-saves)
+explains who owns `/save`, browser data and shared records.
+
+## Test on a console
+
+Use existing profile names or IDs. The [development kit](https://developer.couchmix.gg/docs/reference/cli/#play-a-local-build)
+numbers controllers from 1 to 4. Run these playtests separately.
+
+```sh
+couchmix run --players 1:Chris,2:Leo
+couchmix run --players 1:Leo
+couchmix dev --players 1:Chris,2:guest
+```
+
+1. Set different preferences and record a time for each player.
+2. Check that Leo still has his settings as player 1 and can see both times.
+3. Confirm that the Guest has no personal save. Wake another controller
+   during a race and check the join flow.
+
+Omit `--players` for the active profile followed by Guests. With full
+console access, use `--reset-shared-save` on `run` or `dev` to clear
+the Local Dev game's shared records once before launch. Personal saves
+stay intact.
 
 ---
 
@@ -1310,7 +1529,7 @@ Submit games from different providers in separate commands.
 
 > Run couchmix dev to rebuild and restart the game on a paired console when you save. Use couchmix run for one session or couchmix push to keep a copy.
 
-[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-18
 
 From your game folder, start a session on a [paired console](https://developer.couchmix.gg/docs/start/pair/).
 
@@ -1335,7 +1554,9 @@ review it before trying someone else's project.
 
 Local Dev games are visible during a session. If you and another developer
 use the same slug, you update the same game. Saves and play history follow
-the active profile. Only the watch that started a playtest can restart it.
+the active profile by default. For [multi-profile games](https://developer.couchmix.gg/docs/build/multi-profile/#test-on-a-console),
+`couchmix dev --players 1:Chris,2:Leo` selects the players for each restart.
+Only the watch that started a playtest can restart it.
 If another game is running, quit it on the TV first.
 
 Switching profiles, putting the console to sleep or restarting it ends the
@@ -1365,6 +1586,8 @@ Press these keys in the terminal running `couchmix dev`.
 Screenshots and save resets require full console access.
 Both `s` and `couchmix run --reset-save` move the current save aside.
 The game starts fresh on that profile. Other profiles keep their saves.
+Use `couchmix dev --reset-shared-save` to clear shared records once at
+the start of a watch session. Later edits keep the new records.
 
 ## Run once or keep a build
 
@@ -2569,7 +2792,7 @@ stable across updates and reinstalls.
 
 > Run couchmix --help for installed commands and add --help after a command for its options. Use the CLI to pair, test, publish and submit a game to Discover.
 
-[Source](https://developer.couchmix.gg/docs/reference/cli/) · Updated 2026-12-15
+[Source](https://developer.couchmix.gg/docs/reference/cli/) · Updated 2026-12-18
 
 Run `couchmix --help` to list commands in your installed kit. Add
 `--help` after a command for its full list of options, for example
@@ -2669,6 +2892,12 @@ over SSH and share the same local saves.
 | `couchmix dev` | [Play while you edit](https://developer.couchmix.gg/docs/develop/playtest/). Add `--verbose` to see more build and sync details. |
 | `couchmix run` | Play once. Use `--watch` to restart on edits, or `--reset-save` to clear the active profile's progress for this game. |
 | `couchmix push` | Keep the game in the library. Add `--launch` to start it too. |
+
+For [multi-profile games](https://developer.couchmix.gg/docs/build/multi-profile/#test-on-a-console),
+`run`, `run --watch` and `dev` accept `--players 1:Chris,2:guest`.
+Use controller numbers 1 through 4 and profile names, profile IDs or
+`guest`. With full console access, `--reset-shared-save` clears the
+game’s shared Local Dev records before the first launch.
 
 With game development access, the console installs the web runtime
 itself if needed. With full access, all three commands can install the
@@ -2797,7 +3026,7 @@ or [submit by hand](https://developer.couchmix.gg/docs/publish/discovery/#submit
 
 > Put couchmix.json at the repository root. Give each game a stable slug and set exec for a native launch command or entry for an HTML page.
 
-[Source](https://developer.couchmix.gg/docs/reference/manifest/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/reference/manifest/) · Updated 2026-12-18
 
 [JSON Schema](https://developer.couchmix.gg/schemas/couchmix.schema.json)
 
@@ -2852,6 +3081,7 @@ other fields are optional.
 | `title` | Display name. The public listing falls back to the slug. |
 | `description` | Text players see on the game page. Defaults to an empty string. |
 | `players` | Player count from 1 to 8. Defaults to 1. The console provides up to four controllers. |
+| `multi_profile` | Let each controller choose a [player profile or Guest](https://developer.couchmix.gg/docs/build/multi-profile/). Defaults to `false`. Requires at least two `players` when enabled. |
 | `path` | Game folder relative to the repository root. Defaults to `.`. |
 | `exec` | Program and arguments for a native game. |
 | `entry` | Path to the first HTML file in a web package. |
@@ -2863,6 +3093,12 @@ other fields are optional.
 
 To add a cover, put `cover.png`, `cover.jpg` or `cover.jpeg` in the game
 folder. Couchmix checks those filenames in that order.
+
+With `"multi_profile": true`, the game receives the participants’ names,
+avatar choices and profile IDs. It can keep individual saves and shared
+records. Only enable this when your game handles Guests, controller
+assignments and players joining after launch. A two-player game can
+still launch with one player.
 
 ## Content and interactive features
 
@@ -2943,6 +3179,11 @@ Use `"entry": "index.html"` for a web game. The path can use up to 4,096
 UTF-8 bytes and must point to a regular `.html` file inside the game
 folder. Omit `exec` and `env`, and leave native Linux binaries out of
 the package.
+
+For [multi-profile web games](https://developer.couchmix.gg/docs/build/multi-profile/#web-games),
+leave the top-level name `__couchmix` free. The runtime serves avatar
+images there. Both `couchmix check` and `couchmix pack` reject a file or
+directory with that name at the game root.
 
 Set `entry` relative to the folder you package. If you run
 `couchmix pack --arch web --dir dist` and your game opens
@@ -3237,7 +3478,7 @@ and unhandled promise rejections while the game runs.
 
 > Couchmix assigns up to four controllers in player order. Read input with SDL or the browser Gamepad API and handle disconnects, pauses and display scaling.
 
-[Source](https://developer.couchmix.gg/docs/reference/controllers/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/reference/controllers/) · Updated 2026-12-18
 
 Couchmix gives a game up to four controllers in player order. Make every
 menu usable with a controller, including the first screen and any prompts
@@ -3272,6 +3513,13 @@ it to a player. The starter’s
 [`join` and `leave` functions](https://github.com/couchmix/couchmix/blob/main/dev/kit/starter/src/main.c)
 show how to handle both events.
 
+For [multi-profile sessions](https://developer.couchmix.gg/docs/build/multi-profile/), match
+`SDL_GetGamepadPath(pad)` to the player’s `device` in the session file.
+Slots can have gaps. A two-player game might get controllers at
+`/dev/input/event0` and `/dev/input/event2`. Reopen the file whenever
+you get `SDL_EVENT_GAMEPAD_ADDED`. An existing player who reconnects
+keeps their slot and profile.
+
 To try a second player without another controller, run these commands one
 at a time on your computer while the starter is playing. Use a free slot.
 
@@ -3289,6 +3537,10 @@ Disconnecting the controller should pause the game.
 Read `navigator.getGamepads()` each frame. Slots 0 through 3 correspond
 to players 1 through 4. An empty slot is `null`. Listen for
 `gamepadconnected` and `gamepaddisconnected` when players join or leave.
+
+With multi-profile support, match `Gamepad.index` to `player.slot` in
+`window.couchmix.players`. The runtime sends `playerschange` on
+`window.couchmix` before `gamepadconnected` on `window` for a new player.
 
 ```js
 const playerOne = navigator.getGamepads()[0]
@@ -3359,12 +3611,13 @@ that it reads the last save.
 
 # Saves, downloads and networking
 
-> Native games use /save for player progress and /data for shared downloads. Web games save to localStorage or IndexedDB in a separate profile for each player.
+> Native games use /save for progress and /data for shared downloads. Multi-profile games also get personal saves and a shared area for family records.
 
-[Source](https://developer.couchmix.gg/docs/reference/storage/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/reference/storage/) · Updated 2026-12-18
 
 Native games save player progress in `/save` and shared downloads in
-`/data`. Web games use [browser storage](https://developer.couchmix.gg/docs/reference/storage/#web-saves).
+`/data`. Web games use [browser storage](https://developer.couchmix.gg/docs/reference/storage/#web-saves). To save for several
+players in one game, enable [multi-profile sessions](https://developer.couchmix.gg/docs/reference/storage/#multi-profile-saves).
 
 [An itch.io demo and full game](https://developer.couchmix.gg/docs/publish/itch/) use the same saves for
 each player. Keep save formats compatible and test a demo upgrade. Another
@@ -3393,7 +3646,7 @@ function saveLevel(nextLevel) {
 | Path | Contents and lifetime |
 | --- | --- |
 | `/app` | Read-only game files. This is the working directory. Updates replace these files. |
-| `/save` | Progress and settings for the active profile. Also `$HOME` and `$COUCHMIX_SAVE_DIR`. |
+| `/save` | Progress and settings for the active profile, or the primary player in a multi-profile session. Also `$HOME` and `$COUCHMIX_SAVE_DIR`. |
 | `/data` | Downloads for this game, shared across profiles. Also `$COUCHMIX_DATA_DIR`. |
 | `/tmp` | Up to 256 MiB of temporary files for one launch. |
 | `$XDG_CACHE_HOME` | Files the game can recreate. Couchmix can clear an oversized cache after exit. |
@@ -3401,6 +3654,34 @@ function saveLevel(nextLevel) {
 The console manages the shader cache separately from saves. Players can
 clear saves and downloads independently on the game page. Check that
 downloaded files still exist before loading a save that refers to them.
+
+## Multi-profile saves
+
+With [`multi_profile`](https://developer.couchmix.gg/docs/build/multi-profile/) enabled, each player
+can use the same settings whether they play solo or join someone else.
+
+| Purpose | Native | Web runtime v2 |
+| --- | --- | --- |
+| Personal progress | Each participant’s `save_dir` at `/saves/<id>` | `couchmix.storage.forSlot(slot)` or `forProfile(id)` |
+| Shared records for this game on this console | `/shared` or `$COUCHMIX_SHARED_SAVE_DIR` | `couchmix.storage.shared` |
+| Existing single-player data | `/save` | `localStorage` and IndexedDB |
+
+The lowest controller slot with a profile at launch owns `/save` and
+browser storage for the entire run. Joining later never changes that
+choice. An all-Guest launch gets a temporary 64 MiB `/save`, including
+browser storage, which disappears on exit. Guests have no personal
+`save_dir` or storage area. Shared records still persist.
+
+To support late joins, native games can reach the save folders of every
+profile present at launch **for this game**. Read and write only the
+participants’ folders listed in the session file. Web games can request
+personal storage only for participants.
+
+The console keeps personal saves and shared records through updates and
+uninstalls. **Clear save data** removes the active profile’s save.
+**Clear shared data** removes the shared records for everyone. Deleting a
+profile leaves shared records intact, including any copied names or avatars.
+**Clear downloaded data** affects `/data`, which also goes away on uninstall.
 
 ## Save a game
 
@@ -3416,7 +3697,7 @@ leave it intact.
 
 ### Which save will I see?
 
-The game ID and the active profile determine which files appear in
+The game ID and the profile that owns the save determine which files appear in
 `/save`. For a game with the slug `star-hop`, the source is part of the ID.
 
 - `couchmix dev`, `run` and `push` use `dev:star-hop`. Two local projects
@@ -3428,13 +3709,17 @@ With full console access, run `couchmix run --reset-save` to test a first
 launch. This moves the
 active profile’s Local Dev save aside. Other profiles, the GitHub install
 and shared downloads keep their data.
+Use `couchmix run --reset-shared-save` to clear only the Local Dev
+game’s shared records.
 
 ## Disk space
 
 Leave at least **256 MiB** free. Couchmix can stop a running game if its
 saves, downloads or cache grow while free space is below that reserve.
 The download folder can hold up to 100,000 files and directories combined.
-Saves have no fixed file count limit.
+Native saves have no fixed file count limit. The
+[web storage API](https://developer.couchmix.gg/docs/build/multi-profile/#web-games) limits each
+personal or shared area separately.
 
 In a native game, call `statvfs` on `/data` before a large download. This
 function returns the number of bytes available after the reserve, or zero

@@ -2,7 +2,7 @@
 
 > Run couchmix dev to rebuild and restart the game on a paired console when you save. Use couchmix run for one session or couchmix push to keep a copy.
 
-[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-18
 
 From your game folder, start a session on a [paired console](https://developer.couchmix.gg/docs/start/pair/).
 
@@ -27,7 +27,9 @@ review it before trying someone else's project.
 
 Local Dev games are visible during a session. If you and another developer
 use the same slug, you update the same game. Saves and play history follow
-the active profile. Only the watch that started a playtest can restart it.
+the active profile by default. For [multi-profile games](https://developer.couchmix.gg/docs/build/multi-profile/#test-on-a-console),
+`couchmix dev --players 1:Chris,2:Leo` selects the players for each restart.
+Only the watch that started a playtest can restart it.
 If another game is running, quit it on the TV first.
 
 Switching profiles, putting the console to sleep or restarting it ends the
@@ -57,6 +59,8 @@ Press these keys in the terminal running `couchmix dev`.
 Screenshots and save resets require full console access.
 Both `s` and `couchmix run --reset-save` move the current save aside.
 The game starts fresh on that profile. Other profiles keep their saves.
+Use `couchmix dev --reset-shared-save` to clear shared records once at
+the start of a watch session. Later edits keep the new records.
 
 ## Run once or keep a build
 

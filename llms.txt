@@ -32,6 +32,7 @@
 - [.NET](https://developer.couchmix.gg/docs/build/dotnet.md): Publish a self-contained .NET game for linux-arm64 or linux-x64. Include the runtime and content files and match the executable name in couchmix.json.
 - [Other native builds](https://developer.couchmix.gg/docs/build/native.md): Build a 64-bit Linux game for arm64 or amd64 with CMake, Make, Go or Zig. You can also package a ready-made export with couchmix pack --dir dist --no-build.
 - [Web games](https://developer.couchmix.gg/docs/build/web.md): One static HTML and JavaScript package runs on ARM consoles and PCs with web support. Use relative asset URLs and the Gamepad API for controller input.
+- [Multiplayer with profiles](https://developer.couchmix.gg/docs/build/multi-profile.md): Let each controller choose a local profile or Guest. Save individual settings and keep a shared leaderboard in a native or web game.
 - [Multiple games in one repository](https://developer.couchmix.gg/docs/build/multiple-games.md): Keep one couchmix.json at the repository root and give each game a slug and folder. Use --game to choose which game to test or release.
 
 ## Playtest
@@ -57,5 +58,5 @@
 - [couchmix-dev.json](https://developer.couchmix.gg/docs/reference/config.md): Put optional couchmix-dev.json settings in your game folder. Set the build command, choose which edits restart the game and select a console.
 - [Runtime and libraries](https://developer.couchmix.gg/docs/reference/runtime.md): Couchmix runs native Linux games on Wayland and serves web games through a local browser runtime. Check shared libraries, binary alignment and browser features.
 - [Controllers and display](https://developer.couchmix.gg/docs/reference/controllers.md): Couchmix assigns up to four controllers in player order. Read input with SDL or the browser Gamepad API and handle disconnects, pauses and display scaling.
-- [Saves, downloads and networking](https://developer.couchmix.gg/docs/reference/storage.md): Native games use /save for player progress and /data for shared downloads. Web games save to localStorage or IndexedDB in a separate profile for each player.
+- [Saves, downloads and networking](https://developer.couchmix.gg/docs/reference/storage.md): Native games use /save for progress and /data for shared downloads. Multi-profile games also get personal saves and a shared area for family records.
 - [Hardware and graphics](https://developer.couchmix.gg/docs/reference/hardware.md): Choose a Linux build for the console’s processor or a web build for both CPUs. Declare minimum memory and graphics APIs and test on the slowest device you support.

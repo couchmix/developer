@@ -2,7 +2,7 @@
 
 > Run couchmix --help for installed commands and add --help after a command for its options. Use the CLI to pair, test, publish and submit a game to Discover.
 
-[Source](https://developer.couchmix.gg/docs/reference/cli/) · Updated 2026-12-15
+[Source](https://developer.couchmix.gg/docs/reference/cli/) · Updated 2026-12-18
 
 Run `couchmix --help` to list commands in your installed kit. Add
 `--help` after a command for its full list of options, for example
@@ -102,6 +102,12 @@ over SSH and share the same local saves.
 | `couchmix dev` | [Play while you edit](https://developer.couchmix.gg/docs/develop/playtest/). Add `--verbose` to see more build and sync details. |
 | `couchmix run` | Play once. Use `--watch` to restart on edits, or `--reset-save` to clear the active profile's progress for this game. |
 | `couchmix push` | Keep the game in the library. Add `--launch` to start it too. |
+
+For [multi-profile games](https://developer.couchmix.gg/docs/build/multi-profile/#test-on-a-console),
+`run`, `run --watch` and `dev` accept `--players 1:Chris,2:guest`.
+Use controller numbers 1 through 4 and profile names, profile IDs or
+`guest`. With full console access, `--reset-shared-save` clears the
+game’s shared Local Dev records before the first launch.
 
 With game development access, the console installs the web runtime
 itself if needed. With full access, all three commands can install the

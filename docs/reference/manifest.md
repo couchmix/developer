@@ -2,7 +2,7 @@
 
 > Put couchmix.json at the repository root. Give each game a stable slug and set exec for a native launch command or entry for an HTML page.
 
-[Source](https://developer.couchmix.gg/docs/reference/manifest/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/reference/manifest/) · Updated 2026-12-18
 
 [JSON Schema](https://developer.couchmix.gg/schemas/couchmix.schema.json)
 
@@ -57,6 +57,7 @@ other fields are optional.
 | `title` | Display name. The public listing falls back to the slug. |
 | `description` | Text players see on the game page. Defaults to an empty string. |
 | `players` | Player count from 1 to 8. Defaults to 1. The console provides up to four controllers. |
+| `multi_profile` | Let each controller choose a [player profile or Guest](https://developer.couchmix.gg/docs/build/multi-profile/). Defaults to `false`. Requires at least two `players` when enabled. |
 | `path` | Game folder relative to the repository root. Defaults to `.`. |
 | `exec` | Program and arguments for a native game. |
 | `entry` | Path to the first HTML file in a web package. |
@@ -68,6 +69,12 @@ other fields are optional.
 
 To add a cover, put `cover.png`, `cover.jpg` or `cover.jpeg` in the game
 folder. Couchmix checks those filenames in that order.
+
+With `"multi_profile": true`, the game receives the participants’ names,
+avatar choices and profile IDs. It can keep individual saves and shared
+records. Only enable this when your game handles Guests, controller
+assignments and players joining after launch. A two-player game can
+still launch with one player.
 
 ## Content and interactive features
 
@@ -148,6 +155,11 @@ Use `"entry": "index.html"` for a web game. The path can use up to 4,096
 UTF-8 bytes and must point to a regular `.html` file inside the game
 folder. Omit `exec` and `env`, and leave native Linux binaries out of
 the package.
+
+For [multi-profile web games](https://developer.couchmix.gg/docs/build/multi-profile/#web-games),
+leave the top-level name `__couchmix` free. The runtime serves avatar
+images there. Both `couchmix check` and `couchmix pack` reject a file or
+directory with that name at the game root.
 
 Set `entry` relative to the folder you package. If you run
 `couchmix pack --arch web --dir dist` and your game opens
