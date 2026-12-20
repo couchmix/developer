@@ -2,7 +2,7 @@
 
 > Let each controller choose a local profile or Guest. Save individual settings and keep a shared leaderboard in a native or web game.
 
-[Source](https://developer.couchmix.gg/docs/build/multi-profile/) · Updated 2026-12-18
+[Source](https://developer.couchmix.gg/docs/build/multi-profile/) · Updated 2026-12-20
 
 Suppose Chris and Leo race together. Chris uses steering assist, Leo
 drives without it, and both want to see the fastest lap on each track.
@@ -99,10 +99,8 @@ for a complete game.
 
 ## Web games
 
-The bridge requires **web runtime v2**. A console with session support
-and runtime v1 asks for an update before launch. Ordinary browsers leave
-`window.couchmix` undefined. Check for it before using the API and fall
-back to temporary players with the Gamepad API.
+Ordinary browsers leave `window.couchmix` undefined. Check for it before using
+the API and fall back to temporary players with the Gamepad API.
 
 For opted-in games the frozen object is available to the first page
 script. It exposes `version`, `generation`, `primaryProfile` and

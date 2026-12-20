@@ -2,7 +2,7 @@
 
 > One static HTML and JavaScript package runs on ARM consoles and PCs with web support. Use relative asset URLs and the Gamepad API for controller input.
 
-[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-18
+[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-20
 
 One HTML and JavaScript build runs on both ARM consoles and PCs. Couchmix
 provides the browser, a local web server and controller support.
@@ -101,9 +101,7 @@ assets. The [multi-profile guide](https://developer.couchmix.gg/docs/build/multi
 shows how to match controller slots to players, load avatar images,
 and keep player settings separate from family scores.
 
-This API needs web runtime v2. A console with session support and the v1
-runtime asks for an update before opening an opted-in game. In desktop
-browsers, check for `window.couchmix` at startup and let players use
+In desktop browsers, check for `window.couchmix` at startup and let players use
 local guest slots when it is absent.
 
 ## Save progress and load assets
@@ -162,3 +160,25 @@ folder, change both `--dir` above and the workflow's `dir` input.
 To [try the archive on the console](https://developer.couchmix.gg/docs/build/existing/#test-an-exported-folder),
 unpack it outside the Git checkout and run `couchmix run` in the new folder.
 This works even when Git ignores `dist/`.
+
+## Pre-compile WebGL2 shaders at install time
+
+Set [`prepare_shaders`](https://developer.couchmix.gg/docs/reference/manifest/#shader-preparation) in
+`couchmix.json` to an HTML page (such as `"prepare.html"` or `"index.html"`)
+that compiles and draws your WebGL2 shaders, reports progress, and signals
+completion through `window.couchmixPrepare`:
+
+```js
+if (window.couchmixPrepare) {
+  for (let i = 0; i < materials.length; i++) {
+    compileAndDraw(gl, materials[i])
+    window.couchmixPrepare.progress(i + 1, materials.length)
+  }
+  gl.finish()
+  requestAnimationFrame(() => window.couchmixPrepare.done())
+}
+```
+
+Test it on a paired console with `couchmix prepare-shaders`. The compiled
+WebGL2 shaders persist in the console’s shared web cache across profiles
+without writing into player saves.

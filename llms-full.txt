@@ -648,7 +648,7 @@ instead.
 
 > Create Linux export presets for arm64 and x86_64 in Godot 4. Save the presets before running couchmix init --template godot so the workflow uses their names.
 
-[Source](https://developer.couchmix.gg/docs/build/godot/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/build/godot/) · Updated 2026-12-20
 
 Start in the folder that contains `project.godot`. You'll need the Linux
 export templates for your version of Godot.
@@ -710,6 +710,60 @@ The [release workflow](https://developer.couchmix.gg/docs/publish/workflows/) do
 editor and export templates on each runner. If you use the .NET edition or
 custom export templates, change the download and export steps to match your
 local build.
+
+## Pre-compile shaders at install time
+
+If your Godot game pauses on its first launch while compiling shaders, check
+`OS.get_environment("COUCHMIX_PREPARE_SHADERS") == "1"` at startup (official
+Godot 4 release export templates disable command-line scene path overrides, so
+don't pass a `.tscn` path as an argument). In prepare mode, switch to a
+lightweight warmup scene that instantiates your materials, draws a few frames,
+prints `COUCHMIX_PROGRESS <done>/<total>`, and calls `get_tree().quit(0)`.
+Enable `application/run/flush_stdout_on_print` in Project Settings so progress
+lines stream live instead of buffering until exit.
+
+Godot 4 also writes its own shader and pipeline caches (`shader_cache/`,
+including `shader_cache/EGL/` under Compatibility/GLES3, and
+`vulkan/pipelines.*.cache` under Forward+/Mobile) into `user://` inside
+`/save`, which is temporary during `prepare_shaders` and per-profile during
+play. Wrap your exported binary with a small executable shell script
+(`bin/launch.sh`) that links those two directories into
+`$COUCHMIX_SHADER_CACHE_DIR` before starting the game (adjust `user_dir` to
+match `application/config/name`, or `$XDG_DATA_HOME/<custom_user_dir_name>` if
+`use_custom_user_dir` is enabled):
+
+```sh
+#!/bin/sh
+set -eu
+if [ -n "${COUCHMIX_SHADER_CACHE_DIR:-}" ]; then
+  user_dir="${XDG_DATA_HOME:-$HOME/.local/share}/godot/app_userdata/Star Hop"
+  mkdir -p "$user_dir" "$COUCHMIX_SHADER_CACHE_DIR/godot/shader_cache" "$COUCHMIX_SHADER_CACHE_DIR/godot/vulkan"
+  for d in shader_cache vulkan; do
+    target="$COUCHMIX_SHADER_CACHE_DIR/godot/$d"
+    link="$user_dir/$d"
+    if [ "$(readlink "$link" 2>/dev/null || true)" != "$target" ]; then
+      rm -rf "$link"
+      ln -s "$target" "$link"
+    fi
+  done
+fi
+exec "$(dirname "$0")/star-hop" "$@"
+```
+
+Point `exec` and [`prepare_shaders`](https://developer.couchmix.gg/docs/reference/manifest/#shader-preparation)
+at the wrapper in `couchmix.json` (passing `--audio-driver Dummy` in prepare
+mode avoids probing unavailable audio hardware):
+
+```json
+{
+  "exec": ["bin/launch.sh"],
+  "prepare_shaders": ["bin/launch.sh", "--audio-driver", "Dummy"]
+}
+```
+
+Test the hook on a paired console by running `couchmix prepare-shaders` twice;
+the second run should finish much faster (and report Mesa shader cache hits on
+Vulkan).
 
 ---
 
@@ -1028,7 +1082,7 @@ before you [publish](https://developer.couchmix.gg/docs/publish/release/).
 
 > One static HTML and JavaScript package runs on ARM consoles and PCs with web support. Use relative asset URLs and the Gamepad API for controller input.
 
-[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-18
+[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-20
 
 One HTML and JavaScript build runs on both ARM consoles and PCs. Couchmix
 provides the browser, a local web server and controller support.
@@ -1127,9 +1181,7 @@ assets. The [multi-profile guide](https://developer.couchmix.gg/docs/build/multi
 shows how to match controller slots to players, load avatar images,
 and keep player settings separate from family scores.
 
-This API needs web runtime v2. A console with session support and the v1
-runtime asks for an update before opening an opted-in game. In desktop
-browsers, check for `window.couchmix` at startup and let players use
+In desktop browsers, check for `window.couchmix` at startup and let players use
 local guest slots when it is absent.
 
 ## Save progress and load assets
@@ -1189,13 +1241,35 @@ To [try the archive on the console](https://developer.couchmix.gg/docs/build/exi
 unpack it outside the Git checkout and run `couchmix run` in the new folder.
 This works even when Git ignores `dist/`.
 
+## Pre-compile WebGL2 shaders at install time
+
+Set [`prepare_shaders`](https://developer.couchmix.gg/docs/reference/manifest/#shader-preparation) in
+`couchmix.json` to an HTML page (such as `"prepare.html"` or `"index.html"`)
+that compiles and draws your WebGL2 shaders, reports progress, and signals
+completion through `window.couchmixPrepare`:
+
+```js
+if (window.couchmixPrepare) {
+  for (let i = 0; i < materials.length; i++) {
+    compileAndDraw(gl, materials[i])
+    window.couchmixPrepare.progress(i + 1, materials.length)
+  }
+  gl.finish()
+  requestAnimationFrame(() => window.couchmixPrepare.done())
+}
+```
+
+Test it on a paired console with `couchmix prepare-shaders`. The compiled
+WebGL2 shaders persist in the console’s shared web cache across profiles
+without writing into player saves.
+
 ---
 
 # Multiplayer with profiles
 
 > Let each controller choose a local profile or Guest. Save individual settings and keep a shared leaderboard in a native or web game.
 
-[Source](https://developer.couchmix.gg/docs/build/multi-profile/) · Updated 2026-12-18
+[Source](https://developer.couchmix.gg/docs/build/multi-profile/) · Updated 2026-12-20
 
 Suppose Chris and Leo race together. Chris uses steering assist, Leo
 drives without it, and both want to see the fastest lap on each track.
@@ -1292,10 +1366,8 @@ for a complete game.
 
 ## Web games
 
-The bridge requires **web runtime v2**. A console with session support
-and runtime v1 asks for an update before launch. Ordinary browsers leave
-`window.couchmix` undefined. Check for it before using the API and fall
-back to temporary players with the Gamepad API.
+Ordinary browsers leave `window.couchmix` undefined. Check for it before using
+the API and fall back to temporary players with the Gamepad API.
 
 For opted-in games the frozen object is available to the first page
 script. It exposes `version`, `generation`, `primaryProfile` and
@@ -2793,7 +2865,7 @@ stable across updates and reinstalls.
 
 > Run couchmix --help for installed commands and add --help after a command for its options. Use the CLI to pair, test, publish and submit a game to Discover.
 
-[Source](https://developer.couchmix.gg/docs/reference/cli/) · Updated 2026-12-18
+[Source](https://developer.couchmix.gg/docs/reference/cli/) · Updated 2026-12-20
 
 Run `couchmix --help` to list commands in your installed kit. Add
 `--help` after a command for its full list of options, for example
@@ -2810,7 +2882,7 @@ couchmix -C games/pong dev --console den
 
 In a [repository with several games](https://developer.couchmix.gg/docs/build/multiple-games/),
 `--game` takes a slug from [couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/).
-It works with `check`, `rate`, `dev`, `run`, `push`, `pack`, `publish-target`, `release` and `submit`.
+It works with `check`, `rate`, `dev`, `run`, `prepare-shaders`, `push`, `pack`, `publish-target`, `release` and `submit`.
 If your kit doesn't recognize this option, [check its version](https://developer.couchmix.gg/docs/start/install/#check-your-kit-version).
 
 ## Create and check a game
@@ -2892,6 +2964,7 @@ over SSH and share the same local saves.
 | --- | --- |
 | `couchmix dev` | [Play while you edit](https://developer.couchmix.gg/docs/develop/playtest/). Add `--verbose` to see more build and sync details. |
 | `couchmix run` | Play once. Use `--watch` to restart on edits, or `--reset-save` to clear the active profile's progress for this game. |
+| `couchmix prepare-shaders` | Sync the game and run its [`prepare_shaders`](https://developer.couchmix.gg/docs/reference/manifest/#shader-preparation) hook in the prepare sandbox, printing logs and Mesa shader cache stats. Add `--no-build`, `--no-stats` or `--json`. |
 | `couchmix push` | Keep the game in the library. Add `--launch` to start it too. |
 
 For [multi-profile games](https://developer.couchmix.gg/docs/build/multi-profile/#test-on-a-console),
@@ -3027,7 +3100,7 @@ or [submit by hand](https://developer.couchmix.gg/docs/publish/discovery/#submit
 
 > Put couchmix.json at the repository root. Give each game a stable slug and set exec for a native launch command or entry for an HTML page.
 
-[Source](https://developer.couchmix.gg/docs/reference/manifest/) · Updated 2026-12-18
+[Source](https://developer.couchmix.gg/docs/reference/manifest/) · Updated 2026-12-20
 
 [JSON Schema](https://developer.couchmix.gg/schemas/couchmix.schema.json)
 
@@ -3086,6 +3159,7 @@ other fields are optional.
 | `path` | Game folder relative to the repository root. Defaults to `.`. |
 | `exec` | Program and arguments for a native game. |
 | `entry` | Path to the first HTML file in a web package. |
+| `prepare_shaders` | Optional [install-time shader build](https://developer.couchmix.gg/docs/reference/manifest/#shader-preparation) command (native array) or HTML page (web string). |
 | `env` | Extra environment variables for a native game. |
 | `internet` | Initial [internet setting](https://developer.couchmix.gg/docs/reference/storage/#internet-access). Defaults to `false`. |
 | `content_rating` | Optional [content and interactive features](https://developer.couchmix.gg/docs/reference/manifest/#content-and-interactive-features) reported by the developer. |
@@ -3192,6 +3266,48 @@ Set `entry` relative to the folder you package. If you run
 
 The same [web build](https://developer.couchmix.gg/docs/build/web/) runs on ARM64 and AMD64 consoles
 with the [web runtime](https://developer.couchmix.gg/docs/reference/runtime/#web-runtime).
+
+## Shader preparation
+
+Add `prepare_shaders` to pre-compile shaders when a player installs or updates
+the game instead of stalling on the first launch.
+
+- For a native game, set `prepare_shaders` to an argument array using the same
+  path and executable rules as `exec` (for example,
+  `["bin/star-hop", "--prepare-shaders"]`).
+- For a web game, set `prepare_shaders` to a relative `.html` path inside the
+  game folder (for example, `"prepare.html"` or `"index.html"`).
+
+```json
+{
+  "exec": ["bin/star-hop"],
+  "prepare_shaders": ["bin/star-hop", "--prepare-shaders"]
+}
+```
+
+The console runs `prepare_shaders` offscreen behind the launcher in an isolated
+sandbox: `/app` is read-only, `$MESA_SHADER_CACHE_DIR`,
+`$COUCHMIX_SHADER_CACHE_DIR` (native) or Chromium’s shared WebGL2 shader caches
+(web) are writable and shared with later play launches, and `/save` is a
+temporary 64 MiB folder discarded on exit. Network access, `/data`, player
+saves, controllers, and audio are unavailable. The console sets
+`COUCHMIX_PREPARE_SHADERS=1`, runs with a 120-second limit, lets the player
+skip it, and treats failures as non-fatal so the game still installs and
+launches.
+
+- Native hooks can print `COUCHMIX_PROGRESS <done>/<total>` on stdout to update
+  the launcher’s progress bar, and exit with status `0` once shaders finish
+  compiling.
+- Web hooks receive `window.couchmixPrepare` with `progress(done, total)`,
+  `done()`, and `fail(reason)`. Call `window.couchmixPrepare.done()` once your
+  WebGL2 shaders have compiled and drawn.
+
+If another game is open during installation, or after a console Mesa or web
+runtime update invalidates the cached shaders, the console defers preparation
+to the next launch of the game. Local Dev launches (`couchmix dev` and
+`couchmix run`) skip automatic preparation to keep edit-run loops fast; test
+your hook explicitly on a paired console with
+[`couchmix prepare-shaders`](https://developer.couchmix.gg/docs/reference/cli/#play-a-local-build).
 
 ---
 
@@ -3614,7 +3730,7 @@ that it reads the last save.
 
 > Native games use /save for progress and /data for shared downloads. Multi-profile games also get personal saves and a shared area for family records.
 
-[Source](https://developer.couchmix.gg/docs/reference/storage/) · Updated 2026-12-18
+[Source](https://developer.couchmix.gg/docs/reference/storage/) · Updated 2026-12-20
 
 Native games save player progress in `/save` and shared downloads in
 `/data`. Web games use [browser storage](https://developer.couchmix.gg/docs/reference/storage/#web-saves). To save for several
@@ -3650,18 +3766,27 @@ function saveLevel(nextLevel) {
 | `/save` | Progress and settings for the active profile, or the primary player in a multi-profile session. Also `$HOME` and `$COUCHMIX_SAVE_DIR`. |
 | `/data` | Downloads for this game, shared across profiles. Also `$COUCHMIX_DATA_DIR`. |
 | `/tmp` | Up to 256 MiB of temporary files for one launch. |
-| `$XDG_CACHE_HOME` | Files the game can recreate. Couchmix can clear an oversized cache after exit. |
+| `$XDG_CACHE_HOME` | Files the game can recreate, separate for each player profile (temporary for all-Guest sessions). |
+| `$MESA_SHADER_CACHE_DIR` | Mesa’s shader cache for this game, shared across profiles. Leave this directory to the graphics driver. |
+| `$COUCHMIX_SHADER_CACHE_DIR` | Shared engine shader cache (`/var/cache/shaders`) for native games, writable during both [`prepare_shaders`](https://developer.couchmix.gg/docs/reference/manifest/#shader-preparation) and play (for `VkPipelineCache`, SPIR-V, or program binaries). |
 
-The console manages the shader cache separately from saves. Players can
-clear saves and downloads independently on the game page. Check that
-downloaded files still exist before loading a save that refers to them.
+The console checks each mounted cache independently after exit and clears it
+if it exceeds 128 MiB or 5,000 files and directories, so an oversized
+`$XDG_CACHE_HOME` never wipes a healthy shared shader cache. Web games also
+share Chromium’s WebGL2 GPU shader cache across profiles outside player saves
+under the same per-cache limit, and games that declare
+[`prepare_shaders`](https://developer.couchmix.gg/docs/reference/manifest/#shader-preparation) warm these
+shared caches during installation. Uninstalling the game removes its caches.
+Players can clear saves and downloads independently on the game page.
+Check that downloaded files still exist before loading a save that refers to
+them.
 
 ## Multi-profile saves
 
 With [`multi_profile`](https://developer.couchmix.gg/docs/build/multi-profile/) enabled, each player
 can use the same settings whether they play solo or join someone else.
 
-| Purpose | Native | Web runtime v2 |
+| Purpose | Native | Web |
 | --- | --- | --- |
 | Personal progress | Each participant’s `save_dir` at `/saves/<id>` | `couchmix.storage.forSlot(slot)` or `forProfile(id)` |
 | Shared records for this game on this console | `/shared` or `$COUCHMIX_SHARED_SAVE_DIR` | `couchmix.storage.shared` |

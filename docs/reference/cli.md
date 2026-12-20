@@ -2,7 +2,7 @@
 
 > Run couchmix --help for installed commands and add --help after a command for its options. Use the CLI to pair, test, publish and submit a game to Discover.
 
-[Source](https://developer.couchmix.gg/docs/reference/cli/) · Updated 2026-12-18
+[Source](https://developer.couchmix.gg/docs/reference/cli/) · Updated 2026-12-20
 
 Run `couchmix --help` to list commands in your installed kit. Add
 `--help` after a command for its full list of options, for example
@@ -19,7 +19,7 @@ couchmix -C games/pong dev --console den
 
 In a [repository with several games](https://developer.couchmix.gg/docs/build/multiple-games/),
 `--game` takes a slug from [couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/).
-It works with `check`, `rate`, `dev`, `run`, `push`, `pack`, `publish-target`, `release` and `submit`.
+It works with `check`, `rate`, `dev`, `run`, `prepare-shaders`, `push`, `pack`, `publish-target`, `release` and `submit`.
 If your kit doesn't recognize this option, [check its version](https://developer.couchmix.gg/docs/start/install/#check-your-kit-version).
 
 ## Create and check a game
@@ -101,6 +101,7 @@ over SSH and share the same local saves.
 | --- | --- |
 | `couchmix dev` | [Play while you edit](https://developer.couchmix.gg/docs/develop/playtest/). Add `--verbose` to see more build and sync details. |
 | `couchmix run` | Play once. Use `--watch` to restart on edits, or `--reset-save` to clear the active profile's progress for this game. |
+| `couchmix prepare-shaders` | Sync the game and run its [`prepare_shaders`](https://developer.couchmix.gg/docs/reference/manifest/#shader-preparation) hook in the prepare sandbox, printing logs and Mesa shader cache stats. Add `--no-build`, `--no-stats` or `--json`. |
 | `couchmix push` | Keep the game in the library. Add `--launch` to start it too. |
 
 For [multi-profile games](https://developer.couchmix.gg/docs/build/multi-profile/#test-on-a-console),

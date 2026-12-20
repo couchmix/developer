@@ -2,7 +2,7 @@
 
 > Native games use /save for progress and /data for shared downloads. Multi-profile games also get personal saves and a shared area for family records.
 
-[Source](https://developer.couchmix.gg/docs/reference/storage/) · Updated 2026-12-18
+[Source](https://developer.couchmix.gg/docs/reference/storage/) · Updated 2026-12-20
 
 Native games save player progress in `/save` and shared downloads in
 `/data`. Web games use [browser storage](https://developer.couchmix.gg/docs/reference/storage/#web-saves). To save for several
@@ -38,18 +38,27 @@ function saveLevel(nextLevel) {
 | `/save` | Progress and settings for the active profile, or the primary player in a multi-profile session. Also `$HOME` and `$COUCHMIX_SAVE_DIR`. |
 | `/data` | Downloads for this game, shared across profiles. Also `$COUCHMIX_DATA_DIR`. |
 | `/tmp` | Up to 256 MiB of temporary files for one launch. |
-| `$XDG_CACHE_HOME` | Files the game can recreate. Couchmix can clear an oversized cache after exit. |
+| `$XDG_CACHE_HOME` | Files the game can recreate, separate for each player profile (temporary for all-Guest sessions). |
+| `$MESA_SHADER_CACHE_DIR` | Mesa’s shader cache for this game, shared across profiles. Leave this directory to the graphics driver. |
+| `$COUCHMIX_SHADER_CACHE_DIR` | Shared engine shader cache (`/var/cache/shaders`) for native games, writable during both [`prepare_shaders`](https://developer.couchmix.gg/docs/reference/manifest/#shader-preparation) and play (for `VkPipelineCache`, SPIR-V, or program binaries). |
 
-The console manages the shader cache separately from saves. Players can
-clear saves and downloads independently on the game page. Check that
-downloaded files still exist before loading a save that refers to them.
+The console checks each mounted cache independently after exit and clears it
+if it exceeds 128 MiB or 5,000 files and directories, so an oversized
+`$XDG_CACHE_HOME` never wipes a healthy shared shader cache. Web games also
+share Chromium’s WebGL2 GPU shader cache across profiles outside player saves
+under the same per-cache limit, and games that declare
+[`prepare_shaders`](https://developer.couchmix.gg/docs/reference/manifest/#shader-preparation) warm these
+shared caches during installation. Uninstalling the game removes its caches.
+Players can clear saves and downloads independently on the game page.
+Check that downloaded files still exist before loading a save that refers to
+them.
 
 ## Multi-profile saves
 
 With [`multi_profile`](https://developer.couchmix.gg/docs/build/multi-profile/) enabled, each player
 can use the same settings whether they play solo or join someone else.
 
-| Purpose | Native | Web runtime v2 |
+| Purpose | Native | Web |
 | --- | --- | --- |
 | Personal progress | Each participant’s `save_dir` at `/saves/<id>` | `couchmix.storage.forSlot(slot)` or `forProfile(id)` |
 | Shared records for this game on this console | `/shared` or `$COUCHMIX_SHARED_SAVE_DIR` | `couchmix.storage.shared` |
