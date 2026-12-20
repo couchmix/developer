@@ -2,7 +2,7 @@
 
 > Run couchmix dev to rebuild and restart the game on a paired console when you save. Use couchmix run for one session or couchmix push to keep a copy.
 
-[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-18
+[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-20
 
 From your game folder, start a session on a [paired console](https://developer.couchmix.gg/docs/start/pair/).
 
@@ -37,10 +37,10 @@ session. Run the command again to start a new one. A dropped connection
 also ends the watch. The laptop keeps its approval.
 
 Internet starts off even for games that request it. A parent can change
-**Settings → Parental controls → Local Dev internet access** for each
+**Settings → System → Game development → Local Dev internet access** for each
 game. The choice applies across edits and during a temporary unlock.
 Turning off parental controls keeps the shared project's internet setting.
-You can then change it from **Game info** too.
+You can then change it from **Game info → Details** too.
 A GitHub release of the same game needs its own approval.
 
 ## Control the session

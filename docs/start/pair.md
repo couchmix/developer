@@ -2,7 +2,7 @@
 
 > Pair your computer and console on the same network. Use couchmix pair --development to playtest over SSH without granting full shell access.
 
-[Source](https://developer.couchmix.gg/docs/start/pair/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/start/pair/) · Updated 2026-12-20
 
 Pair once per computer and console. This lets the [development kit](https://developer.couchmix.gg/docs/start/install/)
 send games over SSH. If you set up pairing when you flashed the console, you
@@ -106,7 +106,8 @@ command inside a project, it also updates the project's
 Run `couchmix forget 012345abcdef` to remove the saved pairing from this
 computer. The console still has the computer's key.
 
-On the TV, open **Settings → Parental controls → Game development laptops**.
+On the TV, open **Settings → System → Game development** and choose
+**Game development laptops**.
 Select the laptop, choose **Revoke access**, then **Confirm revocation**.
 Its connections and playtests end. Projects, saves and other laptops'
 approvals stay in place. Review computers with full console access separately.

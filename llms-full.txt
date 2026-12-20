@@ -189,7 +189,7 @@ To set up tab completion for a different shell, run
 
 > Pair your computer and console on the same network. Use couchmix pair --development to playtest over SSH without granting full shell access.
 
-[Source](https://developer.couchmix.gg/docs/start/pair/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/start/pair/) · Updated 2026-12-20
 
 Pair once per computer and console. This lets the [development kit](https://developer.couchmix.gg/docs/start/install/)
 send games over SSH. If you set up pairing when you flashed the console, you
@@ -293,7 +293,8 @@ command inside a project, it also updates the project's
 Run `couchmix forget 012345abcdef` to remove the saved pairing from this
 computer. The console still has the computer's key.
 
-On the TV, open **Settings → Parental controls → Game development laptops**.
+On the TV, open **Settings → System → Game development** and choose
+**Game development laptops**.
 Select the laptop, choose **Revoke access**, then **Confirm revocation**.
 Its connections and playtests end. Projects, saves and other laptops'
 approvals stay in place. Review computers with full console access separately.
@@ -1529,7 +1530,7 @@ Submit games from different providers in separate commands.
 
 > Run couchmix dev to rebuild and restart the game on a paired console when you save. Use couchmix run for one session or couchmix push to keep a copy.
 
-[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-18
+[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-20
 
 From your game folder, start a session on a [paired console](https://developer.couchmix.gg/docs/start/pair/).
 
@@ -1564,10 +1565,10 @@ session. Run the command again to start a new one. A dropped connection
 also ends the watch. The laptop keeps its approval.
 
 Internet starts off even for games that request it. A parent can change
-**Settings → Parental controls → Local Dev internet access** for each
+**Settings → System → Game development → Local Dev internet access** for each
 game. The choice applies across edits and during a temporary unlock.
 Turning off parental controls keeps the shared project's internet setting.
-You can then change it from **Game info** too.
+You can then change it from **Game info → Details** too.
 A GitHub release of the same game needs its own approval.
 
 ## Control the session
@@ -2189,7 +2190,7 @@ before submitting.
 
 > On a preview console, search for a public itch.io game by address without signing in. Installs require a compatible package and a console with sign-in enabled.
 
-[Source](https://developer.couchmix.gg/docs/publish/itch-play/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/publish/itch-play/) · Updated 2026-12-20
 
 On a console with the itch.io preview, enter the game's address in
 **Search**, for example `itch:alice/star-hop`. You can find public
@@ -2204,7 +2205,7 @@ update games they can access.
 
 ## Connect a profile
 
-Use the Couchmix profile you want to link. Go to **Settings → itch.io**
+Use the Couchmix profile you want to link. Go to **Settings → Accounts → itch.io**
 or choose the connect action on the game's page.
 
 1. Scan the **Connect** QR code on the TV with your phone. You can use
@@ -2256,7 +2257,7 @@ Choose **I already bought it** and check the linked username. Use
 [the itch.io receipt](https://itch.io/docs/creators/how-buying-works)
 to claim a guest or gift purchase. A bundle may require claiming the
 individual game. To switch accounts, leave checkout and open
-**Settings → itch.io**. Choose **Check again** after claiming or signing in.
+**Settings → Accounts → itch.io**. Choose **Check again** after claiming or signing in.
 A new build may still be processing, or the creator may need to correct file
 access. Keep the receipt and contact the creator if necessary.
 **Don't pay a second time.**
@@ -2268,7 +2269,7 @@ Updates and reinstalls require current download access. Anyone allowed
 to play can still launch the installed game offline. A game's own online
 features may need a connection.
 
-**Settings → itch.io → Disconnect from this profile** removes this profile's connection
+**Settings → Accounts → itch.io → Disconnect from this profile** removes this profile's connection
 even offline. Other profiles, installations and saves remain. To revoke
 Couchmix access at itch.io, open [Settings → API keys](https://itch.io/user/settings/api-keys).
 Revocation can affect other profiles and consoles using the same authorization.
@@ -2697,7 +2698,7 @@ work.
 
 > A GitHub pre-release lets players opt into a public beta. Test the upgrade with existing saves before publishing a stable version.
 
-[Source](https://developer.couchmix.gg/docs/publish/updates/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/publish/updates/) · Updated 2026-12-20
 
 For itch.io, skip to [stable channel updates](https://developer.couchmix.gg/docs/publish/updates/#itch-updates).
 
@@ -2719,7 +2720,7 @@ you can override the tag's default with `--prerelease` or `--no-prerelease`.
 1. On the console, install your last stable release from GitHub. Play
    until you reach a save point, then close the game. A **Local Dev**
    build uses a different save.
-2. Open the game's page and choose **Release channel → Pre-releases**.
+2. Open **Game info → Details → Release channel → Pre-releases**.
    Choose **Update** when the beta appears.
 3. Start the game. Check that you can load the old save and make more
    progress. Close and reopen the game to verify that it saved.
@@ -2732,9 +2733,9 @@ same [saves and downloaded data](https://developer.couchmix.gg/docs/reference/st
 the save format, keep a copy of the old save before converting it. If
 your game finds a newer format it can't read, leave that save intact.
 
-**Switch version** lets a player choose a specific release. Installing
+**Game info → Details → Switch version** lets a player choose a specific release. Installing
 a pre-release this way also opts that game into pre-releases. To change
-the default for all games, open **Settings → Storage → Pre-releases**.
+the default for all games, open **Settings → Updates → Pre-releases**.
 
 ## Publish the stable version
 
@@ -2744,8 +2745,8 @@ Commit and push your final changes. Give the stable version a new tag.
 couchmix release v0.2.0
 ```
 
-On the console, select **Check for update** or **Update** on the game's
-page. The console keeps the installed version until the new copy is
+On the console, open **Game info → Details** and select **Check for update**
+or **Update**. The console keeps the installed version until the new copy is
 ready. Allow space for the download and the unpacked game, plus 256 MiB
 of free space. The first [web game](https://developer.couchmix.gg/docs/build/web/) on a console also
 needs room for the shared runtime. Other web games reuse it.
