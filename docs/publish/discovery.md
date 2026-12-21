@@ -2,7 +2,7 @@
 
 > Players can find a game by its GitHub address or, on preview consoles, its itch.io address. Submit the game to the Couchmix catalog for review to appear in Discover.
 
-[Source](https://developer.couchmix.gg/docs/publish/discovery/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/publish/discovery/) · Updated 2026-12-21
 
 Players can look up a published [GitHub](https://developer.couchmix.gg/docs/publish/release/) or
 [itch.io](https://developer.couchmix.gg/docs/publish/itch/) game by its address. To reach more people,
@@ -38,6 +38,12 @@ For GitHub, open the game and choose **Install**, then **Play**. **View on GitHu
 shows the repository QR code. If the game offers **Support developer**,
 select it to see a separate QR code and the destination domain. Check the
 domain before opening the link on your phone. Support is optional.
+
+Discover and Search evaluate each game's declared [hardware requirements](https://developer.couchmix.gg/docs/reference/hardware/#declare-requirements)
+before download: consoles below a declared `memory_mb` or missing a required
+`graphics` API disable Install with the exact reason, while `gpu_tier` and
+`cpu_tier` minimums show a calm warning and still let players install and play.
+Games without a `hardware` declaration show `Requirements: Not specified`.
 
 ## Submit an itch game
 

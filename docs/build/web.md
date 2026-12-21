@@ -2,7 +2,7 @@
 
 > One static HTML and JavaScript package runs on ARM consoles and PCs with web support. Use relative asset URLs and the Gamepad API for controller input.
 
-[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-20
+[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-21
 
 One HTML and JavaScript build runs on both ARM consoles and PCs. Couchmix
 provides the browser, a local web server and controller support.
@@ -101,8 +101,9 @@ assets. The [multi-profile guide](https://developer.couchmix.gg/docs/build/multi
 shows how to match controller slots to players, load avatar images,
 and keep player settings separate from family scores.
 
-In desktop browsers, check for `window.couchmix` at startup and let players use
-local guest slots when it is absent.
+In desktop browsers (or single-profile runs), check for
+`window.couchmix?.players` at startup and let players use local guest slots
+when it is absent.
 
 ## Save progress and load assets
 

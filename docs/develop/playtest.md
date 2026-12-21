@@ -2,7 +2,7 @@
 
 > Run couchmix dev to rebuild and restart the game on a paired console when you save. Use couchmix run for one session or couchmix push to keep a copy.
 
-[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-20
+[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-21
 
 From your game folder, start a session on a [paired console](https://developer.couchmix.gg/docs/start/pair/).
 
@@ -64,11 +64,22 @@ the start of a watch session. Later edits keep the new records.
 
 ## Run once or keep a build
 
-Use `run` when you want to try a build without restarting on edits.
+Use `run` when you want to try a build without restarting on edits. Add
+`--wait` (mutually exclusive with `--watch`) to wait for the game to exit and
+print the post-playtest hardware summary (peak memory, detected graphics API,
+and paired console tiers).
 
 ```sh
 couchmix run
+couchmix run --wait
 ```
+
+Both `dev` and `run` also accept `--gpu-tier N`, `--cpu-tier N`, and
+`--memory-max SIZE` (up to the console's own game memory limit) to test
+lower-tier presets and tighter memory limits on a faster console without
+altering the console's cached hardware profile. Overrides apply after manifest
+compatibility checks so you can test tighter budgets without editing
+`couchmix.json`.
 
 Use `push` to leave a copy in the library for someone to play later. Add
 `--launch` to start it right away.

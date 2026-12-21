@@ -1082,7 +1082,7 @@ before you [publish](https://developer.couchmix.gg/docs/publish/release/).
 
 > One static HTML and JavaScript package runs on ARM consoles and PCs with web support. Use relative asset URLs and the Gamepad API for controller input.
 
-[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-20
+[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-21
 
 One HTML and JavaScript build runs on both ARM consoles and PCs. Couchmix
 provides the browser, a local web server and controller support.
@@ -1181,8 +1181,9 @@ assets. The [multi-profile guide](https://developer.couchmix.gg/docs/build/multi
 shows how to match controller slots to players, load avatar images,
 and keep player settings separate from family scores.
 
-In desktop browsers, check for `window.couchmix` at startup and let players use
-local guest slots when it is absent.
+In desktop browsers (or single-profile runs), check for
+`window.couchmix?.players` at startup and let players use local guest slots
+when it is absent.
 
 ## Save progress and load assets
 
@@ -1269,7 +1270,7 @@ without writing into player saves.
 
 > Let each controller choose a local profile or Guest. Save individual settings and keep a shared leaderboard in a native or web game.
 
-[Source](https://developer.couchmix.gg/docs/build/multi-profile/) · Updated 2026-12-20
+[Source](https://developer.couchmix.gg/docs/build/multi-profile/) · Updated 2026-12-21
 
 Suppose Chris and Leo race together. Chris uses steering assist, Leo
 drives without it, and both want to see the fastest lap on each track.
@@ -1366,14 +1367,18 @@ for a complete game.
 
 ## Web games
 
-Ordinary browsers leave `window.couchmix` undefined. Check for it before using
-the API and fall back to temporary players with the Gamepad API.
+Ordinary browsers leave `window.couchmix` undefined, and single-profile web
+games receive `window.couchmix.hardware` without session fields. Check for
+`window.couchmix?.players` before using the session API and fall back to
+temporary players with the Gamepad API.
 
-For opted-in games the frozen object is available to the first page
-script. It exposes `version`, `generation`, `primaryProfile` and
-`players`. Each player has `slot`, `kind`, `id`, `name`, `avatar`,
-`avatarIndex` and `avatarUrl`. Match `slot` to `Gamepad.index`.
-There may be gaps in slot numbers.
+For opted-in games, `window.couchmix` provides `version`, `generation`,
+`primaryProfile`, `players`, `avatarUrl`, `addEventListener`,
+`removeEventListener`, and `storage` alongside `hardware`. Single-profile web
+games only receive `window.couchmix.hardware`, so check
+`window.couchmix?.players` before reading session state. Each player has
+`slot`, `kind`, `id`, `name`, `avatar`, `avatarIndex` and `avatarUrl`. Match
+`slot` to `Gamepad.index`. There may be gaps in slot numbers.
 
 ```js
 const cm = window.couchmix
@@ -1385,7 +1390,7 @@ function readPlayers() {
   }
 }
 
-if (cm?.version === 1) {
+if (cm?.players) {
   readPlayers()
   cm.addEventListener("playerschange", readPlayers)
 }
@@ -1602,7 +1607,7 @@ Submit games from different providers in separate commands.
 
 > Run couchmix dev to rebuild and restart the game on a paired console when you save. Use couchmix run for one session or couchmix push to keep a copy.
 
-[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-20
+[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-21
 
 From your game folder, start a session on a [paired console](https://developer.couchmix.gg/docs/start/pair/).
 
@@ -1664,11 +1669,22 @@ the start of a watch session. Later edits keep the new records.
 
 ## Run once or keep a build
 
-Use `run` when you want to try a build without restarting on edits.
+Use `run` when you want to try a build without restarting on edits. Add
+`--wait` (mutually exclusive with `--watch`) to wait for the game to exit and
+print the post-playtest hardware summary (peak memory, detected graphics API,
+and paired console tiers).
 
 ```sh
 couchmix run
+couchmix run --wait
 ```
+
+Both `dev` and `run` also accept `--gpu-tier N`, `--cpu-tier N`, and
+`--memory-max SIZE` (up to the console's own game memory limit) to test
+lower-tier presets and tighter memory limits on a faster console without
+altering the console's cached hardware profile. Overrides apply after manifest
+compatibility checks so you can test tighter budgets without editing
+`couchmix.json`.
 
 Use `push` to leave a copy in the library for someone to play later. Add
 `--launch` to start it right away.
@@ -2510,7 +2526,7 @@ the build, commit the fix and [publish a new tag](https://developer.couchmix.gg/
 
 > Players can find a game by its GitHub address or, on preview consoles, its itch.io address. Submit the game to the Couchmix catalog for review to appear in Discover.
 
-[Source](https://developer.couchmix.gg/docs/publish/discovery/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/publish/discovery/) · Updated 2026-12-21
 
 Players can look up a published [GitHub](https://developer.couchmix.gg/docs/publish/release/) or
 [itch.io](https://developer.couchmix.gg/docs/publish/itch/) game by its address. To reach more people,
@@ -2546,6 +2562,12 @@ For GitHub, open the game and choose **Install**, then **Play**. **View on GitHu
 shows the repository QR code. If the game offers **Support developer**,
 select it to see a separate QR code and the destination domain. Check the
 domain before opening the link on your phone. Support is optional.
+
+Discover and Search evaluate each game's declared [hardware requirements](https://developer.couchmix.gg/docs/reference/hardware/#declare-requirements)
+before download: consoles below a declared `memory_mb` or missing a required
+`graphics` API disable Install with the exact reason, while `gpu_tier` and
+`cpu_tier` minimums show a calm warning and still let players install and play.
+Games without a `hardware` declaration show `Requirements: Not specified`.
 
 ## Submit an itch game
 
@@ -2865,7 +2887,7 @@ stable across updates and reinstalls.
 
 > Run couchmix --help for installed commands and add --help after a command for its options. Use the CLI to pair, test, publish and submit a game to Discover.
 
-[Source](https://developer.couchmix.gg/docs/reference/cli/) · Updated 2026-12-20
+[Source](https://developer.couchmix.gg/docs/reference/cli/) · Updated 2026-12-21
 
 Run `couchmix --help` to list commands in your installed kit. Add
 `--help` after a command for its full list of options, for example
@@ -2915,8 +2937,8 @@ Confirm the summary to save your answers in `couchmix.json`.
 
 ### couchmix check
 
-`couchmix check` validates any content declaration, runs the local build
-and checks the launch target.
+`couchmix check` validates any hardware (`gpu_tier` / `cpu_tier`) and content
+declarations, runs the local build, and checks the launch target.
 It doesn't need a console. Add `--json` for scripts.
 
 ```sh
@@ -2962,10 +2984,17 @@ over SSH and share the same local saves.
 
 | Command | When to use it |
 | --- | --- |
-| `couchmix dev` | [Play while you edit](https://developer.couchmix.gg/docs/develop/playtest/). Add `--verbose` to see more build and sync details. |
-| `couchmix run` | Play once. Use `--watch` to restart on edits, or `--reset-save` to clear the active profile's progress for this game. |
+| `couchmix dev` | [Play while you edit](https://developer.couchmix.gg/docs/develop/playtest/). Prints a post-playtest hardware summary after clean runs of 10 s or more. Add `--verbose` to see more build and sync details. |
+| `couchmix run` | Play once. Use `--wait` to wait for exit and print the post-playtest summary, `--watch` (mutually exclusive with `--wait`) to restart on edits, or `--reset-save` to clear the active profile's progress for this game. |
 | `couchmix prepare-shaders` | Sync the game and run its [`prepare_shaders`](https://developer.couchmix.gg/docs/reference/manifest/#shader-preparation) hook in the prepare sandbox, printing logs and Mesa shader cache stats. Add `--no-build`, `--no-stats` or `--json`. |
-| `couchmix push` | Keep the game in the library. Add `--launch` to start it too. |
+| `couchmix push` | Keep the game in the library. Add `--launch` to play immediately. |
+
+To test lower-tier presets and tighter RAM budgets on a fast console, `dev`
+and `run` accept `--gpu-tier N`, `--cpu-tier N`, and `--memory-max SIZE`
+(for example `--gpu-tier 1 --cpu-tier 1 --memory-max 1024M`). Overrides apply
+only to that Local Dev run (after manifest compatibility checks), `--memory-max`
+cannot exceed the console’s game memory limit, and the console’s cached tiers
+stay unchanged.
 
 For [multi-profile games](https://developer.couchmix.gg/docs/build/multi-profile/#test-on-a-console),
 `run`, `run --watch` and `dev` accept `--players 1:Chris,2:guest`.
@@ -3100,7 +3129,7 @@ or [submit by hand](https://developer.couchmix.gg/docs/publish/discovery/#submit
 
 > Put couchmix.json at the repository root. Give each game a stable slug and set exec for a native launch command or entry for an HTML page.
 
-[Source](https://developer.couchmix.gg/docs/reference/manifest/) · Updated 2026-12-20
+[Source](https://developer.couchmix.gg/docs/reference/manifest/) · Updated 2026-12-21
 
 [JSON Schema](https://developer.couchmix.gg/schemas/couchmix.schema.json)
 
@@ -3129,8 +3158,10 @@ If your Linux executable is `bin/star-hop`, this is a complete manifest.
 }
 ```
 
-Run `couchmix check` from the game folder to build the game and check the
-launch command. Use `couchmix check --game star-hop` to pick a game by slug.
+Run `couchmix check` from the game folder to build the game, validate
+`hardware` (`gpu_tier` / `cpu_tier`, rejecting legacy `hardware.tier`) and
+`content_rating`, and check the launch command. Use `couchmix check --game star-hop`
+to pick a game by slug.
 
 ## Game IDs
 
@@ -3892,7 +3923,7 @@ cancel without losing the player’s save.
 
 > Choose a Linux build for the console’s processor or a web build for both CPUs. Declare minimum memory and graphics APIs and test on the slowest device you support.
 
-[Source](https://developer.couchmix.gg/docs/reference/hardware/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/reference/hardware/) · Updated 2026-12-21
 
 For native games, choose the build for the console’s processor, even when
 your development computer has a different CPU. The kit picks the target
@@ -3930,7 +3961,13 @@ or Vulkan 1.2.
           "gles": "3.1",
           "vulkan": "1.2"
         },
-        "tier": "standard"
+        "gpu_tier": {
+          "min": 1,
+          "best": 3
+        },
+        "cpu_tier": {
+          "min": 2
+        }
       }
     }
   }
@@ -3940,15 +3977,22 @@ or Vulkan 1.2.
 Each field is optional.
 
 - **`memory_mb`** is the minimum memory available to the game, in MiB.
-  Use a whole number from 1 to 1,048,576. Couchmix blocks launch if the
-  game’s memory budget is smaller.
+  Use a whole number from 1 to 1,048,576. Couchmix blocks installation and
+  launch if the game’s memory budget is smaller.
 - **`graphics`** lists the APIs your game can use. The console needs
   to meet just one of the listed minimum versions. Use `gl` for desktop
   OpenGL, `gles` for OpenGL ES or `vulkan` for Vulkan. Write each version
   as a quoted string such as `"3.1"`. Omit the field if you have no minimum.
-- **`tier`** describes the performance level you recommend. In increasing
-  order, the values are `light`, `standard` and `high`. A lower tier
-  triggers a warning but still allows play if the other requirements pass.
+  Missing required APIs block installation and launch.
+- **`gpu_tier`** describes the graphics tier needed (`min`) and recommended
+  (`best`), as whole numbers from 1 upward (`best >= min` when both are set).
+  Tiers are soft guidance: a weaker GPU shows a calm warning before install
+  and play, and never blocks launch.
+- **`cpu_tier`** uses the same `{ "min", "best" }` shape for processor-heavy
+  games (emulators, simulations, heavy JS). Most games can omit `cpu_tier`.
+  GPU and CPU tier numbers are independent ladders and not comparable across
+  axes. Omitting `hardware` shows `Requirements: Not specified` on the game
+  page.
 
 Only list renderers the game can actually select. For example, if your
 engine always starts in Vulkan, listing GLES as a fallback could let it
@@ -3960,31 +4004,149 @@ you also require a specific native graphics API.
 
 ## Choose quality at launch
 
-Native games can read these environment variables at startup.
+Couchmix mounts a read-only JSON snapshot of the console’s capabilities at
+`/run/couchmix/hardware.json` (and sets `COUCHMIX_HARDWARE_FILE` to that path)
+for every native game. For web games, the same frozen object is exposed on
+`window.couchmix.hardware` for both single-profile and multi-profile games
+(older web runtimes and desktop browsers leave `window.couchmix?.hardware`
+undefined).
+
+```json title="/run/couchmix/hardware.json"
+{
+  "version": 1,
+  "gpu_tier": 3,
+  "cpu_tier": 2,
+  "memory": {
+    "total_mb": 8192,
+    "game_max_mb": 7680,
+    "vram_budget_mb": 3840
+  },
+  "cpu": {
+    "arch": "arm64",
+    "cores": 8
+  },
+  "graphics": {
+    "preferred": "vulkan",
+    "apis": {
+      "gles": "3.2",
+      "vulkan": "1.4"
+    },
+    "max_texture_size": 16384
+  },
+  "form_factor": "handheld",
+  "mode": "default"
+}
+```
+
+- **`gpu_tier` / `cpu_tier`** — Positive integers (`1` upward) on independent
+  ladders for choosing initial graphics and simulation presets. Both fall back
+  to `1` if the console has not been benchmarked yet.
+- **`memory`** — Total console RAM (`total_mb`, or `null` if unavailable),
+  game cgroup allowance (`game_max_mb`), and clamped Vulkan heap budget
+  (`vram_budget_mb`, or `null` when disabled), all in MiB.
+- **`cpu` / `graphics`** — Architecture, logical core count, preferred native
+  renderer (`gles` or `vulkan`), detected native graphics API versions (`apis`,
+  or `{}` if the startup probe failed), and `max_texture_size` (`null` if
+  unavailable — guard against `null` before passing to `Math.min`). For web
+  games, `graphics.preferred` and `graphics.apis` describe the console’s native
+  graphics stack; web games still render through WebGL2.
+- **`form_factor`** — `"handheld"` when launching onto an internal handheld
+  panel, or `"tv"` on TV consoles and docked handhelds. Use it for UI font
+  scale and HUD margins.
+- **`mode`** — `"default"` or `"performance"`. When `"performance"` is set, the
+  platform has already applied any resolution cap; reduce non-resolution costs
+  (shadows, LOD, post-FX, particles) instead of double-downscaling resolution
+  on top of the window size Wayland gives you.
+
+Web games can read the same fields directly from `window.couchmix?.hardware`:
+
+```js
+const hw = window.couchmix?.hardware
+const shadows = hw && hw.gpu_tier >= 3 && hw.mode !== "performance"
+```
+
+Flat environment variables are also exported for shell wrappers and minimal
+native games:
 
 | Variable | Value |
 | --- | --- |
-| `COUCHMIX_HARDWARE_TIER` | Detected `light`, `standard` or `high` tier |
+| `COUCHMIX_HARDWARE_FILE` | Path to the read-only hardware JSON snapshot (`/run/couchmix/hardware.json`) |
+| `COUCHMIX_GPU_TIER` | Detected GPU tier integer (`1` upward) |
+| `COUCHMIX_CPU_TIER` | Detected CPU tier integer (`1` upward) |
+| `COUCHMIX_HARDWARE_MODE` | `"default"` or `"performance"` |
 | `COUCHMIX_PREFERRED_GRAPHICS` | Preferred renderer, `gles` or `vulkan` |
 | `COUCHMIX_MEMORY_MAX` | Total game memory limit in bytes |
 | `COUCHMIX_VRAM_BUDGET` | Vulkan heap budget in bytes, when enabled |
 
-Use the tier to choose initial settings, then check that the renderer
-supports the features you use. For example, start with smaller textures
-and fewer shadows on `light` devices.
+Use `hardware.json` (or `window.couchmix.hardware`) for startup choices that
+are expensive to swap mid-frame — initial visual presets, simulation density,
+texture mip caps, and handheld vs. TV UI scale — and combine them with
+closed-loop frame timing (dynamic resolution or adaptive LOD) to handle scene
+spikes and sustained thermal throttling at runtime.
 
 The console normally keeps 512 MiB of system memory for itself. GPU buffers
 count toward the game’s limit. The default Vulkan budget is half the game
-limit and comes out of that same allowance. Read `COUCHMIX_MEMORY_MAX`
-for the actual budget, since two devices with the same GPU can have
-different amounts of memory.
+limit and comes out of that same allowance. Read `memory.game_max_mb` or
+`COUCHMIX_MEMORY_MAX` for the actual budget, since two devices with the same
+GPU can have different amounts of memory.
+
+## Performance mode
+
+Players can toggle **Performance mode** on any installed game’s page when a
+game runs slowly on their console. On displays taller than 720p, Couchmix caps
+the game’s Wayland window height to 720p (preserving aspect ratio) and scales
+it cleanly to fullscreen in the compositor while keeping menus and overlays
+native-sharp. Couchmix also sets `mode` to `"performance"` in
+`/run/couchmix/hardware.json` (and `COUCHMIX_HARDWARE_MODE=performance`).
+
+If a play session exhibits sustained stuttering on a console, the game’s page
+calmly suggests trying Performance mode on the next launch. Adaptive games
+should treat `mode == "performance"` as a hint to reduce non-resolution costs
+(shadows, LOD, post-FX, particles) rather than shrinking resolution again on
+top of the capped window size.
 
 ## Measure on the device
 
-Run the busiest level on the slowest device you plan to support. Keep
-`couchmix stats` open in another terminal or take a single reading with
-`couchmix stats --once --json`. Check memory while switching levels,
-when textures from both may be loaded at once.
+Run the busiest level on the slowest device you plan to support. When a
+Local Dev playtest exits cleanly after at least 10 seconds, `couchmix dev`
+(and `couchmix run --wait`) prints a post-playtest summary with:
+
+- observed peak memory (cgroup plus any out-of-cgroup DRM driver memory),
+  rounded up with headroom to the next 64 MiB (clamped to the console’s own
+  game limit) as a suggested `memory_mb`
+- the detected graphics API (when running a native game), with the console’s
+  supported version as a hint so you can declare the oldest API version your
+  game actually targets
+- the paired console’s `gpu_tier` and `cpu_tier`
+- a ready-to-paste `hardware` JSON snippet for `couchmix.json`
+
+Only set `gpu_tier.min` or `cpu_tier.min` to the **slowest** console you have
+actually tested, or omit tier requirements if you have not tested on weaker
+hardware.
+
+To test lower-tier presets and tighter memory budgets on a faster console,
+override the advertised tiers and cgroup limit for a single Local Dev run:
+
+```sh
+couchmix run --gpu-tier 1 --cpu-tier 1 --memory-max 1024M
+couchmix dev --gpu-tier 2 --memory-max 1536M
+```
+
+Overrides apply only to Local Dev runs, apply after manifest compatibility
+checks (so you can test tighter limits without editing `couchmix.json`), and
+never change the console’s cached benchmark tiers. `--memory-max` can only
+lower the limit (it cannot exceed the console’s game memory limit). Overrides
+tighten `MemoryMax`, `COUCHMIX_VRAM_BUDGET`, and the values reported in
+`/run/couchmix/hardware.json` and `COUCHMIX_*` environment variables; actual
+GPU frame times still reflect the physical console.
+
+Run `couchmix check` to verify your `hardware` declaration locally — it checks
+`gpu_tier` / `cpu_tier` bounds, rejects unknown `hardware` keys (catching
+typos), and rejects the deprecated `hardware.tier` key.
+
+You can also keep `couchmix stats` open in another terminal or take a single
+reading with `couchmix stats --once --json`. Check memory while switching
+levels, when textures from both may be loaded at once.
 
 For 60 frames per second, each frame has about 16.7 ms. If frame times
 spike on a 4K TV, try the [default display scale](https://developer.couchmix.gg/docs/reference/controllers/#display-and-sound)

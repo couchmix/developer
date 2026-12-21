@@ -2,7 +2,7 @@
 
 > Put couchmix.json at the repository root. Give each game a stable slug and set exec for a native launch command or entry for an HTML page.
 
-[Source](https://developer.couchmix.gg/docs/reference/manifest/) · Updated 2026-12-20
+[Source](https://developer.couchmix.gg/docs/reference/manifest/) · Updated 2026-12-21
 
 [JSON Schema](https://developer.couchmix.gg/schemas/couchmix.schema.json)
 
@@ -31,8 +31,10 @@ If your Linux executable is `bin/star-hop`, this is a complete manifest.
 }
 ```
 
-Run `couchmix check` from the game folder to build the game and check the
-launch command. Use `couchmix check --game star-hop` to pick a game by slug.
+Run `couchmix check` from the game folder to build the game, validate
+`hardware` (`gpu_tier` / `cpu_tier`, rejecting legacy `hardware.tier`) and
+`content_rating`, and check the launch command. Use `couchmix check --game star-hop`
+to pick a game by slug.
 
 ## Game IDs
 
