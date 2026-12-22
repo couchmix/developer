@@ -383,7 +383,7 @@ for other people to install.
 
 > Run couchmix init in the game folder to detect the project and write a manifest. Package a Linux or web export and try the archive on a paired console.
 
-[Source](https://developer.couchmix.gg/docs/build/existing/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/build/existing/) · Updated 2026-12-22
 
 [Engine export matrix](https://developer.couchmix.gg/docs/build/engines.md)
 
@@ -456,7 +456,7 @@ path.
 ```
 
 Use a Linux build for the console's processor. Choose `arm64` for the
-supported boards and the Odin 2 Portal, or `amd64` for an Intel or AMD PC.
+supported boards and AYN Odin handhelds, or `amd64` for an Intel or AMD PC.
 
 ## Test an exported folder
 
@@ -504,7 +504,7 @@ see which rule excludes it.
 
 > Match your engine’s export to a Linux ARM64, Linux x86-64 or web package. Check the renderer and runtime on a console before you release.
 
-[Source](https://developer.couchmix.gg/docs/build/engines/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/build/engines/) · Updated 2026-12-22
 
 Couchmix runs native Linux programs and self-contained web games. Start with
 the files your engine exports. A project file, a Windows executable or an
@@ -535,7 +535,7 @@ every exporter supports both processors.
 
 ## Check the target
 
-- **Native Linux.** Use `arm64` for the supported boards and Odin 2 Portal.
+- **Native Linux.** Use `arm64` for the supported boards and AYN Odin handhelds.
   All ARM64 executables and shared libraries need 16 KiB alignment for the Pi 5.
   Use `amd64` for a 64-bit Intel or AMD PC. The game opens a Wayland window.
   Choose a working OpenGL ES, OpenGL or Vulkan renderer for the
@@ -3923,7 +3923,7 @@ cancel without losing the player’s save.
 
 > Choose a Linux build for the console’s processor or a web build for both CPUs. Declare minimum memory and graphics APIs and test on the slowest device you support.
 
-[Source](https://developer.couchmix.gg/docs/reference/hardware/) · Updated 2026-12-21
+[Source](https://developer.couchmix.gg/docs/reference/hardware/) · Updated 2026-12-22
 
 For native games, choose the build for the console’s processor, even when
 your development computer has a different CPU. The kit picks the target
@@ -3938,6 +3938,7 @@ One [web build](https://developer.couchmix.gg/docs/build/web/) works on both pro
 | [Radxa ROCK 5C](https://couchmix.gg/devices/rock-5c/) | Mali-G610 MC4 | `arm64` |
 | [Orange Pi 5B](https://couchmix.gg/devices/orange-pi-5b/) | Mali-G610 MC4 | `arm64` |
 | [AYN Odin 2 Portal](https://couchmix.gg/devices/ayn-odin-2-portal/) | Adreno 740 | `arm64` |
+| [AYN Odin 3](https://couchmix.gg/devices/ayn-odin-3/) | Adreno 830 | `arm64` |
 | [x86-64 PC](https://couchmix.gg/devices/x86-64/) | Varies by model | `amd64` |
 
 The Pi 5 needs [16 KiB alignment](https://developer.couchmix.gg/docs/reference/runtime/#native-binaries)

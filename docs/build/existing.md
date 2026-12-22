@@ -2,7 +2,7 @@
 
 > Run couchmix init in the game folder to detect the project and write a manifest. Package a Linux or web export and try the archive on a paired console.
 
-[Source](https://developer.couchmix.gg/docs/build/existing/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/build/existing/) · Updated 2026-12-22
 
 [Engine export matrix](https://developer.couchmix.gg/docs/build/engines.md)
 
@@ -75,7 +75,7 @@ path.
 ```
 
 Use a Linux build for the console's processor. Choose `arm64` for the
-supported boards and the Odin 2 Portal, or `amd64` for an Intel or AMD PC.
+supported boards and AYN Odin handhelds, or `amd64` for an Intel or AMD PC.
 
 ## Test an exported folder
 
