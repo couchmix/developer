@@ -2,7 +2,7 @@
 
 > On a preview console, search for a public itch.io game by address without signing in. Installs require a compatible package and a console with sign-in enabled.
 
-[Source](https://developer.couchmix.gg/docs/publish/itch-play/) · Updated 2026-12-20
+[Source](https://developer.couchmix.gg/docs/publish/itch-play/) · Updated 2026-12-28
 
 On a console with the itch.io preview, enter the game's address in
 **Search**, for example `itch:alice/star-hop`. You can find public
@@ -17,7 +17,8 @@ update games they can access.
 
 ## Connect a profile
 
-Use the Couchmix profile you want to link. Go to **Settings → Accounts → itch.io**
+Use the Couchmix profile you want to link. **Guest** can't connect an account
+or install itch.io games. Go to **Settings → Accounts → itch.io**
 or choose the connect action on the game's page.
 
 1. Scan the **Connect** QR code on the TV with your phone. You can use

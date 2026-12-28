@@ -29,13 +29,16 @@ controllers. For a web game, replace `exec` with `"entry": "index.html"`.
 }
 ```
 
-With one controller connected, **Play** starts the game with the active
-console profile. With several controllers and several profiles, **Play**
-opens **Who’s playing?** Press **A** on each participating controller to
-choose an available profile or **Guest**, then press **Start**. These
-choices leave the active console profile unchanged. On a one-profile
-console the first controller gets that profile and other players join
-as Guests.
+With one controller connected (or one external controller on a docked
+handheld, where the built-in gamepad is suppressed while an external
+controller is connected), **Play** starts the game with the active
+console profile, or as a Guest if the console is set to **Guest**. With
+several controllers and several profiles, **Play** opens **Who’s
+playing?** Press **A** on each participating controller to choose an
+available profile or **Guest**, then press **Start**. These choices leave
+the active console profile unchanged. On a one-profile console the first
+controller gets that profile, unless the console is set to **Guest**, and
+other players join as Guests.
 
 When a new controller connects and there's room, Couchmix holds it
 until the player chooses a profile or Guest. The game may pause during
@@ -198,7 +201,7 @@ couchmix dev --players 1:Chris,2:guest
 3. Confirm that the Guest has no personal save. Wake another controller
    during a race and check the join flow.
 
-Omit `--players` for the active profile followed by Guests. With full
+Omit `--players` for the active profile (or Guest) followed by Guests. With full
 console access, use `--reset-shared-save` on `run` or `dev` to clear
 the Local Dev game's shared records once before launch. Personal saves
 stay intact.

@@ -2,7 +2,7 @@
 
 > One static HTML and JavaScript package runs on ARM consoles and PCs with web support. Use relative asset URLs and the Gamepad API for controller input.
 
-[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-21
+[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-28
 
 One HTML and JavaScript build runs on both ARM consoles and PCs. Couchmix
 provides the browser, a local web server and controller support.
@@ -108,8 +108,9 @@ when it is absent.
 ## Save progress and load assets
 
 Use `localStorage` or IndexedDB to save during play. In a multi-profile
-game, those APIs use the primary player's save. When everyone starts
-as a Guest, they use temporary storage that disappears on exit. Use
+game, those APIs use the primary player's save. When only
+[Guests](https://developer.couchmix.gg/docs/reference/storage/#guests) are playing, they use temporary
+storage that disappears on exit. Use
 `couchmix.storage.forSlot(slot)` for each player's progress. Local Dev
 and the version installed from GitHub also have separate saves.
 

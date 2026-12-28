@@ -1082,7 +1082,7 @@ before you [publish](https://developer.couchmix.gg/docs/publish/release/).
 
 > One static HTML and JavaScript package runs on ARM consoles and PCs with web support. Use relative asset URLs and the Gamepad API for controller input.
 
-[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-21
+[Source](https://developer.couchmix.gg/docs/build/web/) · Updated 2026-12-28
 
 One HTML and JavaScript build runs on both ARM consoles and PCs. Couchmix
 provides the browser, a local web server and controller support.
@@ -1188,8 +1188,9 @@ when it is absent.
 ## Save progress and load assets
 
 Use `localStorage` or IndexedDB to save during play. In a multi-profile
-game, those APIs use the primary player's save. When everyone starts
-as a Guest, they use temporary storage that disappears on exit. Use
+game, those APIs use the primary player's save. When only
+[Guests](https://developer.couchmix.gg/docs/reference/storage/#guests) are playing, they use temporary
+storage that disappears on exit. Use
 `couchmix.storage.forSlot(slot)` for each player's progress. Local Dev
 and the version installed from GitHub also have separate saves.
 
@@ -1297,13 +1298,16 @@ controllers. For a web game, replace `exec` with `"entry": "index.html"`.
 }
 ```
 
-With one controller connected, **Play** starts the game with the active
-console profile. With several controllers and several profiles, **Play**
-opens **Who’s playing?** Press **A** on each participating controller to
-choose an available profile or **Guest**, then press **Start**. These
-choices leave the active console profile unchanged. On a one-profile
-console the first controller gets that profile and other players join
-as Guests.
+With one controller connected (or one external controller on a docked
+handheld, where the built-in gamepad is suppressed while an external
+controller is connected), **Play** starts the game with the active
+console profile, or as a Guest if the console is set to **Guest**. With
+several controllers and several profiles, **Play** opens **Who’s
+playing?** Press **A** on each participating controller to choose an
+available profile or **Guest**, then press **Start**. These choices leave
+the active console profile unchanged. On a one-profile console the first
+controller gets that profile, unless the console is set to **Guest**, and
+other players join as Guests.
 
 When a new controller connects and there's room, Couchmix holds it
 until the player chooses a profile or Guest. The game may pause during
@@ -1466,7 +1470,7 @@ couchmix dev --players 1:Chris,2:guest
 3. Confirm that the Guest has no personal save. Wake another controller
    during a race and check the join flow.
 
-Omit `--players` for the active profile followed by Guests. With full
+Omit `--players` for the active profile (or Guest) followed by Guests. With full
 console access, use `--reset-shared-save` on `run` or `dev` to clear
 the Local Dev game's shared records once before launch. Personal saves
 stay intact.
@@ -1608,7 +1612,7 @@ Submit games from different providers in separate commands.
 
 > Run couchmix dev to rebuild and restart the game on a paired console when you save. Use couchmix run for one session or couchmix push to keep a copy.
 
-[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-21
+[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-28
 
 From your game folder, start a session on a [paired console](https://developer.couchmix.gg/docs/start/pair/).
 
@@ -1633,7 +1637,8 @@ review it before trying someone else's project.
 
 Local Dev games are visible during a session. If you and another developer
 use the same slug, you update the same game. Saves and play history follow
-the active profile by default. For [multi-profile games](https://developer.couchmix.gg/docs/build/multi-profile/#test-on-a-console),
+the active profile by default, and a [Guest](https://developer.couchmix.gg/docs/reference/storage/#guests)
+keeps neither. For [multi-profile games](https://developer.couchmix.gg/docs/build/multi-profile/#test-on-a-console),
 `couchmix dev --players 1:Chris,2:Leo` selects the players for each restart.
 Only the watch that started a playtest can restart it.
 If another game is running, quit it on the TV first.
@@ -1663,7 +1668,7 @@ Press these keys in the terminal running `couchmix dev`.
 | `q` | Stop watching. The game can keep running on the console. |
 
 Screenshots and save resets require full console access.
-Both `s` and `couchmix run --reset-save` move the current save aside.
+Both `s` and `couchmix run --reset-save` delete the current save.
 The game starts fresh on that profile. Other profiles keep their saves.
 Use `couchmix dev --reset-shared-save` to clear shared records once at
 the start of a watch session. Later edits keep the new records.
@@ -1679,6 +1684,10 @@ and paired console tiers).
 couchmix run
 couchmix run --wait
 ```
+
+The console dims a game after a while without input, and later pauses it.
+That waits while `couchmix dev` or `couchmix run --wait` is connected, so a
+test can play itself. After a plain `couchmix run`, it applies as usual.
 
 Both `dev` and `run` also accept `--gpu-tier N`, `--cpu-tier N`, and
 `--memory-max SIZE` (up to the console's own game memory limit) to test
@@ -2279,7 +2288,7 @@ before submitting.
 
 > On a preview console, search for a public itch.io game by address without signing in. Installs require a compatible package and a console with sign-in enabled.
 
-[Source](https://developer.couchmix.gg/docs/publish/itch-play/) · Updated 2026-12-20
+[Source](https://developer.couchmix.gg/docs/publish/itch-play/) · Updated 2026-12-28
 
 On a console with the itch.io preview, enter the game's address in
 **Search**, for example `itch:alice/star-hop`. You can find public
@@ -2294,7 +2303,8 @@ update games they can access.
 
 ## Connect a profile
 
-Use the Couchmix profile you want to link. Go to **Settings → Accounts → itch.io**
+Use the Couchmix profile you want to link. **Guest** can't connect an account
+or install itch.io games. Go to **Settings → Accounts → itch.io**
 or choose the connect action on the game's page.
 
 1. Scan the **Connect** QR code on the TV with your phone. You can use
@@ -3762,7 +3772,7 @@ that it reads the last save.
 
 > Native games use /save for progress and /data for shared downloads. Multi-profile games also get personal saves and a shared area for family records.
 
-[Source](https://developer.couchmix.gg/docs/reference/storage/) · Updated 2026-12-20
+[Source](https://developer.couchmix.gg/docs/reference/storage/) · Updated 2026-12-28
 
 Native games save player progress in `/save` and shared downloads in
 `/data`. Web games use [browser storage](https://developer.couchmix.gg/docs/reference/storage/#web-saves). To save for several
@@ -3795,10 +3805,10 @@ function saveLevel(nextLevel) {
 | Path | Contents and lifetime |
 | --- | --- |
 | `/app` | Read-only game files. This is the working directory. Updates replace these files. |
-| `/save` | Progress and settings for the active profile, or the primary player in a multi-profile session. Also `$HOME` and `$COUCHMIX_SAVE_DIR`. |
+| `/save` | Progress and settings for the active profile, or the primary player in a multi-profile session. [Temporary for Guests](https://developer.couchmix.gg/docs/reference/storage/#guests). Also `$HOME` and `$COUCHMIX_SAVE_DIR`. |
 | `/data` | Downloads for this game, shared across profiles. Also `$COUCHMIX_DATA_DIR`. |
 | `/tmp` | Up to 256 MiB of temporary files for one launch. |
-| `$XDG_CACHE_HOME` | Files the game can recreate, separate for each player profile (temporary for all-Guest sessions). |
+| `$XDG_CACHE_HOME` | Files the game can recreate, separate for each player profile. Temporary for Guests. |
 | `$MESA_SHADER_CACHE_DIR` | Mesa’s shader cache for this game, shared across profiles. Leave this directory to the graphics driver. |
 | `$COUCHMIX_SHADER_CACHE_DIR` | Shared engine shader cache (`/var/cache/shaders`) for native games, writable during both [`prepare_shaders`](https://developer.couchmix.gg/docs/reference/manifest/#shader-preparation) and play (for `VkPipelineCache`, SPIR-V, or program binaries). |
 
@@ -3813,6 +3823,14 @@ Players can clear saves and downloads independently on the game page.
 Check that downloaded files still exist before loading a save that refers to
 them.
 
+## Guests
+
+Anyone can play as **Guest** instead of using a profile, in any game. When
+only Guests are playing, `/save` starts empty, holds up to 64 MiB and
+disappears on exit. That includes a web game's browser storage. Save as
+usual, and handle a failed write. Downloads in `/data` and shared caches
+are kept.
+
 ## Multi-profile saves
 
 With [`multi_profile`](https://developer.couchmix.gg/docs/build/multi-profile/) enabled, each player
@@ -3826,9 +3844,9 @@ can use the same settings whether they play solo or join someone else.
 
 The lowest controller slot with a profile at launch owns `/save` and
 browser storage for the entire run. Joining later never changes that
-choice. An all-Guest launch gets a temporary 64 MiB `/save`, including
-browser storage, which disappears on exit. Guests have no personal
-`save_dir` or storage area. Shared records still persist.
+choice. If everyone starts as a [Guest](https://developer.couchmix.gg/docs/reference/storage/#guests), both are temporary.
+Guests have no personal `save_dir` or storage area. Shared records still
+persist.
 
 To support late joins, native games can reach the save folders of every
 profile present at launch **for this game**. Read and write only the
@@ -3863,9 +3881,9 @@ The game ID and the profile that owns the save determine which files appear in
 - A release installed from a GitHub repository called `orbit/games` uses
   `github:orbit/games/star-hop`. Its saves are separate from Local Dev.
 
-With full console access, run `couchmix run --reset-save` to test a first
-launch. This moves the
-active profile’s Local Dev save aside. Other profiles, the GitHub install
+To test a first launch, switch the console to **Guest**. With full console
+access you can also run `couchmix run --reset-save`. This deletes the
+active profile’s Local Dev save. Other profiles, the GitHub install
 and shared downloads keep their data.
 Use `couchmix run --reset-shared-save` to clear only the Local Dev
 game’s shared records.

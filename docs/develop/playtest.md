@@ -2,7 +2,7 @@
 
 > Run couchmix dev to rebuild and restart the game on a paired console when you save. Use couchmix run for one session or couchmix push to keep a copy.
 
-[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-21
+[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-28
 
 From your game folder, start a session on a [paired console](https://developer.couchmix.gg/docs/start/pair/).
 
@@ -27,7 +27,8 @@ review it before trying someone else's project.
 
 Local Dev games are visible during a session. If you and another developer
 use the same slug, you update the same game. Saves and play history follow
-the active profile by default. For [multi-profile games](https://developer.couchmix.gg/docs/build/multi-profile/#test-on-a-console),
+the active profile by default, and a [Guest](https://developer.couchmix.gg/docs/reference/storage/#guests)
+keeps neither. For [multi-profile games](https://developer.couchmix.gg/docs/build/multi-profile/#test-on-a-console),
 `couchmix dev --players 1:Chris,2:Leo` selects the players for each restart.
 Only the watch that started a playtest can restart it.
 If another game is running, quit it on the TV first.
@@ -57,7 +58,7 @@ Press these keys in the terminal running `couchmix dev`.
 | `q` | Stop watching. The game can keep running on the console. |
 
 Screenshots and save resets require full console access.
-Both `s` and `couchmix run --reset-save` move the current save aside.
+Both `s` and `couchmix run --reset-save` delete the current save.
 The game starts fresh on that profile. Other profiles keep their saves.
 Use `couchmix dev --reset-shared-save` to clear shared records once at
 the start of a watch session. Later edits keep the new records.
@@ -73,6 +74,10 @@ and paired console tiers).
 couchmix run
 couchmix run --wait
 ```
+
+The console dims a game after a while without input, and later pauses it.
+That waits while `couchmix dev` or `couchmix run --wait` is connected, so a
+test can play itself. After a plain `couchmix run`, it applies as usual.
 
 Both `dev` and `run` also accept `--gpu-tier N`, `--cpu-tier N`, and
 `--memory-max SIZE` (up to the console's own game memory limit) to test
