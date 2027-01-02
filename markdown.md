@@ -40,6 +40,7 @@
 ## Playtest
 
 - [Playtest on your console](https://developer.couchmix.gg/docs/develop/playtest.md): Run couchmix dev to rebuild and restart the game on a paired console when you save. Use couchmix run for one session or couchmix push to keep a copy.
+- [Playtest with an AI agent](https://developer.couchmix.gg/docs/develop/ai-playtest.md): Run Couchmix Playtest on Linux without a paired console. Give an agent a whole game or a specific task and review the screenshots and clips it saves.
 - [Debug a game](https://developer.couchmix.gg/docs/develop/debug.md): Run couchmix logs and couchmix stats in a second terminal during playtests. Screenshots and virtual controller input require full console access.
 - [Troubleshoot a Couchmix game or console](https://developer.couchmix.gg/docs/develop/troubleshooting.md): Find the cause of a missing game file, an ARM64 alignment error or a blank screen. Check the USB connection when the dev kit cannot find a board.
 

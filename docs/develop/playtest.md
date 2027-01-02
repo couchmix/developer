@@ -2,7 +2,7 @@
 
 > Run couchmix dev to rebuild and restart the game on a paired console when you save. Use couchmix run for one session or couchmix push to keep a copy.
 
-[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-28
+[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2027-01-02
 
 From your game folder, start a session on a [paired console](https://developer.couchmix.gg/docs/start/pair/).
 
@@ -17,6 +17,9 @@ fix the error and save again.
 
 For a [repository with several games](https://developer.couchmix.gg/docs/build/multiple-games/), you can
 also run `couchmix dev --game pong` from the repository root.
+
+On Linux, you can also [playtest with an AI agent](https://developer.couchmix.gg/docs/develop/ai-playtest/)
+without pairing a console.
 
 ## With game development access
 

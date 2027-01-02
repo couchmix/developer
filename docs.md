@@ -2,7 +2,7 @@
 
 > Install the Couchmix kit and pair your computer with the console on your home network. Create a starter with couchmix new and play it on TV with couchmix dev.
 
-[Source](https://developer.couchmix.gg/docs/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/) · Updated 2027-01-02
 
 Write your game on your computer and play it on your TV. Save a change and the development kit rebuilds the game and restarts it on the console.
 
@@ -60,5 +60,6 @@ Leave `couchmix dev` running and [make the players move faster](https://develope
 
 - [Bring an existing game](https://developer.couchmix.gg/docs/build/existing/) if you already use an engine like Godot or Defold.
 - [Playtest on your console](https://developer.couchmix.gg/docs/develop/playtest/) to take screenshots, check logs, or keep a build on the TV.
+- [Playtest with an AI agent](https://developer.couchmix.gg/docs/develop/ai-playtest/) on Linux and review the screenshots and clips it saves.
 - [Publish on GitHub](https://developer.couchmix.gg/docs/publish/release/) so other people can install your game.
 - [Try the itch.io preview](https://developer.couchmix.gg/docs/publish/itch/) to publish a free or paid game with an optional demo from a private checkout. Direct Search works on preview consoles. [Discover listings](https://developer.couchmix.gg/docs/publish/discovery/#submit-an-itch-game) require the catalog to pin a launcher revision with itch.io support and publish its directory.

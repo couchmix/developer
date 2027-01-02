@@ -43,7 +43,7 @@ Invoke-WebRequest -UseBasicParsing https://couchmix.gg/install.ps1 -OutFile inst
 
 > Install the Couchmix kit and pair your computer with the console on your home network. Create a starter with couchmix new and play it on TV with couchmix dev.
 
-[Source](https://developer.couchmix.gg/docs/) · Updated 2026-12-14
+[Source](https://developer.couchmix.gg/docs/) · Updated 2027-01-02
 
 Write your game on your computer and play it on your TV. Save a change and the development kit rebuilds the game and restarts it on the console.
 
@@ -101,6 +101,7 @@ Leave `couchmix dev` running and [make the players move faster](https://develope
 
 - [Bring an existing game](https://developer.couchmix.gg/docs/build/existing/) if you already use an engine like Godot or Defold.
 - [Playtest on your console](https://developer.couchmix.gg/docs/develop/playtest/) to take screenshots, check logs, or keep a build on the TV.
+- [Playtest with an AI agent](https://developer.couchmix.gg/docs/develop/ai-playtest/) on Linux and review the screenshots and clips it saves.
 - [Publish on GitHub](https://developer.couchmix.gg/docs/publish/release/) so other people can install your game.
 - [Try the itch.io preview](https://developer.couchmix.gg/docs/publish/itch/) to publish a free or paid game with an optional demo from a private checkout. Direct Search works on preview consoles. [Discover listings](https://developer.couchmix.gg/docs/publish/discovery/#submit-an-itch-game) require the catalog to pin a launcher revision with itch.io support and publish its directory.
 
@@ -1612,7 +1613,7 @@ Submit games from different providers in separate commands.
 
 > Run couchmix dev to rebuild and restart the game on a paired console when you save. Use couchmix run for one session or couchmix push to keep a copy.
 
-[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2026-12-28
+[Source](https://developer.couchmix.gg/docs/develop/playtest/) · Updated 2027-01-02
 
 From your game folder, start a session on a [paired console](https://developer.couchmix.gg/docs/start/pair/).
 
@@ -1627,6 +1628,9 @@ fix the error and save again.
 
 For a [repository with several games](https://developer.couchmix.gg/docs/build/multiple-games/), you can
 also run `couchmix dev --game pong` from the repository root.
+
+On Linux, you can also [playtest with an AI agent](https://developer.couchmix.gg/docs/develop/ai-playtest/)
+without pairing a console.
 
 ## With game development access
 
@@ -1719,6 +1723,49 @@ installed from GitHub has its own saves.
    [couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/) if they differ.
 
 If the game starts and then exits, [read the last run's log](https://developer.couchmix.gg/docs/develop/debug/).
+
+---
+
+# Playtest with an AI agent
+
+> Run Couchmix Playtest on Linux without a paired console. Give an agent a whole game or a specific task and review the screenshots and clips it saves.
+
+[Source](https://developer.couchmix.gg/docs/develop/ai-playtest/) · Updated 2027-01-02
+
+[Couchmix Playtest](https://github.com/couchmix/couchmix-playtest) runs your
+game on a Linux computer with a GPU. You don't need a paired console.
+The agent reads the screen and drives up to four virtual controllers.
+The game pauses while the agent decides what to do.
+
+## Start a playtest
+
+In the folder with your [couchmix.json](https://developer.couchmix.gg/docs/reference/manifest/), open
+an agent that can run commands and view screenshots. Paste this prompt.
+
+```text
+Set up https://github.com/couchmix/couchmix-playtest and use its skill to playtest the game in this folder. Show me the report.
+```
+
+Use a playable web build or a Linux build for your computer's processor.
+You can also give the agent the path to a [packaged game](https://developer.couchmix.gg/docs/publish/package/)
+ending in `.tar.gz`.
+
+The agent explores the whole game by default. To narrow the test, add a
+request to the prompt.
+
+- “Play only the first three levels. Where did you get stuck?”
+- “Test the first race with two players. Can each player steer independently?”
+- “Lose a life after the first checkpoint and check where you respawn.”
+
+## Review the results
+
+Open `index.html` in the campaign folder to inspect the screenshots and
+clips behind each finding. Read `summary.md` for what the agent covered
+and what it missed. Keep the folder so you can ask the agent to resume
+the test or replay a finding on a new build.
+
+Use [a console playtest](https://developer.couchmix.gg/docs/develop/playtest/) to check performance
+on the target hardware and how the controls feel in real time.
 
 ---
 
